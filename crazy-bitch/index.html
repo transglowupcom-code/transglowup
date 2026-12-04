@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crazy Bitch — Daily Mental Health Journal</title>
+<meta name="description" content="A private, free, end-of-day voice journal. One entry a day, saved on your own device, exported as a dated PDF you choose to share.">
+<style>
+  :root{
+    --bg:#14060f; --card:#22101c; --card2:#2c1424;
+    --pink:#ff8fc7; --pink-soft:#ffc2dd; --lilac:#c9a7ff;
+    --ink:#ffeef6; --muted:#d8a9c2; --line:#4a2340;
+    --good:#8fe3b0; --warn:#ffb3c6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55;font-size:18px}
+  header{padding:28px 20px 8px;text-align:center}
+  h1{margin:0;font-size:34px;letter-spacing:.5px;color:var(--pink)}
+  header p{margin:6px auto 0;max-width:560px;color:var(--muted);font-size:16px}
+  main{max-width:680px;margin:0 auto;padding:12px 16px 48px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px;margin:16px 0}
+  .date-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .date-row label{font-weight:700}
+  input[type="date"]{background:var(--card2);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font-size:17px}
+  .pill{display:inline-block;background:#3a1730;color:var(--pink-soft);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+  .q{margin:22px 0}
+  .q label{display:block;font-weight:700;font-size:19px;margin-bottom:6px}
+  .q .hint{color:var(--muted);font-size:15px;margin:0 0 8px}
+  textarea{width:100%;min-height:96px;resize:vertical;background:var(--card2);
+    color:var(--ink);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font:inherit;font-size:17px}
+  textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  button{font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--line);
+    padding:11px 18px;cursor:pointer;background:var(--card2);color:var(--ink)}
+  button.primary{background:var(--pink);color:#2b0718;border-color:var(--pink)}
+  button.ghost{background:transparent;color:var(--pink-soft)}
+  button.danger{background:transparent;color:var(--warn)}
+  button.recording{background:#7a1030;color:#fff;border-color:#ff5c8a}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .status{color:var(--good);font-weight:700}
+  .privacy{font-size:15px;color:var(--muted)}
+  .privacy strong{color:var(--pink-soft)}
+  #entriesList{list-style:none;margin:0;padding:0}
+  #entriesList li{display:flex;justify-content:space-between;gap:10px;align-items:center;
+    padding:12px 4px;border-bottom:1px solid var(--line)}
+  #entriesList button{padding:8px 14px;font-size:15px}
+  .empty{color:var(--muted)}
+  footer{max-width:680px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:15px;text-align:center}
+  footer a{color:var(--pink-soft)}
+  /* Print: only the finished entry prints, as a clean dated PDF page. */
+  #printSheet{display:none}
+  @media print{
+    body{background:#fff;color:#111;font-size:14px}
+    header,main,footer{display:none !important}
+    #printSheet{display:block;padding:8px}
+    #printSheet h2{font-size:22px;margin:0 0 4px}
+    #printSheet .pdate{color:#555;margin:0 0 16px}
+    #printSheet h3{font-size:15px;margin:14px 0 2px}
+    #printSheet p{margin:0 0 10px;white-space:pre-wrap}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🖤 Crazy Bitch 💗</h1>
+  <p>Your private end-of-day journal. Speak or type, once a day — then save it as a dated PDF, only if and when you choose to share it.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="date-row">
+      <label for="entryDate">Today is</label>
+      <input type="date" id="entryDate">
+      <span class="pill">one entry per day</span>
+    </div>
+    <p class="privacy" style="margin-top:14px">🔒 <strong>Nothing leaves this device.</strong> Entries are saved only in this browser on your phone/computer. No account, no upload, no server. Your therapist and partners see an entry only if you send them the PDF yourself.</p>
+    <p class="privacy">🎙️ The mic uses your browser's built-in speech recognition. On some browsers that sends audio to the browser's speech service to transcribe it — typing always works instead, and the mic is optional.</p>
+  </section>
+
+  <form id="journalForm" class="card" autocomplete="off">
+    <div id="questions"></div>
+    <div class="row" style="margin-top:24px">
+      <button type="submit" class="primary">Save today's entry</button>
+      <button type="button" id="clearBtn" class="ghost">Clear tonight's answers</button>
+    </div>
+    <p id="saveStatus" class="status" role="status"></p>
+  </form>
+
+  <section class="card">
+    <h2 style="margin-top:0">Your entries</h2>
+    <ul id="entriesList"></ul>
+    <p id="noEntries" class="empty">No entries saved on this device yet. Tonight's will show up here after you save it.</p>
+  </section>
+
+  <section class="card" id="exportCard" hidden>
+    <h2 style="margin-top:0">Share today's entry</h2>
+    <p class="privacy">⬇️ <strong>Download PDF</strong> saves a real dated PDF file of this entry straight to your phone — no print dialogue. 📤 <strong>Share</strong> opens your phone's share sheet with the whole entry as text. 📣 <strong>Tell my people</strong> sends just a short "I made a new entry" note — the app itself can't message anyone on its own (there's no server behind it), so this opens your share sheet and you pick who to tell. Nothing is ever sent automatically.</p>
+    <div class="row">
+      <button type="button" id="shareBtn" class="primary">📤 Share this entry</button>
+      <button type="button" id="pdfBtn">⬇️ Download PDF</button>
+      <button type="button" id="tellBtn">📣 Tell my people</button>
+      <button type="button" id="txtBtn">Download as text</button>
+      <button type="button" id="copyBtn">Copy text</button>
+    </div>
+    <p id="exportStatus" class="status" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Crazy Bitch — a daily journal, with a mental-health focus. Made for Dev, free, no account, no upload.</p>
+  <p>Need support tonight? <a href="https://transglowup.com">transglowup.com</a> has a “Get help now” button.</p>
+</footer>
+
+<!-- Print-only sheet, filled in when you export -->
+<article id="printSheet" aria-hidden="true"></article>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [
+    {id:"happened",   label:"What happened today?", hint:"The day, in your own words — big stuff, small stuff, all of it."},
+    {id:"thoughts",   label:"What thoughts did you have?", hint:"Whatever was on your mind today."},
+    {id:"repeating",  label:"Were there any repeating thoughts?", hint:"The ones that kept coming back."},
+    {id:"goals",      label:"What goals did you meet today?", hint:"Even the small wins count."},
+    {id:"brief",      label:"Daily brief — everything you did today", hint:"A quick run-through of the whole day."},
+    {id:"improving",  label:"What is improving?", hint:"What's getting better, even a little."},
+    {id:"notImproving", label:"What is not improving?", hint:"What's stuck, or getting harder."},
+    {id:"anythingElse", label:"Anything else you want on the record?", hint:"Optional — anything the questions above missed."}
+  ];
+  var STORE_KEY = "crazyBitchEntries.v1";
+  var form = document.getElementById("journalForm");
+  var qWrap = document.getElementById("questions");
+  var dateInput = document.getElementById("entryDate");
+  var saveStatus = document.getElementById("saveStatus");
+  var entriesList = document.getElementById("entriesList");
+  var noEntries = document.getElementById("noEntries");
+  var exportCard = document.getElementById("exportCard");
+  var exportStatus = document.getElementById("exportStatus");
+  var printSheet = document.getElementById("printSheet");
+  var lastSaved = null;
+
+  function todayISO(){
+    var d = new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function prettyDate(iso){
+    try { return new Date(iso+"T12:00:00").toLocaleDateString(undefined,
+      {weekday:"long", year:"numeric", month:"long", day:"numeric"}); }
+    catch(e){ return iso; }
+  }
+  function loadAll(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); }
+    catch(e){ return {}; }
+  }
+  function saveAll(all){ localStorage.setItem(STORE_KEY, JSON.stringify(all)); }
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, recTarget = null, recBtn = null;
+
+  function stopRec(){
+    if(rec){ try{ rec.stop(); }catch(e){} }
+    if(recBtn){ recBtn.classList.remove("recording"); recBtn.textContent = "🎙️ Speak this answer"; }
+    rec = null; recTarget = null; recBtn = null;
+  }
+
+  QUESTIONS.forEach(function(q){
+    var div = document.createElement("div");
+    div.className = "q";
+    var label = document.createElement("label");
+    label.setAttribute("for", "q-"+q.id); label.textContent = q.label;
+    var hint = document.createElement("p"); hint.className = "hint"; hint.textContent = q.hint;
+    var ta = document.createElement("textarea");
+    ta.id = "q-"+q.id; ta.name = q.id; ta.rows = 3;
+    ta.placeholder = "Speak it or type it…";
+    var row = document.createElement("div"); row.className = "row";
+    var mic = document.createElement("button");
+    mic.type = "button"; mic.textContent = "🎙️ Speak this answer";
+    if(!SR){ mic.disabled = true; mic.textContent = "🎙️ Voice not supported in this browser — type instead"; }
+    mic.addEventListener("click", function(){
+      if(recTarget === ta){ stopRec(); return; }
+      stopRec();
+      rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true;
+      recTarget = ta; recBtn = mic;
+      mic.classList.add("recording"); mic.textContent = "● Listening… tap to stop";
+      var base = ta.value ? ta.value.replace(/\s+$/,"") + " " : "";
+      rec.onresult = function(ev){
+        var text = "";
+        for(var i=ev.resultIndex; i<ev.results.length; i++){ text += ev.results[i][0].transcript; }
+        ta.value = base + text;
+      };
+      rec.onend = function(){ if(recTarget === ta){ stopRec(); } };
+      rec.onerror = function(){ stopRec(); saveStatus.textContent = "Voice didn't catch that — typing works fine."; };
+      try{ rec.start(); }catch(e){ stopRec(); }
+    });
+    row.appendChild(mic);
+    div.appendChild(label); div.appendChild(hint); div.appendChild(ta); div.appendChild(row);
+    qWrap.appendChild(div);
+  });
+
+  function readForm(){
+    var answers = {};
+    QUESTIONS.forEach(function(q){
+      answers[q.id] = (document.getElementById("q-"+q.id).value || "").trim();
+    });
+    return answers;
+  }
+  function fillForm(answers){
+    QUESTIONS.forEach(function(q){
+      document.getElementById("q-"+q.id).value = answers[q.id] || "";
+    });
+  }
+  function entryText(entry){
+    var out = ["Crazy Bitch — Daily Journal", prettyDate(entry.date), ""];
+    QUESTIONS.forEach(function(q){
+      out.push(q.label, entry.answers[q.id] || "—", "");
+    });
+    return out.join("\n");
+  }
+  function renderPrint(entry){
+    var html = "<h2>Crazy Bitch — Daily Journal</h2><p class='pdate'>" + prettyDate(entry.date) + "</p>";
+    QUESTIONS.forEach(function(q){
+      var v = (entry.answers[q.id] || "—").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      html += "<h3>" + q.label + "</h3><p>" + v + "</p>";
+    });
+    printSheet.innerHTML = html;
+  }
+
+  function renderList(){
+    var all = loadAll();
+    var dates = Object.keys(all).sort().reverse();
+    entriesList.innerHTML = "";
+    noEntries.hidden = dates.length > 0;
+    dates.forEach(function(d){
+      var li = document.createElement("li");
+      var span = document.createElement("span"); span.textContent = prettyDate(d);
+      var btns = document.createElement("span"); btns.className = "row"; btns.style.marginTop = "0";
+      var view = document.createElement("button"); view.type = "button"; view.textContent = "Open";
+      view.addEventListener("click", function(){
+        dateInput.value = d; fillForm(all[d].answers); lastSaved = all[d];
+        exportCard.hidden = false; renderPrint(lastSaved);
+        saveStatus.textContent = "Opened " + prettyDate(d) + ". Edit and re-save if you want to change it.";
+        window.scrollTo({top: form.offsetTop - 10, behavior:"smooth"});
+      });
+      var del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Delete";
+      del.addEventListener("click", function(){
+        if(!confirm("Delete the entry for " + prettyDate(d) + "? This can't be undone.")) return;
+        var a2 = loadAll(); delete a2[d]; saveAll(a2); renderList();
+        if(lastSaved && lastSaved.date === d){ lastSaved = null; exportCard.hidden = true; }
+      });
+      btns.appendChild(view);
+      var share = document.createElement("button"); share.type = "button"; share.textContent = "📤 Share";
+      share.addEventListener("click", function(){ shareEntry(all[d]); });
+      btns.appendChild(share);
+      btns.appendChild(del);
+      li.appendChild(span); li.appendChild(btns); entriesList.appendChild(li);
+    });
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault(); stopRec();
+    var date = dateInput.value || todayISO();
+    var answers = readForm();
+    var filled = QUESTIONS.some(function(q){ return answers[q.id]; });
+    if(!filled){ saveStatus.textContent = "Answer at least one question first — even one line counts."; return; }
+    var all = loadAll();
+    var existed = !!all[date];
+    var entry = {date: date, answers: answers, savedAt: new Date().toISOString()};
+    all[date] = entry; saveAll(all); lastSaved = entry;
+    renderPrint(entry); exportCard.hidden = false; renderList();
+    saveStatus.textContent = (existed ? "Updated " : "Saved ") + prettyDate(date) + ". You can export it as a PDF below.";
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    if(!confirm("Clear tonight's answers in this form? Saved entries are not affected.")) return;
+    fillForm({}); saveStatus.textContent = "";
+  });
+
+  function shareEntry(entry){
+    if(!entry){ exportStatus.textContent = "Save today's entry first."; return; }
+    if(navigator.share){
+      navigator.share({title: "Crazy Bitch — " + prettyDate(entry.date), text: entryText(entry)})
+        .then(function(){ exportStatus.textContent = "Share sheet opened for " + prettyDate(entry.date) + " — pick who gets it."; },
+              function(){ exportStatus.textContent = "Share closed — nothing was sent."; });
+    } else {
+      exportStatus.textContent = "Sharing isn't available in this browser — use Copy text or Download as text instead.";
+    }
+  }
+
+  /* PDF-BUILDER-START — real downloadable PDF, no libraries, works offline */
+  function pdfEscape(s){
+    return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+  }
+  function pdfClean(s){
+    s = String(s).replace(/\r/g, "");
+    var map = {"\u2018":"'", "\u2019":"'", "\u201c":'"', "\u201d":'"', "\u2013":"-", "\u2014":"-", "\u2026":"...", "\u00a0":" "};
+    var out = "";
+    for(var i=0;i<s.length;i++){
+      var ch = s.charAt(i);
+      if(map[ch] !== undefined){ out += map[ch]; }
+      else if(s.charCodeAt(i) < 32 || s.charCodeAt(i) > 126){ out += "?"; }
+      else { out += ch; }
+    }
+    return out;
+  }
+  function pdfWrap(text, maxChars){
+    var words = String(text).split(/\s+/), lines = [], cur = "";
+    words.forEach(function(w){
+      if(!w) return;
+      if(cur && (cur + " " + w).length > maxChars){ lines.push(cur); cur = w; }
+      else { cur = cur ? cur + " " + w : w; }
+    });
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+  function buildPDF(entry){
+    var lines = [];
+    lines.push({text:pdfClean("Crazy Bitch — Daily Journal"), font:"F2", size:20, h:28});
+    lines.push({text:pdfClean(prettyDate(entry.date)), font:"F1", size:12, h:18});
+    lines.push({text:"", font:"F1", size:12, h:10});
+    QUESTIONS.forEach(function(q){
+      lines.push({text:pdfClean(q.label), font:"F2", size:12, h:16});
+      var val = (entry.answers[q.id] || "—").split("\n");
+      val.forEach(function(par){
+        pdfWrap(pdfClean(par), 88).forEach(function(l){
+          lines.push({text:l, font:"F1", size:12, h:16});
+        });
+      });
+      lines.push({text:"", font:"F1", size:12, h:10});
+    });
+    var PAGE_W = 612, PAGE_H = 792, MARGIN = 72, TOP = 72;
+    var pages = [], cur = [], y = TOP;
+    lines.forEach(function(ln){
+      if(y + ln.h > PAGE_H - MARGIN){ pages.push(cur); cur = []; y = TOP; }
+      cur.push({text:ln.text, font:ln.font, size:ln.size, y:y});
+      y += ln.h;
+    });
+    if(cur.length) pages.push(cur);
+    var objs = [];
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    var kids = [];
+    pages.forEach(function(p, i){
+      var pageObj = 5 + i*2, contentObj = 6 + i*2;
+      kids.push(pageObj + " 0 R");
+      var streamLines = [];
+      p.forEach(function(ln){
+        var pdfY = PAGE_H - ln.y - ln.size;
+        streamLines.push("BT /" + ln.font + " " + ln.size + " Tf " + MARGIN + " " + pdfY + " Td (" + pdfEscape(ln.text) + ") Tj ET");
+      });
+      var stream = streamLines.join("\n");
+      objs[pageObj] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contentObj + " 0 R >>";
+      objs[contentObj] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream";
+    });
+    objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+    objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
+    var total = 4 + pages.length*2;
+    var pdf = "%PDF-1.4\n", offsets = [0];
+    for(var n=1; n<=total; n++){
+      offsets[n] = pdf.length;
+      pdf += n + " 0 obj\n" + objs[n] + "\nendobj\n";
+    }
+    var xrefAt = pdf.length;
+    pdf += "xref\n0 " + (total+1) + "\n0000000000 65535 f \n";
+    for(var k=1; k<=total; k++){
+      pdf += ("0000000000" + offsets[k]).slice(-10) + " 00000 n \n";
+    }
+    pdf += "trailer\n<< /Size " + (total+1) + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF";
+    return pdf;
+  }
+  function downloadPDF(entry){
+    var pdf = buildPDF(entry);
+    var bytes = new Uint8Array(pdf.length);
+    for(var i=0;i<pdf.length;i++){ bytes[i] = pdf.charCodeAt(i) & 0xff; }
+    var blob = new Blob([bytes], {type:"application/pdf"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "crazy-bitch-" + entry.date + ".pdf";
+    a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    exportStatus.textContent = "PDF downloaded for " + prettyDate(entry.date) + ".";
+  }
+  /* PDF-BUILDER-END */
+
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    shareEntry(lastSaved);
+  });
+  document.getElementById("pdfBtn").addEventListener("click", function(){
+    if(!lastSaved){ exportStatus.textContent = "Save today's entry first."; return; }
+    try { downloadPDF(lastSaved); }
+    catch(e){ renderPrint(lastSaved); window.print(); exportStatus.textContent = "Download didn't work in this browser — print sheet opened instead, pick Save as PDF."; }
+  });
+  document.getElementById("tellBtn").addEventListener("click", function(){
+    if(!lastSaved){ exportStatus.textContent = "Save today's entry first."; return; }
+    var note = "I made a new Crazy Bitch journal entry for " + prettyDate(lastSaved.date) + " — I'll send you the PDF if you want to read it. 💗";
+    if(navigator.share){
+      navigator.share({title: "Crazy Bitch — new entry " + lastSaved.date, text: note})
+        .then(function(){ exportStatus.textContent = "Share sheet opened — pick who to tell."; },
+              function(){ exportStatus.textContent = "Share closed — nobody was told."; });
+    } else {
+      exportStatus.textContent = "Sharing isn't available in this browser — use Copy text instead.";
+    }
+  });
+  document.getElementById("txtBtn").addEventListener("click", function(){
+    if(!lastSaved){ exportStatus.textContent = "Save today's entry first."; return; }
+    var blob = new Blob([entryText(lastSaved)], {type:"text/plain"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "crazy-bitch-" + lastSaved.date + ".txt";
+    a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    exportStatus.textContent = "Text copy downloaded for " + prettyDate(lastSaved.date) + ".";
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(!lastSaved){ exportStatus.textContent = "Save today's entry first."; return; }
+    var done = function(){ exportStatus.textContent = "Copied — paste it wherever you want to keep it."; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(entryText(lastSaved)).then(done, function(){ exportStatus.textContent = "Copy didn't work in this browser — use Download as text instead."; });
+    } else { exportStatus.textContent = "Copy isn't available here — use Download as text instead."; }
+  });
+
+  dateInput.value = todayISO();
+  dateInput.addEventListener("change", function(){
+    var all = loadAll();
+    if(all[dateInput.value]){ fillForm(all[dateInput.value].answers); saveStatus.textContent = "There's already an entry for " + prettyDate(dateInput.value) + " — it's loaded for editing."; lastSaved = all[dateInput.value]; exportCard.hidden = false; renderPrint(lastSaved); }
+    else { fillForm({}); saveStatus.textContent = ""; }
+  });
+  renderList();
+})();
+</script>
+</body>
+</html>
