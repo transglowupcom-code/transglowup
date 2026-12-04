@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crazy Bitch — Daily Mental Health Journal</title>
-<meta name="description" content="A private, free, end-of-day voice journal. One entry a day, saved on your own device, exported as a dated PDF you choose to share.">
+<title>Chronicles of a Crazy Bitch — Daily Mental Health Journal</title>
+<meta name="description" content="Chronicles of a Crazy Bitch: a private, free, end-of-day voice journal. One entry a day, saved on your own device, exported as a dated PDF you choose to share.">
 <meta name="theme-color" content="#ffb3d9">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -80,7 +80,7 @@
 </head>
 <body>
 <header>
-  <h1>☁️ Crazy Bitch ☁️</h1>
+  <h1>☁️ Chronicles of a Crazy Bitch ☁️</h1>
   <p>✦ Your private end-of-day journal, up in the cotton-candy clouds ✦ Speak or type, once a day — then save it as a dated PDF, only if and when you choose to share it.</p>
 </header>
 
@@ -125,7 +125,7 @@
 </main>
 
 <footer>
-  <p>Crazy Bitch — a daily journal, with a mental-health focus. Made for Dev, free, no account, no upload.</p>
+  <p>Chronicles of a Crazy Bitch — a daily journal, with a mental-health focus. Made for Dev, free, no account, no upload.</p>
   <p>Need support tonight? <a href="https://transglowup.com">transglowup.com</a> has a “Get help now” button.</p>
 </footer>
 
@@ -230,14 +230,14 @@
     });
   }
   function entryText(entry){
-    var out = ["Crazy Bitch — Daily Journal", prettyDate(entry.date), ""];
+    var out = ["Chronicles of a Crazy Bitch", prettyDate(entry.date), ""];
     QUESTIONS.forEach(function(q){
       out.push(q.label, entry.answers[q.id] || "—", "");
     });
     return out.join("\n");
   }
   function renderPrint(entry){
-    var html = "<h2>Crazy Bitch — Daily Journal</h2><p class='pdate'>" + prettyDate(entry.date) + "</p>";
+    var html = "<h2>Chronicles of a Crazy Bitch</h2><p class='pdate'>" + prettyDate(entry.date) + "</p>";
     QUESTIONS.forEach(function(q){
       var v = (entry.answers[q.id] || "—").replace(/&/g,"&amp;").replace(/</g,"&lt;");
       html += "<h3>" + q.label + "</h3><p>" + v + "</p>";
@@ -298,7 +298,7 @@
   function shareEntry(entry){
     if(!entry){ exportStatus.textContent = "Save today's entry first."; return; }
     if(navigator.share){
-      navigator.share({title: "Crazy Bitch — " + prettyDate(entry.date), text: entryText(entry)})
+      navigator.share({title: "Chronicles of a Crazy Bitch — " + prettyDate(entry.date), text: entryText(entry)})
         .then(function(){ exportStatus.textContent = "Share sheet opened for " + prettyDate(entry.date) + " — pick who gets it."; },
               function(){ exportStatus.textContent = "Share closed — nothing was sent."; });
     } else {
@@ -334,7 +334,7 @@
   }
   function buildPDF(entry){
     var lines = [];
-    lines.push({text:pdfClean("Crazy Bitch — Daily Journal"), font:"F2", size:20, h:28});
+    lines.push({text:pdfClean("Chronicles of a Crazy Bitch"), font:"F2", size:20, h:28});
     lines.push({text:pdfClean(prettyDate(entry.date)), font:"F1", size:12, h:18});
     lines.push({text:"", font:"F1", size:12, h:10});
     QUESTIONS.forEach(function(q){
@@ -394,7 +394,7 @@
     var blob = new Blob([bytes], {type:"application/pdf"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "crazy-bitch-" + entry.date + ".pdf";
+    a.download = "chronicles-of-a-crazy-bitch-" + entry.date + ".pdf";
     a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
     exportStatus.textContent = "PDF downloaded for " + prettyDate(entry.date) + ".";
   }
@@ -410,9 +410,9 @@
   });
   document.getElementById("tellBtn").addEventListener("click", function(){
     if(!lastSaved){ exportStatus.textContent = "Save today's entry first."; return; }
-    var note = "I made a new Crazy Bitch journal entry for " + prettyDate(lastSaved.date) + " — I'll send you the PDF if you want to read it. 💗";
+    var note = "I made a new Chronicles of a Crazy Bitch entry for " + prettyDate(lastSaved.date) + " — I'll send you the PDF if you want to read it. 💗";
     if(navigator.share){
-      navigator.share({title: "Crazy Bitch — new entry " + lastSaved.date, text: note})
+      navigator.share({title: "Chronicles of a Crazy Bitch — new entry " + lastSaved.date, text: note})
         .then(function(){ exportStatus.textContent = "Share sheet opened — pick who to tell."; },
               function(){ exportStatus.textContent = "Share closed — nobody was told."; });
     } else {
@@ -424,7 +424,7 @@
     var blob = new Blob([entryText(lastSaved)], {type:"text/plain"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "crazy-bitch-" + lastSaved.date + ".txt";
+    a.download = "chronicles-of-a-crazy-bitch-" + lastSaved.date + ".txt";
     a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
     exportStatus.textContent = "Text copy downloaded for " + prettyDate(lastSaved.date) + ".";
   });
