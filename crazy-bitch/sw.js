@@ -1,6 +1,6 @@
 /* Crazy Bitch service worker — lets the journal install like an app and
    open offline. Cache name bumps on every restyle/redeploy so updates land. */
-var CACHE = "crazy-bitch-v2";
+var CACHE = "crazy-bitch-v3";
 var FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (ev) {
