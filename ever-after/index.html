@@ -663,6 +663,13 @@
   @media (min-height:521px){
     #everWander,#devWander{width:clamp(150px,19.5vh,190px)}
   }
+
+  /* Perspective room + statue bust Dec12 */
+  .statue-bust{position:fixed;left:2vw;bottom:19.5vh;z-index:3;width:clamp(64px,10.5vh,100px);
+    filter:drop-shadow(0 14px 16px rgba(20,8,32,.55));cursor:grab}
+  .statue-bust img{display:block;width:100%;height:auto;pointer-events:none}
+  .empty-shelf{left:69.8% !important;top:35% !important;width:10.6% !important;height:40% !important}
+  @media (orientation:landscape) and (max-height:520px){.statue-bust{width:54px;bottom:25vh;left:1vw}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -836,6 +843,7 @@
   <button class="reset-tucked" id="resetArrange" type="button" title="Put everything back where it started">↺ reset room</button>
   <button class="daynight" id="dayNight" type="button" aria-label="Toggle day and night">🌙</button>
   <div class="empty-shelf" title="Dev's empty shelf — drag your things onto it"></div>
+  <div class="statue-bust" title="Little statue — drag me anywhere"><img src="statue-bust.webp" alt="Marble statue bust with small horns on a pedestal"></div>
   <div class="credit">© 2026 TransGlowUp · All rights reserved</div>
   <button class="radio-player" id="radioBtn" type="button" title="Ever After radio — Spotify" aria-label="Open Spotify radio">📻</button>
   <div class="radio-panel" id="radioPanel"><h2>📻 Ever After radio</h2><div id="radioEmbed"></div><div class="row"><input id="radioInput" type="url" placeholder="Paste your Spotify playlist / radio link…" aria-label="Spotify link"><button id="radioSave" type="button">Play</button></div><p>Paste your Spotify playlist, album, artist or show link — it saves here. Full songs play when you're logged into Spotify in this browser.</p></div>
@@ -1032,7 +1040,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // x = center position in vw, depth = scale, lift = px up-room (perspective)
   var spots = [
-    { id:"couch",   x:50, depth:1.0, lift:64, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit with me"] },
+    { id:"couch",   x:50, depth:1.0, lift:52, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit with me"] },
     { id:"fire",    x:38, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
     { id:"desk",    x:30, depth:1.0, lift:0,  pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
     { id:"gallery", x:64, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
@@ -1107,11 +1115,11 @@ document.getElementById("toggleListen").addEventListener("click", function () {
 
 // ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
 (function freeReign(){
-  var sel=".pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
+  var sel=".statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
   var items=document.querySelectorAll(sel);
   var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree")||"{}");}catch(e){}
   function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
-  function apply(el,st){el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+st.k+")";}
+  function apply(el,st){var d=el.classList.contains("statue-bust")?Math.max(.62,Math.min(1.4,1+st.y/window.innerHeight*.85)):1;el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+(st.k*d)+")";if(el.classList.contains("statue-bust"))el.style.zIndex=st.y>40?6:3;}
   function persist(){try{localStorage.setItem("depthtopFree",JSON.stringify(saved));}catch(e){}}
   items.forEach(function(el,i){
     var id=(el.className&&el.className.baseVal!==undefined?"svg":String(el.className)).split(" ").join("-")+"-"+i;
@@ -1147,7 +1155,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var wrap=document.getElementById("devWander"), img=document.getElementById("devImg"), bubble=document.getElementById("devBubble");
   if(!wrap||!img) return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var spots=[{id:"couch",x:44,lift:64,pause:[9000,14000],lines:["Scoot over, Ever","Fire's nice tonight"]},
+  var spots=[{id:"couch",x:44,lift:52,pause:[9000,14000],lines:["Scoot over, Ever","Fire's nice tonight"]},
     {id:"tea",x:66,lift:0,pause:[7000,11000],lines:["Tea time, sugar","Hot, full, fresh"]},
     {id:"fire",x:56,lift:6,pause:[5000,8000],lines:["Warm boots, warm heart"]},
     {id:"gallery",x:34,lift:12,pause:[4500,7000],lines:["Look at us, Ever"]},
