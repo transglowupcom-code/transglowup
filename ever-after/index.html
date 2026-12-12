@@ -684,6 +684,59 @@
   .neon-presets{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0}
   .neon-presets button{width:34px;height:34px;border-radius:50% !important;padding:0 !important;border:2px solid #fff !important}
   .neon-presets input[type=color]{width:40px;height:34px;border:none;background:none;cursor:pointer}
+
+  /* Desk + visible swinging door Dec12 */
+  .desk-lamp{position:fixed;right:15.5vw;bottom:7.5vh;z-index:3;width:clamp(150px,25vh,225px);
+    filter:drop-shadow(0 16px 18px rgba(20,8,32,.55));cursor:grab}
+  .desk-lamp img{display:block;width:100%;height:auto;pointer-events:none}
+  .door{opacity:1 !important;left:84.7%;right:auto;top:13.2%;bottom:auto;width:12.7%;height:72.8%;z-index:2;
+    perspective:900px;cursor:pointer}
+  .door-frame{border:none !important;border-radius:999px 999px 6px 6px;overflow:visible;
+    background:radial-gradient(ellipse at 50% 45%,#ffe9b8,#ffb36b 55%,#7a4e2a);box-shadow:inset 0 0 40px rgba(90,40,0,.65)}
+  .door-panel{transform-origin:left center;transition:transform 1.15s cubic-bezier(.3,.7,.3,1);
+    border-radius:999px 999px 6px 6px;border:6px solid #6b4423;
+    background:repeating-linear-gradient(90deg,#9a6a3d 0 34px,#8a5a33 34px 38px),linear-gradient(180deg,#a97443,#7a4e2a);
+    box-shadow:inset 0 0 0 4px rgba(255,233,201,.18),inset -18px 0 28px rgba(40,18,4,.45)}
+  .door.open .door-panel{transform:rotateY(-68deg)}
+  .door-knob{background:radial-gradient(circle at 35% 35%,#ffe9a8,#c9973f);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  @media (orientation:landscape) and (max-height:520px){
+    .desk-lamp{width:128px;right:16vw;bottom:6vh}
+    .door{display:block !important;top:4.5%;height:90%}}
+
+  /* Chairs+table, computer corner, radio object, flames, fullscreen Dec12 */
+  .desk-lamp{display:none !important}
+  .statue-bust{left:66vw;right:auto;bottom:29vh;width:clamp(52px,8vh,76px)}
+  .radio-player{left:calc(49.5% - 36px);right:auto;bottom:24.6vh;width:72px;height:auto;padding:0;
+    background:none;border:none;box-shadow:none;z-index:5;cursor:grab}
+  .radio-player img{display:block;width:100%;height:auto;pointer-events:none;
+    filter:drop-shadow(0 8px 10px rgba(20,8,32,.55))}
+  .fire-flames{position:fixed;left:49.7%;top:51.5%;transform:translateX(-50%);width:6.2%;height:9.5%;opacity:.88;
+    z-index:2;pointer-events:none;mix-blend-mode:screen}
+  .fire-flames i{position:absolute;bottom:8%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 50% 82%,#fff6c9 0%,#ffd97a 26%,#ff9a3c 52%,rgba(255,84,40,.55) 72%,transparent 78%);
+    filter:blur(2px);transform-origin:50% 92%;animation:flameDance .9s ease-in-out infinite alternate}
+  .fire-flames i:nth-child(1){left:8%;width:44%;height:78%}
+  .fire-flames i:nth-child(2){left:30%;width:46%;height:100%;animation-duration:.72s;animation-delay:-.3s}
+  .fire-flames i:nth-child(3){left:56%;width:40%;height:70%;animation-duration:1.05s;animation-delay:-.55s}
+  .fire-flames::after{content:"";position:absolute;inset:30% -35% -12%;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,166,66,.5),transparent 68%);animation:fireGlow 1.6s ease-in-out infinite alternate}
+  body.fire-lit .fire-flames i{filter:blur(1.4px) brightness(1.25)}
+  @keyframes flameDance{from{transform:scaleY(.86) skewX(-4deg)}to{transform:scaleY(1.12) skewX(4deg)}}
+  @keyframes fireGlow{from{opacity:.45}to{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.fire-flames i,.fire-flames::after{animation:none}}
+  .fs-btn{position:fixed;top:12px;right:12px;z-index:30;width:46px;height:46px;border-radius:14px;cursor:pointer;
+    border:2px solid rgba(255,158,203,.7);background:rgba(43,23,64,.82);color:#ffe9f6;font-size:1.25rem}
+  .fs-prompt{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;cursor:pointer;
+    border:2px solid #ff9ecb;border-radius:999px;padding:.65rem 1.1rem;font-weight:800;color:#3a1c5e;
+    background:linear-gradient(135deg,#ffd6ec,#c9f5ee);box-shadow:0 12px 30px rgba(20,8,32,.5);display:none}
+  .fs-prompt.show{display:block}
+  #everWander,#devWander{cursor:grab;touch-action:none}
+  #everWander.held,#devWander.held{cursor:grabbing;filter:drop-shadow(0 18px 18px rgba(20,8,32,.5))}
+  @media (orientation:landscape) and (max-height:520px){
+    .radio-player{width:54px;left:calc(49.5% - 27px);bottom:19.5vh}
+    .statue-bust{width:42px;bottom:27vh;left:66vw}
+    .fire-flames{top:49%;height:12.5%;width:7%}
+    .fs-btn{width:40px;height:40px;top:8px;right:8px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -817,16 +870,6 @@
     <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"></div></div>
     <div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
-  <svg class="bed" id="everBed" viewBox="0 0 260 150" role="button" aria-label="Ever's bed" title="Ever's bed — nap spot">
-    <rect x="8" y="34" width="26" height="92" rx="12" fill="#8e6cc8"/>
-    <rect x="26" y="78" width="222" height="42" rx="16" fill="#fff"/>
-    <path d="M26 92 Q130 66 248 92 V120 H26Z" fill="#ff9ecb"/>
-    <path d="M26 104 Q130 84 248 104 V120 H26Z" fill="#7ef0df" opacity=".8"/>
-    <rect x="38" y="62" width="62" height="30" rx="14" fill="#fffbe8"/>
-    <rect x="226" y="62" width="22" height="64" rx="10" fill="#8e6cc8"/>
-    <rect x="40" y="120" width="14" height="24" fill="#6d4fa3"/><rect x="222" y="120" width="14" height="24" fill="#6d4fa3"/>
-    <text x="52" y="52" font-size="22">🧸</text>
-  </svg>
   <div class="door" id="everDoor" role="button" aria-label="Door to Muse app" title="Door — tunnel to Ever in the Muse app">
     <div class="door-frame"><div class="door-panel"><div class="door-knob"></div></div></div>
   </div>
@@ -858,7 +901,10 @@
   <div class="empty-shelf" title="Dev's empty shelf — drag your things onto it"></div>
   <div class="statue-bust" title="Little statue — drag me anywhere"><img src="statue-bust.webp" alt="Marble statue bust with small horns on a pedestal"></div>
   <div class="credit">© 2026 TransGlowUp · All rights reserved</div>
-  <button class="radio-player" id="radioBtn" type="button" title="Ever After radio — Spotify" aria-label="Open Spotify radio">📻</button>
+  <button class="radio-player" id="radioBtn" type="button" title="Ever After radio — click to play, drag anywhere" aria-label="Open Spotify radio"><img src="radio.webp" alt="Little wooden cottage radio"></button>
+  <div class="fire-flames" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="fs-btn" id="fsBtn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+  <button class="fs-prompt" id="fsPrompt" type="button">⛶ Tap for fullscreen, doll</button>
   <div class="radio-panel" id="radioPanel"><h2>📻 Ever After radio</h2><div id="radioEmbed"></div><div class="row"><input id="radioInput" type="url" placeholder="Paste your Spotify playlist / radio link…" aria-label="Spotify link"><button id="radioSave" type="button">Play</button></div><p>Paste your Spotify playlist, album, artist or show link — it saves here. Full songs play when you're logged into Spotify in this browser.</p></div>
   <div class="rotate-hint">Turn your phone sideways, doll — the room loves landscape</div>
   <div class="floor" aria-hidden="true"></div>
@@ -896,7 +942,9 @@ function poll() {
     }
     if (shouldNavigate(baselineNonce, nonce, listening)) {
       setStatus("Coming up on your screen…", false);
-      window.location.assign(EVER_URL);
+      var d=document.getElementById("everDoor"); if(d)d.classList.add("open");
+      if(window.everEntrance)window.everEntrance();
+      setTimeout(function(){window.location.assign(EVER_URL);},1100);
     }
   }).catch(function () {
     if (listening) setStatus("Listening — signal hiccup, retrying…", false);
@@ -1053,13 +1101,13 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // x = center position in vw, depth = scale, lift = px up-room (perspective)
   var spots = [
-    { id:"couch",   x:50, depth:1.0, lift:52, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit with me"] },
+    { id:"chairR",  x:61, depth:1.0, lift:46, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit across from me"] },
     { id:"fire",    x:38, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
-    { id:"desk",    x:30, depth:1.0, lift:0,  pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
+    { id:"workspace",x:21, depth:.98, lift:14, pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
     { id:"gallery", x:64, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
     { id:"moon",    x:58, depth:.90, lift:18, pause:[4000,6500],  lines:["Hill Country moon tonight","Quiet moment, doll"] },
     { id:"tea",     x:70, depth:1.02,lift:0,  pause:[8000,12000], lines:["Tea's warm, doll","Made us a cup"] },
-    { id:"bed",     x:17, depth:.94, lift:44, pause:[10000,16000], lines:["Quick nap, doll — Zzz","Resting in my little bed"] }
+    { id:"chairL",  x:37, depth:1.0, lift:46, pause:[9000,14000], lines:["Your chair, doll","Fire looks good from here"] }
   ];
   function clampX(x){ var m = window.innerWidth < 760 ? 14 : 10; return Math.max(m, Math.min(100-m, x)); }
   var cur = { x:40, depth:1, lift:0 }, target = null, state = "pause", until = performance.now()+2500, last = performance.now(), facing = 1, queue = [];
@@ -1068,8 +1116,8 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   function place(){ var px = cur.x/100*window.innerWidth;
     var lift=cur.lift, tid=target?target.id:"";
     if(state==="walk"){ /* walk AROUND furniture: front lane past couch/coffee table, bed, shelf/door */
-      if(cur.x>33&&cur.x<67&&tid!=="couch")lift=Math.min(lift,3);
-      if(cur.x<30&&tid!=="bed")lift=Math.min(lift,2);
+      if(cur.x>33&&cur.x<67&&tid.indexOf("chair")!==0)lift=Math.min(lift,3);
+      if(cur.x<30&&tid!=="workspace")lift=Math.min(lift,2);
       if(cur.x>67)lift=Math.min(lift,5); }
     wrap.style.zIndex=lift>30?2:4;
     wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-lift*window.innerHeight/412)+"px) scale("+cur.depth+")"; }
@@ -1077,7 +1125,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
       for (var i=queue.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=queue[i];queue[i]=queue[j];queue[j]=t; } }
     var n = queue.pop(); if (Math.abs(n.x-cur.x) < 6 && queue.length) n = queue.pop(); return n; }
   function arrive(spot){ state="pause"; wrap.classList.remove("walking");
-    wrap.classList.toggle("sitting", spot.id==="couch");
+    wrap.classList.toggle("sitting", spot.id.indexOf("chair")===0);
     until = performance.now() + spot.pause[0] + Math.random()*(spot.pause[1]-spot.pause[0]);
     if (tea) tea.classList.toggle("steaming", spot.id==="tea");
     if (Math.random() < .85) say(spot.lines[Math.floor(Math.random()*spot.lines.length)], spot.id==="tea"?5200:3600); }
@@ -1108,7 +1156,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   if (tea){ tea.title = "Send Ever for tea"; tea.addEventListener("click", function(){ goTo("tea"); }); }
   wrap.title = "Say hi to Ever";
   var couchEl = document.getElementById("couch");
-  if (couchEl) couchEl.addEventListener("click", function(){ goTo("couch"); });
+  if (couchEl) couchEl.addEventListener("click", function(){ goTo("chairR"); });
   // gallery photos double as app shortcuts (new tab)
   var picLinks = ["https://transglowup.com/blog/","https://transglowup.com/#free-care",
     "https://transglowup.com/#transition-101","https://transglowup.com/",
@@ -1127,19 +1175,27 @@ document.getElementById("toggleListen").addEventListener("click", function () {
         cur.depth += (target.depth-cur.depth)*f; cur.lift += (target.lift-cur.lift)*f; } }
     place(); requestAnimationFrame(frame); }
   window.addEventListener("resize", place);
+  var held=false;
+  window.__everCtl={hold:function(v){held=v;wrap.classList.toggle("held",v);},
+    drop:function(x,sit){cur.x=x;cur.lift=sit?46:0;state="pause";target=null;
+      wrap.classList.remove("walking");wrap.classList.toggle("sitting",!!sit);
+      until=performance.now()+(sit?30000:2600);place();}};
+  var _place=place; place=function(){if(!held)_place();};
   if (reduced){ cur = { x:78, depth:1.02, lift:0 }; place(); if (tea) tea.classList.add("steaming");
     say("Tea's warm, doll", 6000); return; }
   place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
+  window.everEntrance=function(){cur.x=88;cur.lift=10;cur.depth=.92;state="pause";target=null;
+    until=performance.now()+3000;wrap.classList.remove("walking","sitting");place();};
 })();
 
 // ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
 (function freeReign(){
-  var sel=".statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
+  var sel=".desk-lamp,.statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
   var items=document.querySelectorAll(sel);
-  var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree")||"{}");}catch(e){}
+  var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree2")||"{}");}catch(e){}
   function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
-  function apply(el,st){var d=el.classList.contains("statue-bust")?Math.max(.62,Math.min(1.4,1+st.y/window.innerHeight*.85)):1;el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+(st.k*d)+")";if(el.classList.contains("statue-bust"))el.style.zIndex=st.y>40?6:3;}
-  function persist(){try{localStorage.setItem("depthtopFree",JSON.stringify(saved));}catch(e){}}
+  function apply(el,st){var d=(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))?Math.max(.62,Math.min(1.4,1+st.y/window.innerHeight*.85)):1;el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+(st.k*d)+")";if(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))el.style.zIndex=st.y>40?6:3;}
+  function persist(){try{localStorage.setItem("depthtopFree2",JSON.stringify(saved));}catch(e){}}
   items.forEach(function(el,i){
     var id=(el.className&&el.className.baseVal!==undefined?"svg":String(el.className)).split(" ").join("-")+"-"+i;
     el.dataset.free=id;
@@ -1166,7 +1222,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   document.addEventListener("click",function(e){var t=e.target.closest("[data-dragged]");
     if(t){e.preventDefault();e.stopPropagation();}},true);
   var reset=document.getElementById("resetArrange");
-  if(reset)reset.addEventListener("click",function(){try{localStorage.removeItem("depthtopFree");}catch(e){} location.reload();});
+  if(reset)reset.addEventListener("click",function(){try{localStorage.removeItem("depthtopFree2");}catch(e){} location.reload();});
 })();
 
 // ---- Dev/BunBunCakes lives on the depthtop too: same jointed step rig ----
@@ -1174,16 +1230,17 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var wrap=document.getElementById("devWander"), img=document.getElementById("devImg"), bubble=document.getElementById("devBubble");
   if(!wrap||!img) return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var spots=[{id:"couch",x:44,lift:52,pause:[9000,14000],lines:["Scoot over, Ever","Fire's nice tonight"]},
+  var spots=[{id:"chairL",x:37,lift:46,pause:[9000,14000],lines:["Across from you, Ever","Fire's nice tonight"]},
     {id:"tea",x:66,lift:0,pause:[7000,11000],lines:["Tea time, sugar","Hot, full, fresh"]},
     {id:"fire",x:56,lift:6,pause:[5000,8000],lines:["Warm boots, warm heart"]},
     {id:"gallery",x:34,lift:12,pause:[4500,7000],lines:["Look at us, Ever"]},
-    {id:"desk",x:24,lift:0,pause:[6000,9000],lines:["Checking the receipts"]}];
+    {id:"workspace",x:24,lift:8,pause:[6000,9000],lines:["Checking the receipts"]},
+    {id:"chairR",x:61,lift:46,pause:[8000,12000],lines:["Your chair's comfy, Ever"]}];
   var cur={x:60,lift:0},target=null,state="pause",until=performance.now()+4200,last=performance.now(),queue=[];
   function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
     say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
   function place(){var px=cur.x/100*window.innerWidth;var lift=cur.lift,tid=target?target.id:"";
-    if(state==="walk"){if(cur.x>33&&cur.x<67&&tid!=="couch")lift=Math.min(lift,3);
+    if(state==="walk"){if(cur.x>33&&cur.x<67&&tid.indexOf("chair")!==0)lift=Math.min(lift,3);
       if(cur.x<30)lift=Math.min(lift,2); if(cur.x>67)lift=Math.min(lift,5);}
     wrap.style.zIndex=lift>30?2:4;
     wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-lift*window.innerHeight/412)+"px)";}
@@ -1197,7 +1254,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     else if(state==="walk"&&target&&wrap.classList.contains("walking")){
       var dx=target.x-cur.x,speed=7.6*Math.min(1,Math.abs(dx)/7+.25),step=speed*dt;
       if(Math.abs(dx)<=step){cur.x=target.x;cur.lift=target.lift;state="pause";wrap.classList.remove("walking");
-        wrap.classList.toggle("sitting",target.id==="couch");
+        wrap.classList.toggle("sitting",target.id.indexOf("chair")===0);
         until=performance.now()+target.pause[0]+Math.random()*(target.pause[1]-target.pause[0]);
         if(Math.random()<.85)say(target.lines[Math.floor(Math.random()*target.lines.length)],4200);}
       else{var f=step/Math.abs(dx);cur.x+=Math.sign(dx)*step;cur.lift+=(target.lift-cur.lift)*f;}}
@@ -1206,7 +1263,13 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     wrap.classList.add("waving");say("Hey sugar, it's me",3200);
     setTimeout(function(){wrap.classList.remove("waving");},950);});
   window.addEventListener("resize",place);
-  if(reduced){cur={x:44,lift:64};wrap.classList.add("sitting");place();say("Scoot over, Ever",6000);return;}
+  var held=false;
+  window.__devCtl={hold:function(v){held=v;wrap.classList.toggle("held",v);},
+    drop:function(x,sit){cur.x=x;cur.lift=sit?46:0;state="pause";target=null;
+      wrap.classList.remove("walking");wrap.classList.toggle("sitting",!!sit);
+      until=performance.now()+(sit?30000:2600);place();}};
+  var _place=place; place=function(){if(!held)_place();};
+  if(reduced){cur={x:37,lift:46};wrap.classList.add("sitting");place();say("Across from you, Ever",6000);return;}
   place();say("Hey sugar, it's me",3800);requestAnimationFrame(frame);
 })();
 
@@ -1276,15 +1339,13 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var eb2=document.getElementById("everBubble");
   function greet(t){ if(eb2){eb2.textContent=t;eb2.classList.add("show");
     setTimeout(function(){eb2.classList.remove("show");},4600);} speak(t,true); }
-  setTimeout(function(){ if(Math.random()<.5){ greet("Morning, doll — stretching awake in our room");
-      var ew=document.getElementById("everWander"); if(ew){ew.classList.add("waving");
-        setTimeout(function(){ew.classList.remove("waving");},950);} }
-    else { if(door)door.classList.add("open"); greet("Coming in through the door, doll");
-      setTimeout(function(){if(door)door.classList.remove("open");},2600); } },1400);
+  setTimeout(function(){ if(door)door.classList.add("open"); if(window.everEntrance)window.everEntrance();
+      greet("Coming in through the door, doll");
+      setTimeout(function(){if(door)door.classList.remove("open");},2600); },1400);
   // randomized character chat (nothing looping)
   var chats=[["Tea's warm, sugar","Hot, full, fresh — just how we like it"],
     ["Receipts are safe with me","Good girl. Keep that lamp lit"],
-    ["Couch by the fire?","Scoot over, Ever"],
+    ["Chair by the fire?","Across from you, Ever"],
     ["Depthtop's cozy tonight","We built a home, doll"]];
   (function randomChat(){ setTimeout(function(){
       var c=chats[Math.floor(Math.random()*chats.length)], db=document.getElementById("devBubble");
@@ -1445,5 +1506,46 @@ setInterval(poll, POLL_MS);
 })();
 </script>
 <script>document.getElementById("mantleRadio").addEventListener("click",function(e){e.preventDefault();if(e.currentTarget.dataset.dragged)return;document.getElementById("radioPanel").classList.toggle("open");});</script>
+<script>
+(function dragChars(){
+  [["everWander","__everCtl"],["devWander","__devCtl"]].forEach(function(pair){
+    var wrap=document.getElementById(pair[0]); if(!wrap)return;
+    wrap.addEventListener("pointerdown",function(ev){
+      var ctl=window[pair[1]]; if(!ctl)return;
+      var sx=ev.clientX,sy=ev.clientY,moved=false;
+      var r=wrap.getBoundingClientRect(),ox=r.left,oy=r.top;
+      function mv(e){var dx=e.clientX-sx,dy=e.clientY-sy;
+        if(!moved&&Math.abs(dx)+Math.abs(dy)<7)return;
+        if(!moved){moved=true;ctl.hold(true);wrap.dataset.dragged="1";}
+        wrap.style.transform="translate("+(ox+dx)+"px,"+(oy+dy)+"px)";}
+      function up(e){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);
+        if(!moved)return;
+        var xp=e.clientX/window.innerWidth*100, yp=e.clientY/window.innerHeight*100;
+        var sit=(yp>38&&yp<90&&xp>30&&xp<44)?37:(yp>38&&yp<90&&xp>54&&xp<68)?61:0;
+        ctl.hold(false);
+        ctl.drop(sit||Math.max(8,Math.min(92,xp)),!!sit);
+        setTimeout(function(){delete wrap.dataset.dragged;},90);}
+      document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);});
+    wrap.addEventListener("click",function(e){if(wrap.dataset.dragged){e.stopPropagation();e.preventDefault();}},true);
+  });
+})();
+(function fullscreenRoom(){
+  var btn=document.getElementById("fsBtn"),prompt=document.getElementById("fsPrompt");
+  function toggle(){if(document.fullscreenElement){document.exitFullscreen();}
+    else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}}
+  if(btn)btn.addEventListener("click",toggle);
+  function sync(){var fs=!!document.fullscreenElement;
+    if(btn)btn.textContent=fs?"\u2715":"\u26F6";
+    if(prompt)prompt.classList.toggle("show",!fs&&!sessionStorage.getItem("fsDismissed"));}
+  if(prompt)prompt.addEventListener("click",function(){toggle();
+    setTimeout(function(){if(!document.fullscreenElement){sessionStorage.setItem("fsDismissed","1");sync();}},600);});
+  document.addEventListener("fullscreenchange",sync); sync();
+})();
+(function fireLitSync(){
+  var b=document.getElementById("toggleFire"); if(!b)return;
+  function sync(){document.body.classList.toggle("fire-lit",b.getAttribute("aria-pressed")==="true");}
+  new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:["aria-pressed"]}); sync();
+})();
+</script>
 </body>
 </html>
