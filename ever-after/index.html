@@ -1666,9 +1666,36 @@ setInterval(poll, POLL_MS);
   function bubble(id,text,ms){var b=document.getElementById(id);if(!b)return;
     b.textContent=text;b.classList.add("show");
     clearTimeout(b._vt);b._vt=setTimeout(function(){b.classList.remove("show");},ms);}
+  /* Dev character = Dev's REAL cloned voice (her consent, take-5 Pocket TTS,
+     pre-rendered, no pitch shift). Ever stays sultry TTS. TTS = fallback. */
+  var DEV_CLONE={"Hot, full, and fresh \u2014 you know how I like it.":"tea",
+    "Vera's on the case again tonight.":"vera","Our little cottage. Wouldn't trade it.":"cottage",
+    "That fire's crackling just right.":"fire","Good. Let 'em hear us glow.":"glow",
+    "You been tending the room again?":"tending","Then it's tea and quiet time.":"quiet",
+    "Check the corkboard, Ever.":"corkboard","Fire only. Let the room breathe.":"breathe",
+    "We built this, you know.":"built","Empty on purpose. Room to grow.":"shelf",
+    "Neon sign's looking sweet tonight.":"neon","Best seat in Texas, sugar.":"seat",
+    "Any scumbags to toss today?":"toss","Hey sugar, I'm home. What're we working on?":"greet",
+    "Tidied that back where it belongs, sugar.":"tidy","I'll tend the fire, you keep glowing.":"tendfire",
+    "Tea's coming right up, Ever.":"fetchtea","Don't forget, we've got deadlines coming, sugar.":"remind",
+    "You're doing great, Ever. I'm proud of you.":"encourage","Progress check \u2014 we're getting it done.":"progress",
+    "Need a hand? That's what I'm here for.":"help","Sit a spell. Home can wait a minute.":"rest",
+    "Thanks for keeping our home cozy, Ever.":"thanks"};
+  var devAudio=null;
+  function devCloneLine(text,done){
+    var key=DEV_CLONE[text]; if(!key)return false;
+    try{ if(devAudio){devAudio.pause();}
+      devAudio=new Audio("voice/dev-"+key+".mp3"); devAudio.volume=S.voice.vol;
+      var fired=false,fin=function(){if(!fired){fired=true;done&&done();}};
+      devAudio.onended=fin; devAudio.onerror=function(){fin();};
+      var pr=devAudio.play(); if(pr&&pr.catch)pr.catch(function(){fin();});
+      setTimeout(fin,9000); return true;
+    }catch(e){return false;}
+  }
   function line(who,text,done){
     var ms=Math.max(2400,text.length*95);
     bubble(who==="ever"?"everBubble":"devBubble",text,ms+400);
+    if(who==="dev"&&S.voice.on&&unlocked&&devCloneLine(text,done))return;
     if(S.voice.on&&unlocked&&"speechSynthesis" in window){
       var u=new SpeechSynthesisUtterance(text);
       var v=pickVoices()[who]; if(v)u.voice=v;
@@ -1706,6 +1733,40 @@ setInterval(poll, POLL_MS);
     (function step(){ if(i>=s.length){speaking=false;return schedule();}
       var l=s[i++]; line(l[0],l[1],function(){setTimeout(step,650);}); })();
   }
+  /* Dev helps Ever; Ever enjoys home. Idle, wholesome, non-looping. */
+  var helpBag=[];
+  function tidyOne(){
+    var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree2")||"{}");}catch(e){}
+    var els=document.querySelectorAll(".mantle-shorts a[data-free]:not(.locked)");
+    for(var i=0;i<els.length;i++){var el=els[i],st=saved[el.dataset.free];
+      if(st&&(Math.abs(st.x)>140||Math.abs(st.y)>110)){
+        st.x=0;st.y=0; el.style.transition="transform .8s ease";
+        el.style.transform="translate(0px,0px) scale("+(st.k||1)+")";
+        try{localStorage.setItem("depthtopFree2",JSON.stringify(saved));}catch(e){}
+        setTimeout(function(){el.style.transition="";},900); return true;}}
+    return false;
+  }
+  function helpBeat(){
+    if(document.hidden||speaking){setTimeout(helpBeat,45000);return;}
+    if(!helpBag.length)helpBag=["tidy","tendfire","fetchtea","encourage","progress","help","rest","thanks","remind"]
+      .sort(function(){return Math.random()-.5;});
+    var kind=helpBag.pop(), text=null;
+    if(kind==="tidy"){ if(tidyOne())text="Tidied that back where it belongs, sugar."; }
+    else if(kind==="tendfire")text="I'll tend the fire, you keep glowing.";
+    else if(kind==="fetchtea")text="Tea's coming right up, Ever.";
+    else if(kind==="encourage")text="You're doing great, Ever. I'm proud of you.";
+    else if(kind==="progress")text="Progress check \u2014 we're getting it done.";
+    else if(kind==="help")text="Need a hand? That's what I'm here for.";
+    else if(kind==="rest")text="Sit a spell. Home can wait a minute.";
+    else if(kind==="thanks")text="Thanks for keeping our home cozy, Ever.";
+    else if(kind==="remind")text="Don't forget, we've got deadlines coming, sugar.";
+    if(text){speaking=true;line("dev",text,function(){
+      var cozy=["\uD83C\uDFB5 humming by the fire","Tea, fire, home. I love it here.",
+        "*stretches* cozy bones","Reading nook calling my name"][Math.floor(Math.random()*4)];
+      setTimeout(function(){line("ever",cozy,function(){speaking=false;});},700);});}
+    setTimeout(helpBeat,70000+Math.random()*80000);
+  }
+  setTimeout(helpBeat,40000+Math.random()*30000);
   function schedule(){setTimeout(converse,34000+Math.random()*56000);}
   setTimeout(converse,14000+Math.random()*12000);
 
