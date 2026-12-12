@@ -451,6 +451,53 @@
   @media (prefers-reduced-motion: reduce) {
     .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, #devWander .ever-body, .foot-shadow, .tea-table .steam path { animation: none !important; }
   }
+
+  /* ===== POLISH: real image legs, free-reign drag, mantle neon, segmented window ===== */
+  .char { position: relative; width: 100%; }
+  .char img { display: block; width: 100%; height: auto; }
+  .char .leg-img { position: absolute; inset: 0; z-index: 1; }
+  .char .torso-img { position: relative; z-index: 2; }
+  .ever-char .torso-img { clip-path: inset(0 0 37% 0); }
+  .ever-char .leg-l { clip-path: inset(59% 49% 0 0); transform-origin: 43% 61%; }
+  .ever-char .leg-r { clip-path: inset(59% 0 0 49%); transform-origin: 57% 61%; }
+  .dev-char .torso-img { clip-path: inset(0 0 28% 0); }
+  .dev-char .leg-l { clip-path: inset(68% 49% 0 0); transform-origin: 43% 70%; }
+  .dev-char .leg-r { clip-path: inset(68% 0 0 49%); transform-origin: 57% 70%; }
+  .walking .char .leg-l { animation: realStep .5s ease-in-out infinite; }
+  .walking .char .leg-r { animation: realStep .5s ease-in-out infinite; animation-delay: -.25s; }
+  @keyframes realStep { 0%,100% { transform: rotate(11deg); } 50% { transform: rotate(-11deg); } }
+  .sitting .char .leg-l, .sitting .char .leg-r { transform: rotate(0deg) scaleY(.58); }
+  .sitting .ever-body { transform: scale(.94); }
+  #everWander, #devWander { width: clamp(95px,13.5vh,135px); }
+  .ever-legs { display: none !important; }
+  /* segmented window overlay aligned to bg window */
+  .window-segments { position: fixed; left: 12.6%; top: 17.5%; width: 26.8%; height: 42.5%;
+    z-index: 1; pointer-events: auto; border: 7px solid rgba(146,96,52,.92); border-radius: 6px;
+    box-shadow: inset 0 0 0 3px rgba(255,230,200,.35), 0 10px 24px rgba(43,23,64,.25);
+    background:
+      linear-gradient(90deg, transparent calc(33.3% - 4px), rgba(146,96,52,.92) calc(33.3% - 4px), rgba(146,96,52,.92) calc(33.3% + 4px), transparent calc(33.3% + 4px)),
+      linear-gradient(90deg, transparent calc(66.6% - 4px), rgba(146,96,52,.92) calc(66.6% - 4px), rgba(146,96,52,.92) calc(66.6% + 4px), transparent calc(66.6% + 4px)),
+      linear-gradient(0deg, transparent calc(50% - 4px), rgba(146,96,52,.92) calc(50% - 4px), rgba(146,96,52,.92) calc(50% + 4px), transparent calc(50% + 4px)); }
+  @media (max-width: 900px) { .window-segments { display: none; } }
+  /* bulb neon sign on mantle */
+  .bulb-lamp { bottom: 63.5vh; z-index: 5; padding: 6px 14px; border-radius: 22px;
+    background: radial-gradient(ellipse at 50% 55%, rgba(255,122,192,.34), rgba(64,224,208,.16) 62%, transparent 78%); }
+  .bulb-lamp img { height: 108px; filter: saturate(1.45) contrast(1.18) brightness(1.08)
+    drop-shadow(0 0 5px #ff7ac0) drop-shadow(0 0 14px #ff4fa3) drop-shadow(0 0 30px rgba(64,224,208,.85)); }
+  /* free-reign drag/resize */
+  [data-free] { cursor: grab; touch-action: none; }
+  [data-free]:hover { outline: 2px dashed rgba(255,79,163,.55); outline-offset: 3px; }
+  [data-free].dragging { cursor: grabbing; outline: 2px dashed #ff4fa3; }
+  .corner-grip { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; z-index: 9;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%,#fff,#ff7ac0 65%,#c7519c);
+    border: 2px solid #fff; box-shadow: 0 3px 8px rgba(43,23,64,.45); cursor: nwse-resize;
+    opacity: 0; transition: opacity .15s ease; }
+  [data-free]:hover .corner-grip, [data-free].dragging .corner-grip { opacity: 1; }
+  h1 { pointer-events: auto; }
+  .reset-tucked { position: fixed; right: 8px; bottom: 8px; z-index: 8; font-size: .72rem;
+    padding: .3rem .6rem; opacity: .55; background: rgba(255,255,255,.8); }
+  .reset-tucked:hover { opacity: 1; }
+  .arrange-bar { display: none !important; }
 </style>
 </head>
 <body>
@@ -540,15 +587,7 @@
   <div class="big-shelf"><span class="shelf-label">✨ DEPTHTOP</span>
     <a class="bulb-link" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp home">
       <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo"></a></div>
-  <div class="arrange-bar" aria-label="Arrange the depthtop">
-    <span>🖐️ Arrange</span>
-    <button id="editToggle" type="button" aria-pressed="false">✏️ Edit mode: off</button>
-    <span><button id="sizeDown" type="button">−</button> <button id="sizeUp" type="button">+</button></span>
-    <label>Size <input id="itemSize" type="range" min="50" max="180" value="100"></label>
-    <button id="resetArrange" type="button">Reset room</button>
-    <span style="font-weight:600">drag items to move</span>
-  </div>
-  <h1>Ever After Depthtop</h1>
+    <h1>Ever After</h1>
   <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
   <p class="status"><span class="dot" id="dot"></span><span id="statusText">Listening&hellip;</span></p>
   <div class="buttons">
@@ -578,28 +617,12 @@
   </div>
   <div id="everWander" aria-hidden="true">
     <div id="everBubble"></div>
-    <div class="ever-body"><img id="everImg" src="ever.webp" alt="" width="330" height="720">
-      <svg class="ever-legs" viewBox="0 0 120 150" aria-hidden="true">
-        <g class="leg l"><path d="M42 4 L38 104" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
-          <path d="M38 104 L30 138" stroke="#f2b8c6" stroke-width="13" stroke-linecap="round"/>
-          <ellipse cx="34" cy="143" rx="17" ry="7" fill="#ff4fa3"/></g>
-        <g class="leg r"><path d="M78 4 L82 104" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
-          <path d="M82 104 L90 138" stroke="#f2b8c6" stroke-width="13" stroke-linecap="round"/>
-          <ellipse cx="86" cy="143" rx="17" ry="7" fill="#14b8a6"/></g>
-      </svg></div>
+    <div class="ever-body"><div class="char ever-char" id="everImg"><img class="leg-img leg-l" src="ever.webp" alt=""><img class="leg-img leg-r" src="ever.webp" alt=""><img class="torso-img" src="ever.webp" alt="" width="330" height="720"></div></div>
     <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div id="devWander" aria-hidden="true" title="Say hi to Dev">
     <div id="devBubble"></div>
-    <div class="ever-body"><img id="devImg" src="dev.webp" alt="" width="400" height="900">
-      <svg class="ever-legs" viewBox="0 0 120 150" aria-hidden="true">
-        <g class="leg l"><path d="M42 4 L38 100" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
-          <path d="M38 100 L32 132" stroke="#7a4a2c" stroke-width="15" stroke-linecap="round"/>
-          <ellipse cx="36" cy="140" rx="18" ry="8" fill="#5d3a2c"/></g>
-        <g class="leg r"><path d="M78 4 L82 100" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
-          <path d="M82 100 L88 132" stroke="#7a4a2c" stroke-width="15" stroke-linecap="round"/>
-          <ellipse cx="84" cy="140" rx="18" ry="8" fill="#5d3a2c"/></g>
-      </svg></div>
+    <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"></div></div>
     <div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <svg class="bed" id="everBed" viewBox="0 0 260 150" role="button" aria-label="Ever's bed" title="Ever's bed — nap spot">
@@ -638,6 +661,8 @@
   </nav>
   <a class="bulb-lamp" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp — home">
     <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo lamp"></a>
+  <div class="window-segments" aria-hidden="true"></div>
+  <button class="reset-tucked" id="resetArrange" type="button" title="Put everything back where it started">↺ reset room</button>
   <button class="daynight" id="dayNight" type="button" aria-label="Toggle day and night">🌙</button>
   <div class="floor" aria-hidden="true"></div>
 
@@ -904,36 +929,41 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
 })();
 
-// ---- Depthtop arrange: drag to move, slider to resize, persisted ----
-(function arrange(){
-  var items = document.querySelectorAll(".pic,.couch,.fireplace,.tea-table,.bookshelf,.plant,.side-lamp,.window-view,.shortcut-dock");
-  var saved = {}; try { saved = JSON.parse(localStorage.getItem("depthtopArrange")||"{}"); } catch(e){}
-  var selected = null, slider = document.getElementById("itemSize");
-  items.forEach(function(el,i){ var id = el.className.split(" ").join("-")+"-"+i; el.dataset.item = id;
-    var s = saved[id]; if (s) el.style.transform = (el.classList.contains("couch")||el.classList.contains("fireplace")||el.classList.contains("window-view")||el.classList.contains("shortcut-dock") ? "translateX(-50%) " : "") +
-      "translate("+s.x+"px,"+s.y+"px) scale("+s.k+")";
-    el.addEventListener("pointerdown", function(ev){ if (!document.body.classList.contains("editing")) return;
-      if (ev.target.closest("a,button,input") && !document.body.classList.contains("editing")) return;
-      ev.preventDefault();
-      selected = el; items.forEach(function(o){o.classList.remove("selected");}); el.classList.add("selected");
-      var cur = saved[id] || {x:0,y:0,k:1}; slider.value = Math.round(cur.k*100);
-      var sx=ev.clientX, sy=ev.clientY, ox=cur.x, oy=cur.y, moved=false;
-      function mv(e){ var dx=e.clientX-sx, dy=e.clientY-sy; if (Math.abs(dx)+Math.abs(dy)>5) moved=true;
-        cur.x=ox+dx; cur.y=oy+dy; saved[id]=cur; apply(el,cur); }
-      function up(){ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
-        try{ localStorage.setItem("depthtopArrange",JSON.stringify(saved)); }catch(e){}
-        if (moved) el.dataset.dragged="1"; setTimeout(function(){delete el.dataset.dragged;},50); }
-      document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up); });
+// ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
+(function freeReign(){
+  var sel=".pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,.window-segments,h1,.buttons,.volume";
+  var items=document.querySelectorAll(sel);
+  var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree")||"{}");}catch(e){}
+  function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
+  function apply(el,st){el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+st.k+")";}
+  function persist(){try{localStorage.setItem("depthtopFree",JSON.stringify(saved));}catch(e){}}
+  items.forEach(function(el,i){
+    var id=(el.className&&el.className.baseVal!==undefined?"svg":String(el.className)).split(" ").join("-")+"-"+i;
+    el.dataset.free=id;
+    var st=saved[id]||{x:0,y:0,k:1}; saved[id]=st; apply(el,st);
+    if(getComputedStyle(el).position==="static")el.style.position="relative";
+    var grip=document.createElement("span"); grip.className="corner-grip"; grip.title="Drag to resize"; el.appendChild(grip);
+    el.addEventListener("pointerdown",function(ev){
+      if(ev.target.closest("input,select,textarea"))return;
+      var resizing=ev.target===grip;
+      var sx=ev.clientX,sy=ev.clientY,ox=st.x,oy=st.y,ok=st.k,moved=false;
+      function mv(e){var dx=e.clientX-sx,dy=e.clientY-sy;
+        if(!moved&&Math.abs(dx)+Math.abs(dy)<6)return; moved=true; el.classList.add("dragging");
+        if(resizing){st.k=Math.max(.3,Math.min(3,ok+(dx+dy)/220));}
+        else{st.x=ox+dx;st.y=oy+dy;}
+        apply(el,st);}
+      function up(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);
+        el.classList.remove("dragging"); if(moved){persist(); el.dataset.dragged="1";
+          setTimeout(function(){delete el.dataset.dragged;},80);}}
+      document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
+    });
+    el.addEventListener("wheel",function(e){e.preventDefault();
+      st.k=Math.max(.3,Math.min(3,st.k+(e.deltaY<0?.05:-.05))); apply(el,st); persist();},{passive:false});
   });
-  function apply(el,s){ var base=(el.classList.contains("couch")||el.classList.contains("fireplace")||el.classList.contains("window-view")||el.classList.contains("shortcut-dock"))?"translateX(-50%) ":"";
-    el.style.transform = base+"translate("+s.x+"px,"+s.y+"px) scale("+s.k+")"; }
-  if (slider) slider.addEventListener("input", function(){ if(!selected) return;
-    var id=selected.dataset.item, cur=saved[id]||{x:0,y:0,k:1}; cur.k=slider.value/100; saved[id]=cur; apply(selected,cur);
-    try{ localStorage.setItem("depthtopArrange",JSON.stringify(saved)); }catch(e){} });
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-dragged]");
+    if(t){e.preventDefault();e.stopPropagation();}},true);
   var reset=document.getElementById("resetArrange");
-  if (reset) reset.addEventListener("click", function(){ try{localStorage.removeItem("depthtopArrange");}catch(e){} location.reload(); });
-  // suppress shortcut clicks after a drag
-  document.addEventListener("click", function(e){ var t=e.target.closest("[data-dragged]"); if(t){ e.preventDefault(); e.stopPropagation(); } }, true);
+  if(reset)reset.addEventListener("click",function(){try{localStorage.removeItem("depthtopFree");}catch(e){} location.reload();});
 })();
 
 // ---- Dev/BunBunCakes lives on the depthtop too: same jointed step rig ----
