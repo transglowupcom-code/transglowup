@@ -1,0 +1,16 @@
+{
+ "name": "Ever After \u2014 Depthtop",
+ "short_name": "Ever After",
+ "start_url": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#2b1740",
+ "theme_color": "#3a1c5e",
+ "icons": [
+  {
+   "src": "bulb-logo.webp",
+   "sizes": "any",
+   "type": "image/webp"
+  }
+ ]
+}
