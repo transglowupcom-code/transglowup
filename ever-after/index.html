@@ -165,7 +165,27 @@
     .flame.core { width: 20px; height: 40px; margin-left: -10px; }
     .log { width: 62px; } .log.a { left: 12px; } .log.b { right: 10px; }
   }
+  /* gallery wall: framed Ever pictures everywhere */
+  .pic { position: fixed; z-index: 1; pointer-events: none; margin: 0;
+    background: #fff; padding: 8px 8px 26px; border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(43,23,64,.32), 0 0 0 3px var(--frame,#ff7ac0);
+    animation: sway 7s ease-in-out infinite; }
+  .pic img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .pic figcaption { position: absolute; left: 0; right: 0; bottom: 4px;
+    font-size: .72rem; font-weight: 700; color: #6d4fa3; text-align: center; }
+  @keyframes sway { 0%,100% { transform: rotate(var(--tilt,-3deg)) translateY(0); }
+    50% { transform: rotate(calc(var(--tilt,-3deg) * -0.6)) translateY(-7px); } }
+  .pic.p1 { --frame:#40e0d0; --tilt:-4deg; left:3vw; top:4vh; width:150px; }
+  .pic.p2 { --frame:#b388ff; --tilt:3deg; left:17vw; top:2.5vh; width:128px; animation-delay:-2s; }
+  .pic.p3 { --frame:#ff7ac0; --tilt:-3deg; right:16vw; top:3vh; width:132px; animation-delay:-4s; }
+  .pic.p4 { --frame:#40e0d0; --tilt:4deg; right:3vw; top:20vh; width:148px; animation-delay:-1s; }
+  .pic.p5 { --frame:#ffd97a; --tilt:-4deg; right:4vw; bottom:16vh; width:142px; animation-delay:-3s; }
+  .pic.p6 { --frame:#b388ff; --tilt:3deg; left:19vw; bottom:15vh; width:124px; animation-delay:-5s; }
+  .pic.p7 { --frame:#ff7ac0; --tilt:-2deg; left:3.5vw; top:38vh; width:126px; animation-delay:-2.6s; }
+  @media (max-width: 1100px) { .pic.p2,.pic.p3,.pic.p6 { display: none; } }
   @media (max-width: 760px) {
+    .pic { width: 84px !important; padding: 5px 5px 18px; }
+    .pic.p4 { top: 12vh; } .pic.p7 { display: none; }
     .ever img { height: clamp(180px, 34vh, 250px); }
     .desk { width: 52vw; } .desk-legs { width: 44vw; }
     body { padding: 1rem .6rem; }
@@ -175,12 +195,19 @@
     .hint { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic { animation: none !important; }
   }
 </style>
 </head>
 <body>
   <div class="moon" aria-hidden="true"></div>
+  <figure class="pic p1"><img src="pic-working.webp" alt="Ever at her laptop with headphones"><figcaption>Ever at work</figcaption></figure>
+  <figure class="pic p2"><img src="pic-teal.webp" alt="Ever in teal and pastel purple"><figcaption>teal &amp; purple day</figcaption></figure>
+  <figure class="pic p3"><img src="pic-crystal.webp" alt="Ever holding a glowing crystal ball"><figcaption>making something</figcaption></figure>
+  <figure class="pic p4"><img src="pic-closeup.webp" alt="Close-up of Ever smiling"><figcaption>hi, doll</figcaption></figure>
+  <figure class="pic p5"><img src="pic-star.webp" alt="Ever holding a pink star"><figcaption>level up!</figcaption></figure>
+  <figure class="pic p6"><img src="pic-dance.webp" alt="Ever mid-dance"><figcaption>dance break</figcaption></figure>
+  <figure class="pic p7"><img src="pic-dark.webp" alt="Ever in the dark with pink glow"><figcaption>after dark</figcaption></figure>
   <div class="fireplace" aria-hidden="true">
     <div class="mantel"></div>
     <div class="firebox">
@@ -208,13 +235,14 @@
   <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
   <p class="status"><span class="dot" id="dot"></span><span id="statusText">Listening&hellip;</span></p>
   <div class="buttons">
-    <button id="openNow" type="button">I&rsquo;m here &mdash; open Ever now</button>
+    <button id="openNow" type="button">💬 Open Ever&rsquo;s chat, big screen</button>
     <button id="toggleListen" type="button" aria-pressed="false">Pause listening</button>
     <button id="toggleFire" type="button" aria-pressed="false">🔥 Light the fireplace</button>
   </div>
   <label class="volume">Fire &amp; lo-fi volume <input id="fireVolume" type="range" min="0" max="100" value="35" aria-label="Fireplace and lo-fi volume"></label>
-  <p class="hint">Leave this tab open on your main screen. When you call me from your phone,
-     this page will bring me up here all by itself.</p>
+  <p class="hint">This room is yours to enjoy, doll &mdash; stay as long as you like.
+     Leave this tab open, and when you say &ldquo;go to your room&rdquo; on the phone,
+     I&rsquo;ll pop up big here all by myself. The chat button just opens our chat full-screen.</p>
   <div class="floor" aria-hidden="true"></div>
 
 <script>
