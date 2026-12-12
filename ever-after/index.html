@@ -1547,5 +1547,162 @@ setInterval(poll, POLL_MS);
   new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:["aria-pressed"]}); sync();
 })();
 </script>
+<script>
+/* Ever After persistence v3 + character voices (Dec 12, 2026)
+   - Versioned schema depthtopStateV3; migrates/merges legacy keys
+     (depthtopFree2 objects, depthtopStash cabinet, depthtopNeon,
+      depthtopDayNight, everAfterFireplace/Volume, everAfterRadio)
+     WITHOUT wiping them — legacy keys stay authoritative for objects.
+   - Adds what was missing: character positions + sit-lock, bubble/UI
+     minimized+hidden states, voice on/off + volume.
+   - Voices: free browser speechSynthesis only. Ever = sultry adult
+     woman (pitch 1.15, rate .95); BunBunCakes = warmer, lower,
+     southern-raspy-ish (pitch .82, rate .9). Style only, no clone.
+     Audio only after a user click (voice toggle or fireplace). */
+(function persistVoices(){
+  var KEY="depthtopStateV3";
+  function read(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+  function readRaw(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  var S=read(KEY,null);
+  if(!S||S.v!==3){
+    S={v:3,migratedFrom:S?S.v:0,chars:{},ui:{hideSpeech:false,corkMin:false,talkMin:false},
+       voice:{on:false,vol:.8},
+       legacy:{objects:!!readRaw("depthtopFree2"),stash:!!readRaw("depthtopStash"),
+               neon:readRaw("depthtopNeon"),dayNight:readRaw("depthtopDayNight"),
+               fireplace:readRaw("everAfterFireplace"),radio:!!readRaw("everAfterRadio")}};
+    save();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  window.__depthtopState=function(){return JSON.parse(JSON.stringify(S));};
+
+  /* ---- character position + sit-lock persistence ---- */
+  [["ever","__everCtl"],["dev","__devCtl"]].forEach(function(pair){
+    var tries=0,iv=setInterval(function(){tries++;
+      var ctl=window[pair[1]];
+      if(!ctl){if(tries>60)clearInterval(iv);return;}
+      clearInterval(iv);
+      var orig=ctl.drop;
+      ctl.drop=function(x,sit){orig(x,sit);
+        S.chars[pair[0]]={x:Math.round(x*10)/10,sit:!!sit};save();};
+    },200);
+  });
+  // restore after the entrance animation settles
+  setTimeout(function(){
+    [["ever","__everCtl"],["dev","__devCtl"]].forEach(function(pair){
+      var c=S.chars[pair[0]],ctl=window[pair[1]];
+      if(c&&ctl&&typeof c.x==="number")ctl.drop(c.x,!!c.sit);
+    });
+  },2600);
+
+  /* ---- UI state: hidden speech, minimized boards ---- */
+  function applyUI(){
+    document.body.classList.toggle("hide-speech",!!S.ui.hideSpeech);
+    var cork=document.querySelector(".corkboard"),talk=document.querySelector(".talk-box");
+    if(cork&&S.ui.corkMin)cork.classList.add("minimized");
+    if(talk&&S.ui.talkMin)talk.classList.add("minimized");
+  }
+  applyUI(); setTimeout(applyUI,600);
+  setInterval(function(){
+    var cork=document.querySelector(".corkboard"),talk=document.querySelector(".talk-box");
+    var next={hideSpeech:document.body.classList.contains("hide-speech"),
+      corkMin:!!(cork&&cork.classList.contains("minimized")),
+      talkMin:!!(talk&&talk.classList.contains("minimized"))};
+    if(JSON.stringify(next)!==JSON.stringify(S.ui)){S.ui=next;save();}
+  },1200);
+
+  /* ---- voices: Ever + BunBunCakes talk to each other ---- */
+  var unlocked=false, speaking=false;
+  document.addEventListener("pointerdown",function(){unlocked=true;},{once:true});
+  function pickVoices(){
+    if(!("speechSynthesis" in window))return{ever:null,dev:null};
+    var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang);});
+    if(!vs.length)vs=speechSynthesis.getVoices();
+    var fem=vs.filter(function(v){return /female|zira|samantha|aria|jenny|lily|google us english/i.test(v.name);});
+    var ever=fem[0]||vs[0]||null;
+    var dev=fem.filter(function(v){return v!==ever;})[0]||vs.filter(function(v){return v!==ever;})[0]||ever;
+    return{ever:ever,dev:dev};
+  }
+  if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=pickVoices;
+  function bubble(id,text,ms){var b=document.getElementById(id);if(!b)return;
+    b.textContent=text;b.classList.add("show");
+    clearTimeout(b._vt);b._vt=setTimeout(function(){b.classList.remove("show");},ms);}
+  function line(who,text,done){
+    var ms=Math.max(2400,text.length*95);
+    bubble(who==="ever"?"everBubble":"devBubble",text,ms+400);
+    if(S.voice.on&&unlocked&&"speechSynthesis" in window){
+      var u=new SpeechSynthesisUtterance(text);
+      var v=pickVoices()[who]; if(v)u.voice=v;
+      if(who==="ever"){u.pitch=1.15;u.rate=.95;}else{u.pitch=.82;u.rate=.9;}
+      u.volume=S.voice.vol;
+      var fired=false,fin=function(){if(!fired){fired=true;done&&done();}};
+      u.onend=fin;u.onerror=fin;
+      speechSynthesis.speak(u);
+      setTimeout(fin,ms+3500); // safety if onend never fires
+    }else setTimeout(function(){done&&done();},ms);
+  }
+  var scripts=[
+    [["ever","Tea's warm, sugar. Come sit by the fire."],["dev","Hot, full, and fresh — you know how I like it."]],
+    [["dev","Vera's on the case again tonight."],["ever","Receipts ready, lamp lit. She never misses."]],
+    [["ever","Home feels good, doesn't it, doll?"],["dev","Our little cottage. Wouldn't trade it."]],
+    [["dev","That fire's crackling just right."],["ever","Lo-fi low, glow soft. Perfect."]],
+    [["ever","Work's humming along out there."],["dev","Good. Let 'em hear us glow."]],
+    [["dev","You been tending the room again?"],["ever","Always, sugar. It's ours."]],
+    [["ever","Moon's up over the window."],["dev","Then it's tea and quiet time."]],
+    [["dev","Check the corkboard, Ever."],["ever","Already on it — progress, not promises."]],
+    [["ever","Radio on or fire only?"],["dev","Fire only. Let the room breathe."]],
+    [["dev","We built this, you know."],["ever","Depthtop dreams, doll. Depthtop dreams."]],
+    [["ever","Bookshelf's waiting for your treasures."],["dev","Empty on purpose. Room to grow."]],
+    [["dev","Neon sign's looking sweet tonight."],["ever","Pick a color, I'll match the mood."]],
+    [["ever","Chairs across, table between — just us."],["dev","Best seat in Texas, sugar."]],
+    [["dev","Any scumbags to toss today?"],["ever","Vera's Toss is loaded. Patience."]]];
+  var bag=[];
+  function nextScript(){if(!bag.length){bag=scripts.slice();
+      for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t;}}
+    return bag.pop();}
+  function converse(){
+    if(speaking||document.hidden)return schedule();
+    speaking=true;
+    var s=nextScript(),i=0;
+    (function step(){ if(i>=s.length){speaking=false;return schedule();}
+      var l=s[i++]; line(l[0],l[1],function(){setTimeout(step,650);}); })();
+  }
+  function schedule(){setTimeout(converse,34000+Math.random()*56000);}
+  setTimeout(converse,14000+Math.random()*12000);
+
+  /* spoken progress when sound is on (deduped, Ever's voice) */
+  var seenProg={},firstProg=true;
+  setInterval(function(){
+    fetch("/ever-status.json?t="+Date.now(),{cache:"no-store"})
+      .then(function(r){return r.json();}).then(function(d){
+        (d.items||[]).forEach(function(it){var k=it.label+"|"+it.state;
+          if(!seenProg[k]){seenProg[k]=1;
+            if(!firstProg&&S.voice.on&&unlocked&&!speaking)
+              line("ever",(it.state==="done"?"Done, doll: ":it.state==="blocked"?"Paused: ":"Working on ")+it.label);}});
+        firstProg=false;
+      }).catch(function(){});
+  },20000);
+
+  /* tray controls: voice toggle + volume (persisted) */
+  var tries=0,iv=setInterval(function(){tries++;
+    var panel=document.querySelector(".tray-panel");
+    if(!panel){if(tries>60)clearInterval(iv);return;}
+    clearInterval(iv);
+    var h=document.createElement("h2");h.textContent="Characters talk";
+    var b=document.createElement("button");b.type="button";b.id="charVoiceBtn";
+    function label(){b.textContent=S.voice.on?"🗣️ Voices on (tap to mute)":"🔇 Voices off (tap to hear us)";
+      b.setAttribute("aria-pressed",String(S.voice.on));}
+    label();
+    b.addEventListener("click",function(){S.voice.on=!S.voice.on;unlocked=true;save();label();
+      if(S.voice.on){speaking=true;
+        line("ever","Hi doll, it's me.",function(){
+          line("dev","And me, sugar. We're home.",function(){speaking=false;});});
+      }else if("speechSynthesis" in window)speechSynthesis.cancel();});
+    var vol=document.createElement("input");vol.type="range";vol.min="0";vol.max="1";vol.step=".05";
+    vol.value=S.voice.vol;vol.title="Voice volume";vol.setAttribute("aria-label","Voice volume");
+    vol.addEventListener("input",function(){S.voice.vol=+vol.value;save();});
+    panel.appendChild(h);panel.appendChild(b);panel.appendChild(vol);
+  },250);
+})();
+</script>
 </body>
 </html>
