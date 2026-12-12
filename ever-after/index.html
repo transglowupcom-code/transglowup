@@ -860,8 +860,50 @@ body[data-cam="corner"]{background-position:36% 55% !important;
 @media (orientation:landscape) and (max-height:520px){
   #camBtn{top:136px;left:10px;padding:.35rem .6rem;font-size:.8rem}}
 </style>
+
+<style>
+/* Rooms/environments Dec 12 2026: same anchors/collision/sitting in every
+   room (desk L, two chairs + table center, hearth+mantel center-back,
+   bookshelf R, door far R) so 2.5D depth + persistence carry over. */
+body[data-room="beach"]{background-color:#dff3ef;background-image:url("room-beach.webp")}
+body[data-room="tokyo"]{background-color:#24102e;background-image:url("room-tokyo.webp")}
+body[data-room="forest"]{background-color:#1d2b1a;background-image:url("room-forest.webp")}
+body[data-room="paris"]{background-color:#f3e4da;background-image:url("room-paris.webp")}
+body[data-room="beach"].night{filter:brightness(.8) saturate(.95) hue-rotate(-4deg)}
+body[data-room="tokyo"].day{filter:brightness(.92) saturate(1.05)}
+body[data-room="tokyo"].night{filter:brightness(.85) saturate(1.05)}
+body[data-room="forest"].night{filter:brightness(.74) saturate(.95)}
+body[data-room="paris"].night{filter:brightness(.78) saturate(.94) hue-rotate(-4deg)}
+#roomBtn{position:fixed;left:16px;top:214px;z-index:13;cursor:pointer;font-weight:900;
+  padding:.5rem .8rem;border-radius:999px;border:2px solid #ffd97a;
+  background:rgba(43,23,64,.88);color:#ffe9f6}
+#roomPanel{position:fixed;left:16px;top:262px;z-index:14;width:min(430px,92vw);
+  max-height:62vh;overflow:auto;border-radius:18px;padding:.8rem;
+  background:rgba(43,23,64,.94);color:#ffe9f6;border:2px solid #ff9ecb;
+  box-shadow:0 18px 50px rgba(20,8,32,.55);display:none}
+#roomPanel.open{display:block}
+#roomPanel h2{margin:.1rem 0 .5rem;font-size:1rem}
+#roomPanel .room-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+#roomPanel .room-card{cursor:pointer;text-align:left;border-radius:14px;overflow:hidden;
+  border:2px solid rgba(255,233,246,.35);background:rgba(255,255,255,.08);color:#ffe9f6;padding:0}
+#roomPanel .room-card img{width:100%;height:74px;object-fit:cover;display:block}
+#roomPanel .room-card b{display:block;padding:.35rem .5rem 0;font-size:.86rem}
+#roomPanel .room-card span{display:block;padding:0 .5rem .45rem;font-size:.72rem;opacity:.85}
+#roomPanel .room-card.current{border-color:#ffd97a;box-shadow:0 0 0 2px #ffd97a inset}
+#roomPanel .room-note{font-size:.74rem;opacity:.85;margin:.55rem 0 0}
+@media (orientation:landscape) and (max-height:520px){
+  #roomBtn{top:176px;left:10px;padding:.35rem .6rem;font-size:.8rem}
+  #roomPanel{top:214px;left:10px;max-height:58vh}
+  #roomPanel .room-card img{height:52px}}
+</style>
 </head>
 <body>
+<script>
+/* Room choice before first paint (no cottage flash). ?room= is QA/preview. */
+(function(){var ROOMS=["cottage","beach","tokyo","forest","paris"],r=null;
+try{r=new URLSearchParams(location.search).get("room")||localStorage.getItem("depthtopRoom");}catch(e){}
+document.body.dataset.room=ROOMS.indexOf(r)>=0?r:"cottage";})();
+</script>
   <div class="window-view" aria-hidden="true"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2b1b5e"/><stop offset=".45" stop-color="#7b4fa6"/>
@@ -2307,7 +2349,7 @@ setInterval(poll, POLL_MS);
   document.getElementById("guestSign").addEventListener("click",function(){
     var name=document.getElementById("guestName").value.trim()||"Guest";
     var note=document.getElementById("guestNote").value.trim();
-    var entry={name:name,note:note,version:"Depthtop 1.0",
+    var entry={name:name,note:note,version:"Depthtop 1.2",
       device:(/Android/i.test(navigator.userAgent)?"Android":/iPhone|iPad/i.test(navigator.userAgent)?"iOS":"Desktop")+
         (window.EverAfterNative?" app":" web"),
       date:new Date().toLocaleString([],{dateStyle:"medium",timeStyle:"short"})};
@@ -2321,6 +2363,93 @@ setInterval(poll, POLL_MS);
     document.getElementById("guestNote").value="";render();
     document.dispatchEvent(new CustomEvent("depthtop-guest",{detail:{name:name}}));
   });
+})();
+</script>
+
+<script>
+/* Depthtop rooms/environments (Dec 12, 2026). Config = generator recipe
+   room definitions: bg, palette, centerpiece, anchors. All rooms share
+   the cottage anchor layout, so collision footprints, interaction
+   points, sitting spots, FOV/camera and 2.5D depth carry over unchanged.
+   Object layout (depthtopFree2 + stash) is saved PER ROOM in
+   depthtopRoomLayouts; characters, voices, locks, neon, day/night,
+   FOV/camera persist globally across rooms. Default: Gothic Cottage. */
+(function rooms(){
+  var ROOMS=[
+    {id:"cottage",name:"🏰 Gothic Cottage",bg:"room-bg.webp",
+     desc:"Black lace, plum velvet, brick hearth — home.",
+     palette:"plum-pink-gold",centerpiece:"brick fireplace",
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"},
+    {id:"beach",name:"🐚 Pastel Beach Cottage",bg:"room-beach.webp",
+     desc:"Seafoam shiplap, ocean sunset, rattan + shells.",
+     palette:"seafoam-cotton-candy",centerpiece:"stone hearth, driftwood mantel",
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"},
+    {id:"tokyo",name:"🌃 Neon Tokyo Loft",bg:"room-tokyo.webp",
+     desc:"Rainy neon skyline, paper lanterns, plum night.",
+     palette:"plum-neon-pink-cyan",centerpiece:"brick fireplace",
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"},
+    {id:"forest",name:"🍄 Enchanted Forest Cabin",bg:"room-forest.webp",
+     desc:"Moss, mushrooms, fireflies, stone wood-stove.",
+     palette:"moss-fern-brass",centerpiece:"stone wood-stove hearth",
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"},
+    {id:"paris",name:"🎨 Parisian Attic Atelier",bg:"room-paris.webp",
+     desc:"Blush velvet, easel, rooftops at dusk.",
+     palette:"cream-blush-gold",centerpiece:"marble fireplace",
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"}];
+  window.__depthtopRooms=ROOMS;
+  var current=document.body.dataset.room||"cottage";
+  function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function write(k,v){try{if(v==null)localStorage.removeItem(k);
+    else localStorage.setItem(k,v);}catch(e){}}
+  function layouts(){try{return JSON.parse(read("depthtopRoomLayouts")||"{}");}
+    catch(e){return{};}}
+  function switchRoom(next){
+    if(next===current||!ROOMS.some(function(r){return r.id===next;}))return;
+    var all=layouts();
+    all[current]={free:read("depthtopFree2"),stash:read("depthtopStash")};
+    write("depthtopRoomLayouts",JSON.stringify(all));
+    var target=all[next]||{};
+    write("depthtopFree2",target.free||null);
+    write("depthtopStash",target.stash||null);
+    write("depthtopRoom",next);
+    location.reload();
+  }
+  window.__depthtopRoom=function(v){if(v)switchRoom(v);return current;};
+  var btn=document.createElement("button");btn.id="roomBtn";btn.type="button";
+  var cur=ROOMS.filter(function(r){return r.id===current;})[0]||ROOMS[0];
+  btn.textContent="🏠 "+cur.name.replace(/^\S+\s/,"");
+  btn.title="Choose a room / environment (R key)";
+  btn.setAttribute("aria-label","Room: "+cur.name+". Tap to choose a room.");
+  btn.setAttribute("aria-expanded","false");
+  var panel=document.createElement("div");panel.id="roomPanel";
+  panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Choose a room");
+  panel.innerHTML="<h2>🏠 Choose our room, doll</h2><div class='room-grid'></div>"+
+    "<p class='room-note'>Each room remembers its own arrangement. "+
+    "We, our voices and your locks travel with you.</p>";
+  var grid=panel.querySelector(".room-grid");
+  ROOMS.forEach(function(r){
+    var c=document.createElement("button");c.type="button";
+    c.className="room-card"+(r.id===current?" current":"");
+    c.innerHTML="<img src='"+r.bg+"' alt=''><b>"+r.name+"</b><span>"+r.desc+"</span>";
+    c.setAttribute("aria-label","Move to "+r.name);
+    c.addEventListener("click",function(){switchRoom(r.id);});
+    grid.appendChild(c);});
+  document.body.appendChild(btn);document.body.appendChild(panel);
+  function toggle(force){var open=typeof force==="boolean"?force:
+      !panel.classList.contains("open");
+    panel.classList.toggle("open",open);
+    btn.setAttribute("aria-expanded",String(open));}
+  btn.addEventListener("click",function(){toggle();});
+  document.addEventListener("keydown",function(e){
+    if(e.target.matches("input,textarea,select"))return;
+    if(e.key==="r"||e.key==="R")toggle();
+    if(e.key==="Escape")toggle(false);});
+  if(new URLSearchParams(location.search).has("rooms"))toggle(true);
+  /* room-aware centerpiece label; fire crackle/lo-fi stays the ambient */
+  var fire=document.getElementById("toggleFire");
+  if(fire&&current!=="cottage")
+    fire.textContent=fire.textContent.replace("fireplace",
+      current==="forest"?"wood-stove":"hearth");
 })();
 </script>
 </body>
