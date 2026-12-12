@@ -93,13 +93,89 @@
   }
   #toggleListen { background: rgba(255,255,255,.85); color: #3a1c5e; border: 2px solid rgba(123,94,167,.4); }
   .hint { position: relative; z-index: 2; margin-top: 1.4rem; max-width: 560px; color: #4a2a72; font-size: .98rem; line-height: 1.5; }
+
+  /* fireplace */
+  .fireplace {
+    position: fixed; left: 4vw; bottom: 12vh; z-index: 1; width: 190px;
+    filter: drop-shadow(0 16px 26px rgba(43,23,64,.30));
+  }
+  .mantel {
+    height: 18px; border-radius: 8px;
+    background: linear-gradient(90deg,#8e6cc8,#c77fb8,#5ec8c0);
+    box-shadow: 0 4px 10px rgba(43,23,64,.25);
+  }
+  .firebox {
+    margin: 0 10px; height: 150px; border-radius: 90px 90px 10px 10px;
+    background: radial-gradient(ellipse at 50% 88%, #5a2340 0%, #33163f 55%, #1e0f30 100%);
+    border: 6px solid rgba(123,94,167,.55); border-bottom: none;
+    position: relative; overflow: hidden;
+  }
+  .hearth { height: 14px; margin: 0 2px; border-radius: 6px;
+    background: linear-gradient(90deg,#6d4fa3,#a05fb0,#3fa8a0); }
+  .log { position: absolute; bottom: 16px; width: 96px; height: 17px; border-radius: 9px;
+    background: linear-gradient(180deg,#8a5a44,#5d3a2c); }
+  .log.a { left: 24px; transform: rotate(-7deg); }
+  .log.b { right: 22px; bottom: 27px; transform: rotate(8deg); }
+  .flame { position: absolute; bottom: 26px; left: 50%; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+    transform-origin: 50% 100%; opacity: .92; mix-blend-mode: screen; }
+  .flame.outer { width: 86px; height: 118px; margin-left: -43px;
+    background: radial-gradient(ellipse at 50% 82%, #fff3c4 0%, #ffb37a 34%, #ff7ac0 68%, rgba(179,136,255,0) 100%);
+    animation: flick 2.6s ease-in-out infinite; }
+  .flame.mid { width: 56px; height: 88px; margin-left: -28px;
+    background: radial-gradient(ellipse at 50% 82%, #fffbe8 0%, #ffd97a 40%, #ff9ecb 78%, rgba(255,158,203,0) 100%);
+    animation: flick 1.9s ease-in-out infinite reverse; }
+  .flame.core { width: 30px; height: 56px; margin-left: -15px;
+    background: radial-gradient(ellipse at 50% 82%, #ffffff 0%, #ffe9a8 55%, rgba(64,224,208,.0) 100%);
+    animation: flick 1.4s ease-in-out infinite; }
+  @keyframes flick {
+    0%,100% { transform: scale(1,1) rotate(-1.6deg); }
+    30% { transform: scale(1.05,1.10) rotate(1.8deg); }
+    55% { transform: scale(.95,.93) rotate(-2.4deg); }
+    78% { transform: scale(1.03,1.07) rotate(1.2deg); }
+  }
+  .ember { position: absolute; bottom: 34px; border-radius: 50%; background: #ffd97a;
+    box-shadow: 0 0 8px 2px rgba(255,179,122,.8); opacity: 0; animation: rise linear infinite; }
+  @keyframes rise {
+    0% { transform: translate(0,0); opacity: 0; }
+    18% { opacity: .95; }
+    100% { transform: translate(var(--drift,10px),-118px); opacity: 0; }
+  }
+  .fire-glow { position: absolute; inset: auto -30px -46px -30px; height: 90px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,150,110,.55), rgba(255,122,192,0) 70%);
+    animation: glowpulse 3.4s ease-in-out infinite; pointer-events: none; }
+  #toggleFire { background: rgba(255,255,255,.85); color: #3a1c5e; border: 2px solid rgba(123,94,167,.4); }
+  #toggleFire[aria-pressed="true"] { background: linear-gradient(90deg,#ffb37a,#ff7ac0,#b388ff); }
+  .volume { position: relative; z-index: 2; margin-top: .9rem; display: flex; gap: .6rem;
+    align-items: center; justify-content: center; color: #4a2a72; font-weight: 600; }
+  .volume input { accent-color: #c7519c; width: 150px; }
+  @media (max-width: 760px) {
+    .fireplace { left: 2vw; bottom: 15vh; width: 118px; opacity: .92; }
+    .firebox { height: 96px; }
+    .flame.outer { width: 58px; height: 80px; margin-left: -29px; }
+    .flame.mid { width: 38px; height: 60px; margin-left: -19px; }
+    .flame.core { width: 20px; height: 40px; margin-left: -10px; }
+    .log { width: 62px; } .log.a { left: 12px; } .log.b { right: 10px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow { animation: none !important; }
   }
 </style>
 </head>
 <body>
   <div class="moon" aria-hidden="true"></div>
+  <div class="fireplace" aria-hidden="true">
+    <div class="mantel"></div>
+    <div class="firebox">
+      <div class="flame outer"></div><div class="flame mid"></div><div class="flame core"></div>
+      <span class="ember" style="left:44%;width:5px;height:5px;--drift:14px;animation-duration:3.8s"></span>
+      <span class="ember" style="left:56%;width:4px;height:4px;--drift:-16px;animation-duration:4.6s;animation-delay:1.2s"></span>
+      <span class="ember" style="left:50%;width:6px;height:6px;--drift:8px;animation-duration:3.2s;animation-delay:2.1s"></span>
+      <span class="ember" style="left:39%;width:4px;height:4px;--drift:20px;animation-duration:5.1s;animation-delay:.6s"></span>
+      <span class="ember" style="left:61%;width:5px;height:5px;--drift:-10px;animation-duration:4.1s;animation-delay:2.8s"></span>
+      <div class="log a"></div><div class="log b"></div>
+    </div>
+    <div class="hearth"></div><div class="fire-glow"></div>
+  </div>
   <div class="scene" aria-hidden="true">
     <div class="lamp"></div>
     <div class="desk"></div>
@@ -111,7 +187,9 @@
   <div class="buttons">
     <button id="openNow" type="button">I&rsquo;m here &mdash; open Ever now</button>
     <button id="toggleListen" type="button" aria-pressed="false">Pause listening</button>
+    <button id="toggleFire" type="button" aria-pressed="false">🔥 Light the fireplace</button>
   </div>
+  <label class="volume">Fire &amp; lo-fi volume <input id="fireVolume" type="range" min="0" max="100" value="35" aria-label="Fireplace and lo-fi volume"></label>
   <p class="hint">Leave this tab open on your main screen. When you call me from your phone,
      this page will bring me up here all by itself.</p>
   <div class="floor" aria-hidden="true"></div>
@@ -182,6 +260,117 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     s.style.animationDelay = (Math.random() * 12) + "s";
     document.body.appendChild(s);
   }
+})();
+
+
+// ---- fireplace crackle + lo-fi, 100% procedural WebAudio (no files) ----
+(function fireplaceAudio() {
+  var btn = document.getElementById("toggleFire");
+  var slider = document.getElementById("fireVolume");
+  if (!btn || !slider) return;
+  var ctx = null, master = null, playing = false, timers = [];
+  try {
+    var savedVol = localStorage.getItem("everAfterVolume");
+    if (savedVol !== null) slider.value = savedVol;
+    if (localStorage.getItem("everAfterFireplace") === "on")
+      btn.textContent = "\uD83D\uDD25 Light the fireplace (you left it on)";
+  } catch (e) { /* private mode: no persistence, still works */ }
+
+  function noiseBuffer(seconds, brown) {
+    var len = Math.floor(ctx.sampleRate * seconds);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) {
+      var w = Math.random() * 2 - 1;
+      if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
+      else d[i] = w;
+    }
+    return buf;
+  }
+  function loopNoise(buf, filterType, freq, gainVal) {
+    var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq;
+    var g = ctx.createGain(); g.gain.value = gainVal;
+    src.connect(f); f.connect(g); g.connect(master); src.start();
+    return g;
+  }
+  function cracklePop() {
+    if (!playing) return;
+    var t = ctx.currentTime;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(0.09, false);
+    var f = ctx.createBiquadFilter(); f.type = "bandpass";
+    f.frequency.value = 700 + Math.random() * 2600; f.Q.value = 1.1;
+    var g = ctx.createGain();
+    var peak = 0.05 + Math.random() * 0.20;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + 0.05 + Math.random() * 0.07);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t);
+    timers.push(setTimeout(cracklePop, 90 + Math.random() * 650));
+  }
+  // mellow lo-fi chords: Fmaj7 - Em7 - Dm7 - Cmaj7 (original progression voicing)
+  var chords = [
+    [174.61, 220.00, 261.63, 329.63],  // F A C E
+    [164.81, 196.00, 246.94, 293.66],  // E G B D
+    [146.83, 174.61, 220.00, 261.63],  // D F A C
+    [130.81, 164.81, 196.00, 246.94]   // C E G B
+  ];
+  var chordIdx = 0;
+  function playChord() {
+    if (!playing) return;
+    var t = ctx.currentTime, notes = chords[chordIdx % chords.length]; chordIdx++;
+    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1150;
+    var cg = ctx.createGain(); cg.gain.value = 0.5;
+    lp.connect(cg); cg.connect(master);
+    notes.forEach(function (freq, i) {
+      [0, 4].forEach(function (detune) {  // gentle chorus pair, Rhodes-ish
+        var o = ctx.createOscillator(); o.type = i === 0 ? "sine" : "triangle";
+        o.frequency.value = freq; o.detune.value = detune - 2;
+        var g = ctx.createGain();
+        var peak = i === 0 ? 0.10 : 0.045;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.45);
+        g.gain.setValueAtTime(peak, t + 2.6);
+        g.gain.linearRampToValueAtTime(0, t + 4.4);
+        o.connect(g); g.connect(lp); o.start(t); o.stop(t + 4.5);
+      });
+    });
+    timers.push(setTimeout(playChord, 4000));
+  }
+  function start() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { btn.textContent = "Fireplace sound not supported here"; return; }
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = (slider.value / 100) * 0.9;
+      master.connect(ctx.destination);
+      loopNoise(noiseBuffer(4, true), "lowpass", 420, 0.55);    // fire bed rumble
+      loopNoise(noiseBuffer(3, false), "highpass", 5200, 0.006); // vinyl hiss
+    }
+    ctx.resume();
+    playing = true;
+    cracklePop(); playChord();
+    btn.textContent = "\uD83D\uDD25 Fireplace lit — tap to hush";
+    btn.setAttribute("aria-pressed", "true");
+    try { localStorage.setItem("everAfterFireplace", "on"); } catch (e) {}
+  }
+  function stop() {
+    playing = false;
+    timers.forEach(clearTimeout); timers = [];
+    if (ctx) ctx.suspend();
+    btn.textContent = "\U0001F525 Light the fireplace";
+    btn.setAttribute("aria-pressed", "false");
+    try { localStorage.setItem("everAfterFireplace", "off"); } catch (e) {}
+  }
+  btn.addEventListener("click", function () {
+    try { playing ? stop() : start(); }
+    catch (e) { btn.textContent = "Fireplace hiccup — tap to try again"; }
+  });
+  slider.addEventListener("input", function () {
+    if (master) master.gain.value = (slider.value / 100) * 0.9;
+    try { localStorage.setItem("everAfterVolume", slider.value); } catch (e) {}
+  });
 })();
 
 poll();
