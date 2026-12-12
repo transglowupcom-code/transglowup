@@ -1,0 +1,13 @@
+TransGlowUp — Copyright Notice
+================================
+
+Copyright (c) 2026 TransGlowUp. All rights reserved.
+
+All original content on transglowup.com — including text, artwork,
+characters (including Ever and BunBunCakes), logos, audio, video,
+and site design — is the property of TransGlowUp and may not be
+copied, reproduced, distributed, scraped for AI training, or used
+commercially without prior written permission.
+
+Third-party components retain their own licenses (noted where used).
+For permissions or takedown requests: dev@transglowup.com

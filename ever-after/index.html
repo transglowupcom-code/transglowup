@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noai, noimageai">
+<meta name="copyright" content="© 2026 TransGlowUp. All rights reserved.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -587,7 +589,7 @@
   body::before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;
     box-shadow:inset 0 0 0 10px rgba(46,26,14,.85),inset 0 0 0 14px rgba(122,78,42,.9),inset 0 0 140px rgba(20,8,32,.55),inset 0 -60px 90px rgba(20,8,32,.35);}
   h1{top:1.2vh;font-size:clamp(1.9rem,4.2vw,3.2rem);z-index:8}
-  .status{top:auto;bottom:16px;left:auto;right:186px;transform:none;background:rgba(43,23,64,.82);color:#ffe9f6;border:1px solid rgba(255,158,203,.5);
+  .status{top:auto;bottom:16px;left:auto;right:238px;transform:none;background:rgba(43,23,64,.82);color:#ffe9f6;border:1px solid rgba(255,158,203,.5);
     font-size:.8rem;padding:.35rem .9rem;backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
   .pic{width:46px !important;top:15.5vh !important;padding:4px 4px 6px;background:#fff8f2;border-radius:3px;
     box-shadow:0 10px 22px rgba(20,8,32,.45)}
@@ -634,6 +636,26 @@
     .status{display:none}
     .tea-table{width:64px}
   }
+
+  /* copyright credit + Spotify radio */
+  .credit{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;font-size:.68rem;font-weight:700;
+    color:rgba(255,233,246,.85);text-shadow:0 1px 4px rgba(20,8,32,.9);pointer-events:none;white-space:nowrap}
+  .radio-player{position:fixed;right:150px;bottom:16px;z-index:11;width:64px;height:52px;border-radius:12px;cursor:pointer;
+    background:linear-gradient(180deg,#96683c,#6b4423);border:3px solid #4e2f16;color:#ffe9c9;font-size:1.5rem;
+    box-shadow:inset 0 0 0 3px rgba(255,233,201,.25),0 12px 26px rgba(20,8,32,.5)}
+  .radio-panel{position:fixed;right:16px;bottom:150px;z-index:12;width:min(340px,92vw);display:none;
+    background:rgba(43,23,64,.94);border:2px solid rgba(255,158,203,.55);border-radius:18px;padding:.7rem;
+    box-shadow:0 18px 40px rgba(20,8,32,.55);color:#ffe9f6}
+  .radio-panel.open{display:block}
+  .radio-panel h2{font-size:.9rem;margin:0 0 .5rem;color:#ffd6ec}
+  .radio-panel iframe{width:100%;height:152px;border:0;border-radius:12px;background:#1a0f2e}
+  .radio-panel .row{display:flex;gap:.4rem;margin-top:.55rem}
+  .radio-panel input{flex:1;font:inherit;font-size:.82rem;padding:.45rem .65rem;border-radius:999px;border:2px solid #ff9ecb;background:#fff8f2;color:#3a1c5e;min-width:0}
+  .radio-panel button{padding:.45rem .8rem;border-radius:999px;border:2px solid #b388ff;font-weight:800;cursor:pointer;
+    background:linear-gradient(135deg,#ffd6ec,#c9f5ee);color:#3a1c5e}
+  .radio-panel p{font-size:.74rem;margin:.45rem 0 0;opacity:.9}
+  @media (orientation:landscape) and (max-height:520px){.radio-player{right:138px;width:54px;height:44px;font-size:1.25rem}
+    .radio-panel{bottom:120px}.radio-panel iframe{height:120px}.credit{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -807,6 +829,9 @@
   <button class="reset-tucked" id="resetArrange" type="button" title="Put everything back where it started">↺ reset room</button>
   <button class="daynight" id="dayNight" type="button" aria-label="Toggle day and night">🌙</button>
   <div class="empty-shelf" title="Dev's empty shelf — drag your things onto it"></div>
+  <div class="credit">© 2026 TransGlowUp · All rights reserved</div>
+  <button class="radio-player" id="radioBtn" type="button" title="Ever After radio — Spotify" aria-label="Open Spotify radio">📻</button>
+  <div class="radio-panel" id="radioPanel"><h2>📻 Ever After radio</h2><div id="radioEmbed"></div><div class="row"><input id="radioInput" type="url" placeholder="Paste your Spotify playlist / radio link…" aria-label="Spotify link"><button id="radioSave" type="button">Play</button></div><p>Paste your Spotify playlist, album, artist or show link — it saves here. Full songs play when you're logged into Spotify in this browser.</p></div>
   <div class="rotate-hint">Turn your phone sideways, doll — the room loves landscape</div>
   <div class="floor" aria-hidden="true"></div>
 
@@ -1075,7 +1100,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
 
 // ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
 (function freeReign(){
-  var sel=".pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status";
+  var sel=".pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
   var items=document.querySelectorAll(sel);
   var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree")||"{}");}catch(e){}
   function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
@@ -1333,6 +1358,29 @@ setInterval(poll, POLL_MS);
       else{alert("To install on Samsung: open this page in Chrome, tap the \u22EE menu, then 'Install app' (or 'Add to Home screen'). Turn the phone sideways for landscape.");}});
     panel.insertBefore(b,panel.children[1]||null);
   },250);
+})();
+</script>
+
+<script>
+(function protectAndRadio(){
+  // deterrent only: no right-click / drag-save on room art (screenshots still possible)
+  document.querySelectorAll("img").forEach(function(im){im.draggable=false;
+    im.addEventListener("contextmenu",function(e){e.preventDefault();});});
+  var btn=document.getElementById("radioBtn"),panel=document.getElementById("radioPanel"),
+      embed=document.getElementById("radioEmbed"),input=document.getElementById("radioInput");
+  function toEmbed(url){var m=String(url||"").match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/);
+    return m?"https://open.spotify.com/embed/"+m[1]+"/"+m[2]+"?utm_source=generator&theme=0":null;}
+  function load(url){var e=toEmbed(url);
+    embed.innerHTML=e?'<iframe src="'+e+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>'
+      :'<p style="margin:.2rem 0">No station yet, doll — paste your Spotify radio link below.</p>';}
+  var saved="";try{saved=localStorage.getItem("everAfterRadio")||"";}catch(e){}
+  if(saved){input.value=saved;load(saved);}else load("");
+  btn.addEventListener("click",function(){panel.classList.toggle("open");});
+  document.getElementById("radioSave").addEventListener("click",function(){
+    var v=input.value.trim();if(!toEmbed(v)){input.focus();input.select();return;}
+    try{localStorage.setItem("everAfterRadio",v);}catch(e){}load(v);});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();
+    document.getElementById("radioSave").click();}});
 })();
 </script>
 </body>
