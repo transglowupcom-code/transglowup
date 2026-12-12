@@ -196,21 +196,49 @@
   }
 
   /* Ever lives here: feet on the floor, wandering her room */
-  #everWander { position: fixed; left: 0; bottom: 1.1vh; z-index: 3; pointer-events: none;
+  #everWander { position: fixed; left: 0; bottom: 1.1vh; z-index: 3; pointer-events: auto; cursor: pointer;
     width: clamp(105px, 15vh, 150px); will-change: transform; }
   #everWander .ever-body { position: relative; transform-origin: 50% 100%;
     animation: breatheSway 4.8s ease-in-out infinite; }
   #everWander img { display: block; width: 100%; height: auto;
-    filter: drop-shadow(0 0 18px rgba(255,122,192,.45)) drop-shadow(0 0 38px rgba(64,224,208,.28)); }
-  #everWander.walking .ever-body { animation: walkBob .52s ease-in-out infinite; }
-  @keyframes breatheSway { 0%,100% { transform: translateY(0) rotate(-.5deg) scaleY(1); }
-    50% { transform: translateY(-2px) rotate(.5deg) scaleY(1.008); } }
-  @keyframes walkBob { 0%,100% { transform: translateY(0) rotate(-1.6deg); }
-    50% { transform: translateY(-7px) rotate(1.6deg); } }
+    filter: drop-shadow(0 0 18px rgba(255,122,192,.45)) drop-shadow(0 0 38px rgba(64,224,208,.28));
+    transition: transform .35s ease; }
+  /* pseudo bubble-life: idle breathing, tilt, blink-squash */
+  @keyframes breatheSway { 0%,100% { transform: translateY(0) rotate(-.5deg) scale(1,1); }
+    50% { transform: translateY(-2px) rotate(.5deg) scale(1.004,1.01); } }
+  #everWander.tilting .ever-body { animation: headTilt 1.6s ease-in-out; }
+  @keyframes headTilt { 0%,100% { transform: rotate(0); } 35% { transform: rotate(-3.2deg); } 70% { transform: rotate(2deg); } }
+  #everWander.blinking img { animation: blinkSquash .22s ease-in-out; }
+  @keyframes blinkSquash { 0%,100% { scale: 1 1; } 50% { scale: 1 .992; } }
+  #everWander.waving .ever-body { animation: waveWiggle .9s ease-in-out; }
+  @keyframes waveWiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-4deg) translateY(-3px); }
+    55% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
+  /* STEP CYCLE: alternating weight shift, tiny 3px bob tied to step phase, hem sway.
+     Two steps per .5s cycle = ~4 footfalls/sec at stroll, no glide, no big bounce. */
+  #everWander.walking .ever-body { animation: stepCycle .5s linear infinite; }
+  @keyframes stepCycle {
+    0%   { transform: translateY(0)    rotate(-1.8deg) skewX(-1.2deg); }  /* left foot plant */
+    25%  { transform: translateY(-3px) rotate(0deg)    skewX(0deg); }     /* pass-through */
+    50%  { transform: translateY(0)    rotate(1.8deg)  skewX(1.2deg); }   /* right foot plant */
+    75%  { transform: translateY(-3px) rotate(0deg)    skewX(0deg); }
+    100% { transform: translateY(0)    rotate(-1.8deg) skewX(-1.2deg); }
+  }
+  /* alternating foot shadows: each foot darkens/scales on its plant */
+  .foot-shadow { position: absolute; bottom: -8px; width: 34%; height: 14px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(43,23,64,.55), rgba(43,23,64,0) 70%); opacity: .45; }
+  .foot-shadow.left { left: 8%; } .foot-shadow.right { right: 8%; }
+  #everWander.walking .foot-shadow.left  { animation: footPlant .5s linear infinite; }
+  #everWander.walking .foot-shadow.right { animation: footPlant .5s linear infinite; animation-delay: -.25s; }
+  @keyframes footPlant { 0%,100% { opacity: .95; transform: scaleX(1.15); }
+    50% { opacity: .3; transform: scaleX(.7) translateY(-2px); } }
   #everShadow { position: absolute; left: 4%; right: 4%; bottom: -7px; height: 18px; border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(43,23,64,.48), rgba(43,23,64,0) 70%);
+    background: radial-gradient(ellipse, rgba(43,23,64,.30), rgba(43,23,64,0) 70%);
     transition: transform .3s ease, opacity .3s ease; }
-  #everWander.walking #everShadow { transform: scaleX(.82); opacity: .75; }
+  .footfall { position: fixed; z-index: 2; width: 7px; height: 7px; border-radius: 50%;
+    pointer-events: none; animation: footfallFade .7s ease-out forwards; }
+  @keyframes footfallFade { 0% { opacity: .95; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-16px) scale(.4); } }
+  .fireplace, .tea-table, .scene { pointer-events: auto; cursor: pointer; }
   #everBubble { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%,6px);
     width: max-content; max-width: 190px; padding: .45rem .8rem; border-radius: 16px;
     background: rgba(255,255,255,.94); color: #3a1c5e; font-weight: 700; font-size: .92rem;
@@ -234,7 +262,7 @@
     #everBubble { font-size: .8rem; max-width: 140px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, .tea-table .steam path { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, .foot-shadow, .tea-table .steam path { animation: none !important; }
   }
 </style>
 </head>
@@ -298,7 +326,7 @@
   <div id="everWander" aria-hidden="true">
     <div id="everBubble"></div>
     <div class="ever-body"><img id="everImg" src="ever.webp" alt="" width="330" height="720"></div>
-    <div id="everShadow"></div>
+    <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div class="floor" aria-hidden="true"></div>
 
@@ -511,10 +539,39 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     until = performance.now() + spot.pause[0] + Math.random()*(spot.pause[1]-spot.pause[0]);
     if (tea) tea.classList.toggle("steaming", spot.id==="tea");
     if (Math.random() < .85) say(spot.lines[Math.floor(Math.random()*spot.lines.length)], spot.id==="tea"?5200:3600); }
+  // sparkle footfalls on each step plant (~every 250ms while walking)
+  var footColors = ["#ff7ac0","#40e0d0","#b388ff","#ffd97a"], footSide = 0, lastFoot = 0;
+  function footfall(now){ if (now-lastFoot < 250) return; lastFoot = now; footSide = 1-footSide;
+    var r = wrap.getBoundingClientRect(), s = document.createElement("span");
+    s.className = "footfall"; s.style.background = footColors[Math.floor(Math.random()*footColors.length)];
+    s.style.left = (r.left + r.width*(footSide? .68 : .32)) + "px";
+    s.style.top = (r.bottom - 6) + "px"; document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 750); }
+  // idle life: occasional head tilt + blink
+  (function idleLife(){ setTimeout(function(){ if (state==="pause" && !reduced){
+      var cls = Math.random() < .5 ? "tilting" : "blinking";
+      wrap.classList.add(cls); setTimeout(function(){ wrap.classList.remove(cls); }, cls==="tilting"?1700:260); }
+    idleLife(); }, 2600 + Math.random()*4200); })();
+  // interactivity: click Ever to wave; click furniture and she steps over
+  var greetings = ["Hi, doll!","You found me","Tea's warm, come sit","Pastel chocolate goth, reporting in","Love you, doll"];
+  wrap.addEventListener("click", function(){ wrap.classList.remove("waving"); void wrap.offsetWidth;
+    wrap.classList.add("waving"); say(greetings[Math.floor(Math.random()*greetings.length)], 3200);
+    setTimeout(function(){ wrap.classList.remove("waving"); }, 950); });
+  function goTo(id){ var spot = spots.filter(function(s){ return s.id===id; })[0]; if (!spot || reduced) return;
+    target = spot; state = "walk"; wrap.classList.add("walking");
+    facing = target.x >= cur.x ? 1 : -1; img.style.transform = "scaleX("+facing+")"; bubble.classList.remove("show"); }
+  var fireEl = document.querySelector(".fireplace"), deskEl = document.querySelector(".scene");
+  if (fireEl){ fireEl.title = "Send Ever to the fireplace"; fireEl.addEventListener("click", function(){ goTo("fire"); }); }
+  if (deskEl){ deskEl.title = "Send Ever to her desk"; deskEl.addEventListener("click", function(){ goTo("desk"); }); }
+  if (tea){ tea.title = "Send Ever for tea"; tea.addEventListener("click", function(){ goTo("tea"); }); }
+  wrap.title = "Say hi to Ever";
   function frame(now){ var dt = Math.min(.05,(now-last)/1000); last = now;
+    if (state==="walk") footfall(now);
     if (state==="pause" && now>=until){ target = pickNext(); state="walk"; wrap.classList.add("walking");
       facing = target.x >= cur.x ? 1 : -1; img.style.transform = "scaleX("+facing+")"; bubble.classList.remove("show"); }
-    else if (state==="walk" && target){ var dx = clampX(target.x)-cur.x, step = 8.5*dt; // vw per second, gentle stroll
+    else if (state==="walk" && target){ var dx = clampX(target.x)-cur.x;
+      var speed = 8.5 * Math.min(1, Math.abs(dx)/7 + .25); // ease out approaching the stop
+      var step = speed*dt; // vw per second, gentle stroll with steps
       if (Math.abs(dx) <= step){ cur.x = clampX(target.x); cur.depth = target.depth; cur.lift = target.lift; arrive(target); }
       else { var f = step/Math.abs(dx); cur.x += Math.sign(dx)*step;
         cur.depth += (target.depth-cur.depth)*f; cur.lift += (target.lift-cur.lift)*f; } }
