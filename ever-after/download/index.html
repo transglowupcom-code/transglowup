@@ -1,57 +1,47 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ever After — Download the app</title>
-<meta name="theme-color" content="#3a1c5e">
-<link rel="icon" href="../icon-192.png">
-<style>
-  body{margin:0;font-family:system-ui,sans-serif;background:#2b1740;color:#ffe9f6;
-    display:flex;justify-content:center;padding:24px 16px 48px}
-  main{max-width:560px;width:100%}
-  h1{color:#fff;text-shadow:0 0 12px #ff7ac0,0 0 36px #ff7ac0;margin:.2em 0}
-  img.icon{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
-  a.dl{display:block;text-align:center;font-weight:900;font-size:1.15rem;color:#3a1c5e;
-    background:linear-gradient(135deg,#ffd6ec,#c9f5ee);border:2px solid #ff9ecb;
-    border-radius:999px;padding:1rem;margin:18px 0 8px;text-decoration:none}
-  a.alt{display:block;text-align:center;font-weight:800;color:#ffe9f6;
-    border:2px solid rgba(255,158,203,.6);border-radius:999px;padding:.8rem;
-    margin:10px 0;text-decoration:none}
-  ol li{margin:.55em 0;line-height:1.45}
-  .small{font-size:.82rem;opacity:.85;line-height:1.5;word-break:break-all}
-</style>
-</head>
-<body>
-<main>
-  <img class="icon" src="../icon-512.png" alt="Ever After app icon">
-  <h1>Ever After</h1>
-  <p>Our cozy little cottage, as a real app on your phone. Free, sideways,
-     full screen, works offline. The characters still talk.</p>
-
-  <a class="dl" href="EverAfter.apk" download>⬇ Download Ever After for Android (2.6 MB)</a>
-  <p class="small">Version 1.0 · Android 8 or newer · SHA-256:
-     8c021b1a33927d09352c53c7441fb6bfd8d4285d1fd2e17740330470c642705c</p>
-
-  <h2>Install it (Samsung)</h2>
-  <ol>
-    <li>Tap the download button above.</li>
-    <li>When it finishes, tap the downloaded file.</li>
-    <li>If your phone asks, tap <b>Settings</b>, turn on
-        <b>Allow from this source</b>, then go back.</li>
-    <li>Tap <b>Install</b>. If it warns the app is unknown, tap
-        <b>Install anyway</b> — that's normal for apps outside the Play Store.</li>
-    <li>Open <b>Ever After</b> from your home screen. Turn the phone sideways.</li>
-  </ol>
-
-  <h2>Other ways in</h2>
-  <a class="alt" href="../">Open Ever After in the browser</a>
-  <a class="alt" href="ever-after-offline.zip" download>⬇ Offline zip (2.5 MB) — unzip, open index.html</a>
-  <p class="small">In Chrome you can also open the room, tap ⋮, then
-     <b>Install app</b> — no download file needed.</p>
-  <p class="small">Your arrangement saves on each device separately.
-     Spotify radio and progress updates need internet; the room itself doesn't.
-     © 2026 TransGlowUp. All rights reserved.</p>
-</main>
-</body>
-</html>
+<title>Ever After — verified download</title>
+<meta name="theme-color" content="#3a1c5e"><link rel="icon" href="../icon-192.png">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#2b1740;color:#ffe9f6;display:flex;justify-content:center;padding:24px 16px 48px}
+main{max-width:560px;width:100%}h1{color:#fff;text-shadow:0 0 12px #ff7ac0}
+button.dl{display:block;width:100%;text-align:center;font-weight:900;font-size:1.15rem;color:#3a1c5e;background:linear-gradient(135deg,#ffd6ec,#c9f5ee);border:2px solid #ff9ecb;border-radius:999px;padding:1rem;margin:18px 0 8px;cursor:pointer}
+.small{font-size:.85rem;opacity:.9;line-height:1.5}ol li{margin:.55em 0}</style></head>
+<body><main>
+<img src="../icon-512.png" alt="Ever After app icon" style="width:96px;height:96px;border-radius:24px">
+<h1>Ever After</h1>
+<p>Our cozy little cottage, as a real app. <b>Verified recipients only</b> — this download unlocks with your personal link.</p>
+<p id="msg">Checking your link…</p>
+<button class="dl" id="dl" style="display:none">⬇ Download Ever After for Android (2.6 MB)</button>
+<ol><li>Tap download, then tap the finished file.</li>
+<li>If asked: Settings → Allow from this source → back.</li>
+<li>Tap Install → Install anyway if it warns.</li>
+<li>Open Ever After, turn phone sideways, enter your activation code once.</li></ol>
+<p class="small">No link? Ask Dev for your verified recipient link. Copies won't activate for anyone else.
+<a href="../" style="color:#ffd6ec">Open the web room</a> · © 2026 TransGlowUp</p>
+<script>
+(async function(){
+  var msg=document.getElementById("msg"),btn=document.getElementById("dl");
+  var token=new URLSearchParams(location.search).get("t");
+  if(!token){msg.textContent="🔒 This app is for verified recipients. Open your personal link from Dev to download.";return;}
+  try{
+    var allow=await (await fetch("allowlist.json?t="+Date.now())).json();
+    var th=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))),
+      function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if(allow.tokens.indexOf(th)<0){msg.textContent="🔒 That link isn't a verified recipient (or was revoked).";return;}
+    msg.textContent="✅ Verified recipient. You're in, doll.";
+    btn.style.display="block";
+    btn.addEventListener("click",async function(){
+      btn.textContent="Unlocking…";
+      var buf=new Uint8Array(await (await fetch("EverAfter.apk.enc")).arrayBuffer());
+      var key=await crypto.subtle.importKey("raw",
+        await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token)),"AES-GCM",false,["decrypt"]);
+      var plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
+      a.download="EverAfter.apk";a.click();
+      btn.textContent="⬇ Download Ever After for Android (2.6 MB)";
+    });
+  }catch(e){msg.textContent="Something hiccuped — try your link again.";}
+})();
+</script></main></body></html>

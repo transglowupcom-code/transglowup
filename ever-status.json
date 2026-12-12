@@ -1,1 +1,12 @@
-{"items": [{"label": "Depthtop room build", "state": "done", "updated": "2026-12-12T11:31:00-06:00"}, {"label": "Vera's Tea teasers posted", "state": "done", "updated": "2026-12-12T10:37:00-06:00"}, {"label": "Provider outreach batch 1 sent", "state": "done", "updated": "2026-12-12T03:15:00-06:00"}], "updated": "2026-12-12T11:31:00-06:00"}
+{"items":[
+ {"label":"News video landed","state":"done","updated":"2026-12-12T07:00:00-06:00"},
+ {"label":"History video landed (Threads owed, rate limit)","state":"blocked","updated":"2026-12-12T10:00:00-06:00"},
+ {"label":"Glow Blog published","state":"done","updated":"2026-12-12T09:11:00-06:00"},
+ {"label":"Ad video 1:00 PM","state":"working","updated":"2026-12-12T13:00:00-06:00"},
+ {"label":"TikTok file ~4:11 PM","state":"working","updated":"2026-12-12T16:11:00-06:00"},
+ {"label":"Diary check-in 7:00 PM","state":"working","updated":"2026-12-12T19:00:00-06:00"}],
+ "reminders":[
+ {"id":"marketplace-dec15","label":"Confirm Marketplace Jan 1 coverage by Dec 15"},
+ {"id":"heb-pharmacy","label":"Call H-E-B Burnet pharmacy (512) 715-0701"},
+ {"id":"diary-7pm","label":"Diary check-in tonight 7 PM"}],
+ "updated":"2026-12-12T13:10:00-06:00"}
