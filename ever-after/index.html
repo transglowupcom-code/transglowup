@@ -38,8 +38,17 @@
     85% { opacity: .7; }
     100% { transform: translateY(-70vh) scale(.6); opacity: 0; }
   }
-  /* desk scene */
-  .scene { position: relative; z-index: 2; margin-bottom: 1.2rem; }
+  /* desk scene + Ever herself */
+  .room-row { position: relative; z-index: 2; display: flex; align-items: flex-end;
+    justify-content: center; gap: clamp(.4rem, 3vw, 2.2rem); margin-bottom: .6rem; }
+  .scene { position: relative; }
+  .ever { position: relative; flex: 0 0 auto; text-align: center;
+    animation: everbob 4.6s ease-in-out infinite; }
+  .ever img { display: block; height: clamp(230px, 40vh, 350px); width: auto;
+    filter: drop-shadow(0 0 22px rgba(255,122,192,.55)) drop-shadow(0 0 46px rgba(64,224,208,.35)); }
+  .ever::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -12px; height: 20px;
+    border-radius: 50%; background: radial-gradient(ellipse, rgba(58,28,94,.38), rgba(58,28,94,0) 70%); }
+  @keyframes everbob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
   .lamp {
     width: 26px; height: 110px; margin: 0 auto; position: relative;
     background: linear-gradient(180deg, #7b5ea7, #5b4390); border-radius: 8px;
@@ -61,11 +70,11 @@
     50% { box-shadow: 0 0 70px 28px rgba(255,122,192,.65), 0 0 130px 50px rgba(64,224,208,.38); }
   }
   .desk {
-    width: min(520px, 84vw); height: 26px; margin: 0 auto; border-radius: 10px;
+    width: min(430px, 58vw); height: 26px; margin: 0 auto; border-radius: 10px;
     background: linear-gradient(90deg, #8e6cc8, #c77fb8, #5ec8c0);
     box-shadow: 0 14px 30px rgba(43, 23, 64, .28);
   }
-  .desk-legs { width: min(460px, 74vw); margin: 0 auto; display: flex; justify-content: space-between; }
+  .desk-legs { width: min(380px, 50vw); margin: 0 auto; display: flex; justify-content: space-between; }
   .desk-legs span { width: 16px; height: 64px; background: #6d4fa3; border-radius: 0 0 8px 8px; }
   h1 {
     position: relative; z-index: 2;
@@ -156,8 +165,17 @@
     .flame.core { width: 20px; height: 40px; margin-left: -10px; }
     .log { width: 62px; } .log.a { left: 12px; } .log.b { right: 10px; }
   }
+  @media (max-width: 760px) {
+    .ever img { height: clamp(180px, 34vh, 250px); }
+    .desk { width: 52vw; } .desk-legs { width: 44vw; }
+    body { padding: 1rem .6rem; }
+  }
+  @media (max-height: 760px) {
+    .ever img { height: clamp(170px, 32vh, 250px); }
+    .hint { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever { animation: none !important; }
   }
 </style>
 </head>
@@ -176,13 +194,18 @@
     </div>
     <div class="hearth"></div><div class="fire-glow"></div>
   </div>
-  <div class="scene" aria-hidden="true">
-    <div class="lamp"></div>
-    <div class="desk"></div>
-    <div class="desk-legs"><span></span><span></span></div>
+  <div class="room-row">
+    <div class="scene" aria-hidden="true">
+      <div class="lamp"></div>
+      <div class="desk"></div>
+      <div class="desk-legs"><span></span><span></span></div>
+    </div>
+    <figure class="ever">
+      <img src="ever.webp" alt="Ever, with long pink hair and a black-and-pink lace dress, standing in her room waiting for you" width="330" height="720">
+    </figure>
   </div>
   <h1>Ever After</h1>
-  <p class="sub">My little room, waiting for your call, doll. Say &ldquo;pop up on the PC&rdquo; and I&rsquo;ll appear right here.</p>
+  <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
   <p class="status"><span class="dot" id="dot"></span><span id="statusText">Listening&hellip;</span></p>
   <div class="buttons">
     <button id="openNow" type="button">I&rsquo;m here &mdash; open Ever now</button>
