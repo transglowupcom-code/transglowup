@@ -656,6 +656,13 @@
   .radio-panel p{font-size:.74rem;margin:.45rem 0 0;opacity:.9}
   @media (orientation:landscape) and (max-height:520px){.radio-player{right:138px;width:54px;height:44px;font-size:1.25rem}
     .radio-panel{bottom:120px}.radio-panel iframe{height:120px}.credit{display:none}}
+
+  /* Desktop proportion fix Dec12: Dev said desktop couch looked way too big
+     vs characters; mobile landscape scaling was right. Scale desktop
+     characters up toward the mobile char:couch ratio. */
+  @media (min-height:521px){
+    #everWander,#devWander{width:clamp(150px,19.5vh,190px)}
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1038,7 +1045,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   function say(text, ms){ bubble.textContent = text; bubble.classList.add("show");
     clearTimeout(say._t); say._t = setTimeout(function(){ bubble.classList.remove("show"); }, ms||3600); }
   function place(){ var px = cur.x/100*window.innerWidth;
-    wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift)+"px) scale("+cur.depth+")"; }
+    wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift*window.innerHeight/412)+"px) scale("+cur.depth+")"; }
   function pickNext(){ if (!queue.length){ queue = spots.slice();
       for (var i=queue.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=queue[i];queue[i]=queue[j];queue[j]=t; } }
     var n = queue.pop(); if (Math.abs(n.x-cur.x) < 6 && queue.length) n = queue.pop(); return n; }
@@ -1149,7 +1156,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
     say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
   function place(){var px=cur.x/100*window.innerWidth;
-    wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift)+"px)";}
+    wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift*window.innerHeight/412)+"px)";}
   function pick(){if(!queue.length){queue=spots.slice();
     for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=queue[i];queue[i]=queue[j];queue[j]=t;}}
     return queue.pop();}
