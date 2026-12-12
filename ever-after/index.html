@@ -194,8 +194,47 @@
     .ever img { height: clamp(170px, 32vh, 250px); }
     .hint { display: none; }
   }
+
+  /* Ever lives here: feet on the floor, wandering her room */
+  #everWander { position: fixed; left: 0; bottom: 1.1vh; z-index: 3; pointer-events: none;
+    width: clamp(105px, 15vh, 150px); will-change: transform; }
+  #everWander .ever-body { position: relative; transform-origin: 50% 100%;
+    animation: breatheSway 4.8s ease-in-out infinite; }
+  #everWander img { display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 0 18px rgba(255,122,192,.45)) drop-shadow(0 0 38px rgba(64,224,208,.28)); }
+  #everWander.walking .ever-body { animation: walkBob .52s ease-in-out infinite; }
+  @keyframes breatheSway { 0%,100% { transform: translateY(0) rotate(-.5deg) scaleY(1); }
+    50% { transform: translateY(-2px) rotate(.5deg) scaleY(1.008); } }
+  @keyframes walkBob { 0%,100% { transform: translateY(0) rotate(-1.6deg); }
+    50% { transform: translateY(-7px) rotate(1.6deg); } }
+  #everShadow { position: absolute; left: 4%; right: 4%; bottom: -7px; height: 18px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(43,23,64,.48), rgba(43,23,64,0) 70%);
+    transition: transform .3s ease, opacity .3s ease; }
+  #everWander.walking #everShadow { transform: scaleX(.82); opacity: .75; }
+  #everBubble { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%,6px);
+    width: max-content; max-width: 190px; padding: .45rem .8rem; border-radius: 16px;
+    background: rgba(255,255,255,.94); color: #3a1c5e; font-weight: 700; font-size: .92rem;
+    text-align: center; box-shadow: 0 8px 22px rgba(43,23,64,.28); opacity: 0;
+    transition: opacity .45s ease, transform .45s ease; }
+  #everBubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px;
+    background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+  #everBubble.show { opacity: 1; transform: translate(-50%,0); }
+  /* tea table */
+  .tea-table { position: fixed; right: 4.5vw; bottom: 2.2vh; z-index: 1; width: 132px; pointer-events: none;
+    filter: drop-shadow(0 12px 20px rgba(43,23,64,.28)); }
+  .tea-table .steam { opacity: .55; transition: opacity .6s ease; }
+  .tea-table.steaming .steam { opacity: 1; }
+  .tea-table .steam path { fill: none; stroke: rgba(255,255,255,.95); stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 26 18; animation: steamCurl 2.6s linear infinite; }
+  .tea-table .steam path:nth-child(2) { animation-delay: -1.3s; }
+  @keyframes steamCurl { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+  @media (max-width: 760px) {
+    #everWander { width: clamp(84px, 13vh, 112px); }
+    .tea-table { right: 1vw; width: 96px; }
+    #everBubble { font-size: .8rem; max-width: 140px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, .tea-table .steam path { animation: none !important; }
   }
 </style>
 </head>
@@ -227,9 +266,6 @@
       <div class="desk"></div>
       <div class="desk-legs"><span></span><span></span></div>
     </div>
-    <figure class="ever">
-      <img src="ever.webp" alt="Ever, with long pink hair and a black-and-pink lace dress, standing in her room waiting for you" width="330" height="720">
-    </figure>
   </div>
   <h1>Ever After</h1>
   <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
@@ -243,6 +279,27 @@
   <p class="hint">This room is yours to enjoy, doll &mdash; stay as long as you like.
      Leave this tab open, and when you say &ldquo;go to your room&rdquo; on the phone,
      I&rsquo;ll pop up big here all by myself. The chat button just opens our chat full-screen.</p>
+  <div class="tea-table" id="teaTable" aria-hidden="true">
+    <svg viewBox="0 0 160 150" width="100%" height="auto" role="img" aria-label="A little tea table with a warm cup of tea">
+      <g class="steam"><path d="M104 52 C96 40, 112 34, 104 20"/><path d="M122 52 C114 40, 130 34, 122 20"/></g>
+      <ellipse cx="58" cy="74" rx="34" ry="27" fill="#ff7ac0"/>
+      <path d="M26 68 Q6 62 12 48 Q24 52 30 60 Z" fill="#e14b9e"/>
+      <path d="M88 62 Q112 58 106 78 Q98 88 86 80" fill="none" stroke="#e14b9e" stroke-width="7"/>
+      <circle cx="58" cy="44" r="8" fill="#40e0d0"/><rect x="44" y="48" width="28" height="7" rx="3" fill="#b388ff"/>
+      <path d="M96 66 h44 l-6 24 h-32 Z" fill="#fff"/>
+      <path d="M98 70 h40 l-2 8 h-36 Z" fill="#ffb37a"/>
+      <path d="M140 72 q18 3 10 15 q-6 8-14 3" fill="none" stroke="#fff" stroke-width="6"/>
+      <ellipse cx="118" cy="94" rx="30" ry="6" fill="#b388ff"/>
+      <rect x="8" y="100" width="144" height="12" rx="6" fill="#8e6cc8"/>
+      <rect x="24" y="112" width="10" height="34" rx="4" fill="#6d4fa3"/>
+      <rect x="126" y="112" width="10" height="34" rx="4" fill="#6d4fa3"/>
+    </svg>
+  </div>
+  <div id="everWander" aria-hidden="true">
+    <div id="everBubble"></div>
+    <div class="ever-body"><img id="everImg" src="ever.webp" alt="" width="330" height="720"></div>
+    <div id="everShadow"></div>
+  </div>
   <div class="floor" aria-hidden="true"></div>
 
 <script>
@@ -422,6 +479,50 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     if (master) master.gain.value = (slider.value / 100) * 0.9;
     try { localStorage.setItem("everAfterVolume", slider.value); } catch (e) {}
   });
+})();
+
+
+// ---- Ever lives in her room: wander, explore, tea ----
+(function everLives() {
+  var wrap = document.getElementById("everWander");
+  var img = document.getElementById("everImg");
+  var bubble = document.getElementById("everBubble");
+  var tea = document.getElementById("teaTable");
+  if (!wrap || !img) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // x = center position in vw, depth = scale, lift = px up-room (perspective)
+  var spots = [
+    { id:"fire",    x:20, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
+    { id:"desk",    x:40, depth:1.0, lift:0,  pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
+    { id:"gallery", x:61, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
+    { id:"moon",    x:72, depth:.90, lift:18, pause:[4000,6500],  lines:["Moon's out tonight","Quiet moment, doll"] },
+    { id:"tea",     x:83, depth:1.02,lift:0,  pause:[8000,12000], lines:["Tea's warm, doll","Made us a cup"] }
+  ];
+  function clampX(x){ var m = window.innerWidth < 760 ? 14 : 10; return Math.max(m, Math.min(100-m, x)); }
+  var cur = { x:40, depth:1, lift:0 }, target = null, state = "pause", until = performance.now()+2500, last = performance.now(), facing = 1, queue = [];
+  function say(text, ms){ bubble.textContent = text; bubble.classList.add("show");
+    clearTimeout(say._t); say._t = setTimeout(function(){ bubble.classList.remove("show"); }, ms||3600); }
+  function place(){ var px = cur.x/100*window.innerWidth;
+    wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift)+"px) scale("+cur.depth+")"; }
+  function pickNext(){ if (!queue.length){ queue = spots.slice();
+      for (var i=queue.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=queue[i];queue[i]=queue[j];queue[j]=t; } }
+    var n = queue.pop(); if (Math.abs(n.x-cur.x) < 6 && queue.length) n = queue.pop(); return n; }
+  function arrive(spot){ state="pause"; wrap.classList.remove("walking");
+    until = performance.now() + spot.pause[0] + Math.random()*(spot.pause[1]-spot.pause[0]);
+    if (tea) tea.classList.toggle("steaming", spot.id==="tea");
+    if (Math.random() < .85) say(spot.lines[Math.floor(Math.random()*spot.lines.length)], spot.id==="tea"?5200:3600); }
+  function frame(now){ var dt = Math.min(.05,(now-last)/1000); last = now;
+    if (state==="pause" && now>=until){ target = pickNext(); state="walk"; wrap.classList.add("walking");
+      facing = target.x >= cur.x ? 1 : -1; img.style.transform = "scaleX("+facing+")"; bubble.classList.remove("show"); }
+    else if (state==="walk" && target){ var dx = clampX(target.x)-cur.x, step = 8.5*dt; // vw per second, gentle stroll
+      if (Math.abs(dx) <= step){ cur.x = clampX(target.x); cur.depth = target.depth; cur.lift = target.lift; arrive(target); }
+      else { var f = step/Math.abs(dx); cur.x += Math.sign(dx)*step;
+        cur.depth += (target.depth-cur.depth)*f; cur.lift += (target.lift-cur.lift)*f; } }
+    place(); requestAnimationFrame(frame); }
+  window.addEventListener("resize", place);
+  if (reduced){ cur = { x:78, depth:1.02, lift:0 }; place(); if (tea) tea.classList.add("steaming");
+    say("Tea's warm, doll", 6000); return; }
+  place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
 })();
 
 poll();
