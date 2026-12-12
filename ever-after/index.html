@@ -670,6 +670,20 @@
   .statue-bust img{display:block;width:100%;height:auto;pointer-events:none}
   .empty-shelf{left:69.8% !important;top:35% !important;width:10.6% !important;height:40% !important}
   @media (orientation:landscape) and (max-height:520px){.statue-bust{width:54px;bottom:25vh;left:1vw}}
+
+  /* Four-pane window room + NEON sign Dec12 */
+  body::before{box-shadow:inset 0 0 140px rgba(20,8,32,.38),inset 0 -60px 90px rgba(20,8,32,.28) !important}
+  :root{--neon:#ff7ac0}
+  h1{color:#fff !important;cursor:pointer;
+    text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px var(--neon),0 0 24px var(--neon),0 0 48px var(--neon),0 0 84px var(--neon);
+    animation:neonFlicker 7s linear infinite}
+  @keyframes neonFlicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.72}94%{opacity:1}96%{opacity:.85}97%{opacity:1}}
+  .neon-glow{position:fixed;left:50%;top:-6vh;transform:translateX(-50%);width:min(900px,92vw);height:34vh;z-index:4;
+    pointer-events:none;mix-blend-mode:screen;opacity:.55;transition:background .5s ease;
+    background:radial-gradient(ellipse at 50% 28%,var(--neon) 0%,transparent 62%)}
+  .neon-presets{display:flex;gap:.35rem;flex-wrap:wrap;margin:.3rem 0}
+  .neon-presets button{width:34px;height:34px;border-radius:50% !important;padding:0 !important;border:2px solid #fff !important}
+  .neon-presets input[type=color]{width:40px;height:34px;border:none;background:none;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -765,7 +779,7 @@
   <div class="big-shelf"><span class="shelf-label">✨ DEPTHTOP</span>
     <a class="bulb-link" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp home">
       <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo"></a></div>
-    <h1>Ever After</h1>
+    <div class="neon-glow" aria-hidden="true"></div><h1 title="Click to change neon color">Ever After</h1>
   <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
   <p class="status"><span class="dot" id="dot"></span><span id="statusText">Listening&hellip;</span></p>
   <div class="buttons">
@@ -826,16 +840,15 @@
     <button type="button" id="voiceBtn" aria-pressed="false">🔇 Ever's voice</button>
     <span class="talk-note">Room talk is greetings + status. Real back-and-forth with Ever lives in the Muse app — use the door or bulb tunnel. Pop-up needs this tab open + PC awake.</span>
   </form>
-  <nav class="mantle-shorts" aria-label="Mantle shortcuts">
-    <a href="https://transglowup.com/" target="_blank" rel="noopener" data-name="TransGlowUp">🏠</a>
-    <a href="https://transglowup.com/blog/" target="_blank" rel="noopener" data-name="Glow Blog">✨</a>
-    <a href="https://transglowup.com/#podcast" target="_blank" rel="noopener" data-name="Glow Report">🎙️</a>
-    <a href="https://transglowup.com/#free-care" target="_blank" rel="noopener" data-name="Free Care">💗</a>
-    <a href="https://transglowup.com/#transition-101" target="_blank" rel="noopener" data-name="Transition 101">🦋</a>
-    <a href="https://transglowup.com/#youth-safety" target="_blank" rel="noopener" data-name="Youth Safety">🛡️</a>
-    <a href="https://transglowup.com/#merch" target="_blank" rel="noopener" data-name="Merch">👕</a>
+  <nav class="mantle-shorts" aria-label="App shortcuts">
+    <a href="https://www.instagram.com/bun.bun.cakes/" target="_blank" rel="noopener" data-name="Instagram">📸</a>
+    <a href="https://www.threads.net/@bun.bun.cakes" target="_blank" rel="noopener" data-name="Threads">🧵</a>
+    <a href="https://www.facebook.com/1435882472935711" target="_blank" rel="noopener" data-name="Facebook">👍</a>
+    <a href="https://www.tiktok.com/@bun_bun_cakes" target="_blank" rel="noopener" data-name="TikTok">🎵</a>
     <a href="https://discord.gg/TpEW7WThXf" target="_blank" rel="noopener" data-name="Discord">💬</a>
+    <a href="#" data-name="Spotify radio" id="mantleRadio">📻</a>
     <a href="https://ko-fi.com/transglowup" target="_blank" rel="noopener" data-name="Ko-fi">☕</a>
+    <a href="https://www.redbubble.com/people/Transglowup/shop" target="_blank" rel="noopener" data-name="Merch shop">👕</a>
   </nav>
   <a class="bulb-lamp" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp — home">
     <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo lamp"></a>
@@ -1053,7 +1066,13 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   function say(text, ms){ bubble.textContent = text; bubble.classList.add("show");
     clearTimeout(say._t); say._t = setTimeout(function(){ bubble.classList.remove("show"); }, ms||3600); }
   function place(){ var px = cur.x/100*window.innerWidth;
-    wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift*window.innerHeight/412)+"px) scale("+cur.depth+")"; }
+    var lift=cur.lift, tid=target?target.id:"";
+    if(state==="walk"){ /* walk AROUND furniture: front lane past couch/coffee table, bed, shelf/door */
+      if(cur.x>33&&cur.x<67&&tid!=="couch")lift=Math.min(lift,3);
+      if(cur.x<30&&tid!=="bed")lift=Math.min(lift,2);
+      if(cur.x>67)lift=Math.min(lift,5); }
+    wrap.style.zIndex=lift>30?2:4;
+    wrap.style.transform = "translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-lift*window.innerHeight/412)+"px) scale("+cur.depth+")"; }
   function pickNext(){ if (!queue.length){ queue = spots.slice();
       for (var i=queue.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=queue[i];queue[i]=queue[j];queue[j]=t; } }
     var n = queue.pop(); if (Math.abs(n.x-cur.x) < 6 && queue.length) n = queue.pop(); return n; }
@@ -1163,8 +1182,11 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var cur={x:60,lift:0},target=null,state="pause",until=performance.now()+4200,last=performance.now(),queue=[];
   function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
     say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
-  function place(){var px=cur.x/100*window.innerWidth;
-    wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift*window.innerHeight/412)+"px)";}
+  function place(){var px=cur.x/100*window.innerWidth;var lift=cur.lift,tid=target?target.id:"";
+    if(state==="walk"){if(cur.x>33&&cur.x<67&&tid!=="couch")lift=Math.min(lift,3);
+      if(cur.x<30)lift=Math.min(lift,2); if(cur.x>67)lift=Math.min(lift,5);}
+    wrap.style.zIndex=lift>30?2:4;
+    wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-lift*window.innerHeight/412)+"px)";}
   function pick(){if(!queue.length){queue=spots.slice();
     for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=queue[i];queue[i]=queue[j];queue[j]=t;}}
     return queue.pop();}
@@ -1398,5 +1420,30 @@ setInterval(poll, POLL_MS);
     document.getElementById("radioSave").click();}});
 })();
 </script>
+
+<script>
+(function neonSign(){
+  var presets=["#ff7ac0","#40e0d0","#b388ff","#ffd97a","#ff5a5a","#7ef0a0","#6ab8ff"];
+  var cur=0; try{var saved=localStorage.getItem("depthtopNeon"); if(saved){document.documentElement.style.setProperty("--neon",saved); cur=Math.max(0,presets.indexOf(saved));}}catch(e){}
+  function set(c){document.documentElement.style.setProperty("--neon",c);
+    try{localStorage.setItem("depthtopNeon",c);}catch(e){}}
+  var h1=document.querySelector("h1");
+  if(h1)h1.addEventListener("click",function(){ if(h1.dataset.dragged)return;
+    cur=(cur+1)%presets.length; set(presets[cur]); });
+  var tries=0,iv=setInterval(function(){tries++;var panel=document.querySelector(".tray-panel");
+    if(!panel){if(tries>40)clearInterval(iv);return;} clearInterval(iv);
+    var wrap=document.createElement("div");
+    wrap.innerHTML="<h2>Neon sign color</h2>";
+    var row=document.createElement("div");row.className="neon-presets";
+    presets.forEach(function(c,i){var b=document.createElement("button");b.type="button";
+      b.style.background=c;b.title="Neon "+c;b.setAttribute("aria-label","Neon color "+c);
+      b.addEventListener("click",function(){cur=i;set(c);});row.appendChild(b);});
+    var inp=document.createElement("input");inp.type="color";inp.value=presets[cur];
+    inp.title="Pick any neon color";inp.addEventListener("input",function(){set(inp.value);});
+    row.appendChild(inp);wrap.appendChild(row);panel.appendChild(wrap);
+  },250);
+})();
+</script>
+<script>document.getElementById("mantleRadio").addEventListener("click",function(e){e.preventDefault();if(e.currentTarget.dataset.dragged)return;document.getElementById("radioPanel").classList.toggle("open");});</script>
 </body>
 </html>
