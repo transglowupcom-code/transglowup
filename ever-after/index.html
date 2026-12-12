@@ -445,7 +445,7 @@
   .bulb-lamp:hover img { transform: scale(1.07); }
   .daynight { position: fixed; top: 100px; right: 238px; z-index: 7; font-size: 1.5rem;
     background: rgba(255,255,255,.9); border: 2px solid #b388ff; padding: .35rem .7rem; }
-  .pic { top: 4.5vh !important; }
+  .pic { top: 12.5vh !important; } /* photos down, underneath the Ever After sign */
   @media (max-width: 900px) { .mantle-shorts { bottom: 60vh; } .mantle-shorts a { width: 36px; height: 46px; font-size: 19px; }
     .daynight { right: 180px; } .buttons { top: 96px; } }
   @media (prefers-reduced-motion: reduce) {
@@ -471,7 +471,7 @@
   #everWander, #devWander { width: clamp(95px,13.5vh,135px); }
   .ever-legs { display: none !important; }
   /* segmented window overlay aligned to bg window */
-  .window-segments { position: fixed; left: 12.6%; top: 17.5%; width: 26.8%; height: 42.5%;
+  .window-segments { display:none; position: fixed; /* bg window is segmented now */ left: 12.6%; top: 17.5%; width: 26.8%; height: 42.5%;
     z-index: 1; pointer-events: auto; border: 7px solid rgba(146,96,52,.92); border-radius: 6px;
     box-shadow: inset 0 0 0 3px rgba(255,230,200,.35), 0 10px 24px rgba(43,23,64,.25);
     background:
