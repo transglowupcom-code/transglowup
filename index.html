@@ -31,49 +31,51 @@ if(p.links){h.setAttribute("data-links","underline");}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2099138392595725"
      crossorigin="anonymous"></script> -->
 <style>
-.info-card{grid-column:1/-1;margin:24px 0;padding:20px 22px;border-radius:22px;text-align:left;color:var(--ink);
-background:linear-gradient(135deg,rgba(255,221,239,.75),rgba(226,216,255,.65),rgba(207,244,255,.75));
-border:2px solid rgba(255,255,255,.75);box-shadow:var(--shadow)}
-.info-card .ic-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-strong)}
-.info-card h3{margin:4px 0 8px;font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.35rem;line-height:1.2}
+/* New cards follow the site text-box flow: var(--surface) body, var(--surface-2) tiles,
+   var(--ink) headings/body, var(--muted) secondary, var(--line) borders — same pairing
+   logic as .card/.afford-option in every mode (light, dark, Colorful/Classic/Sky,
+   colorblind palettes, high contrast). Pastel only as accents. Contrast verified AA. */
+.info-card{grid-column:1/-1;margin:24px 0;padding:20px 22px;border-radius:22px;text-align:left;
+background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.info-card .ic-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.info-card h3{margin:4px 0 8px;font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.35rem;line-height:1.2;color:var(--ink)}
 .info-card p{margin:0 0 12px;color:var(--muted);font-weight:600}
+.info-card a,.afford-option a{color:var(--blue-strong);text-decoration:underline;text-underline-offset:2px}
 .ic-stats{display:flex;flex-wrap:wrap;gap:10px}
-.ic-stat{flex:1 1 120px;background:rgba(255,255,255,.72);border-radius:16px;padding:10px 12px;text-align:center}
+.ic-stat{flex:1 1 120px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:center}
 .ic-stat b{display:block;font-size:1.45rem;line-height:1.1;color:var(--pink-strong)}
-.ic-stat span{font-size:.78rem;font-weight:800;color:var(--muted)}
+.ic-stat span{font-size:.78rem;font-weight:800;color:var(--ink)}
 .ic-bars{display:grid;gap:8px;margin-top:4px}
-.ic-bar{display:grid;grid-template-columns:minmax(110px,34%) 1fr;align-items:center;gap:10px;font-size:.85rem;font-weight:800}
-.ic-track{height:14px;border-radius:999px;background:rgba(255,255,255,.75);overflow:hidden}
+.ic-bar{display:grid;grid-template-columns:minmax(110px,34%) 1fr;align-items:center;gap:10px;font-size:.85rem;font-weight:800;color:var(--ink)}
+.ic-track{height:14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
 .ic-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--lavender),var(--blue))}
 .ic-chips{display:flex;flex-wrap:wrap;gap:8px}
-.ic-chip{background:rgba(255,255,255,.78);border:1.5px solid var(--pink-soft);color:var(--ink);
+.ic-chip{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
 border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:800}
+.afford-option{color:var(--ink)}
+.afford-option h3{color:var(--ink)}
+.afford-option .cost-badge{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 .info-rail{display:none}
 @media(min-width:1500px){.info-rail{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;top:50%;
 transform:translateY(-50%);width:170px;padding:16px 12px;z-index:40;border-radius:18px;text-align:center;
-background:linear-gradient(180deg,rgba(255,221,239,.92),rgba(207,244,255,.92));border:2px solid rgba(255,255,255,.8);box-shadow:var(--shadow)}
+background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
 .info-rail-left{left:14px}.info-rail-right{right:14px}
-.info-rail .ic-glyph{font-size:1.8rem}.info-rail b{font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.05rem;line-height:1.25}
+.info-rail .ic-glyph{font-size:1.8rem}.info-rail b{font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.05rem;line-height:1.25;color:var(--ink)}
 .info-rail span{font-size:.8rem;font-weight:700;color:var(--muted)}}
-/* Dark mode: deep version of the pastel gradient, matching site dark panels (#1e3a5f/#244a75) */
-html[data-theme="dark"] .info-card{background:linear-gradient(135deg,rgba(255,47,159,.16),rgba(180,77,255,.14),rgba(0,168,255,.16)),var(--surface);
-border-color:var(--line);color:var(--ink)}
-html[data-theme="dark"] .info-card .ic-eyebrow{color:var(--pink-soft)}
-html[data-theme="dark"] .info-card p{color:var(--muted)}
-html[data-theme="dark"] .info-card a{color:var(--blue-soft)}
-html[data-theme="dark"] .ic-stat{background:var(--surface-2);border:1px solid var(--line)}
-html[data-theme="dark"] .ic-stat b{color:var(--pink-soft)}
-html[data-theme="dark"] .ic-stat span{color:var(--muted)}
-html[data-theme="dark"] .ic-track{background:rgba(255,255,255,.16)}
-html[data-theme="dark"] .ic-chip{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
-@media(min-width:1500px){html[data-theme="dark"] .info-rail{background:linear-gradient(180deg,rgba(255,47,159,.16),rgba(0,168,255,.16)),var(--surface);
-border-color:var(--line);color:var(--ink)}
-html[data-theme="dark"] .info-rail span{color:var(--muted)}}
-/* High contrast always wins: flat surface, ink text, solid border, no gradient */
-html[data-contrast="high"] .info-card,html[data-contrast="high"] .info-rail{background:var(--surface);border:2px solid var(--line);color:var(--ink);box-shadow:none}
-html[data-contrast="high"] .ic-stat,html[data-contrast="high"] .ic-chip,html[data-contrast="high"] .ic-track{background:var(--surface);border:1.5px solid var(--line)}
+/* Dark: same flow, light text on dark surface; links use the soft blue that passes on dark */
+html[data-theme="dark"] .info-card a,html[data-theme="dark"] .afford-option a{color:var(--blue-soft)}
+/* High contrast always wins: flat surface, ink text, solid borders, no shadow/gradient */
+html[data-contrast="high"] .info-card,html[data-contrast="high"] .info-rail,
+html[data-contrast="high"] .afford-option{background:var(--surface);border:2px solid var(--line);color:var(--ink);box-shadow:none}
+html[data-contrast="high"] .ic-stat,html[data-contrast="high"] .ic-chip,html[data-contrast="high"] .ic-track,
+html[data-contrast="high"] .afford-option .cost-badge{background:var(--surface);border:1.5px solid var(--line)}
 html[data-contrast="high"] .info-card .ic-eyebrow,html[data-contrast="high"] .ic-stat b,html[data-contrast="high"] .info-card p,
-html[data-contrast="high"] .ic-stat span,html[data-contrast="high"] .info-rail span,html[data-contrast="high"] .info-card a{color:var(--ink)}
+html[data-contrast="high"] .ic-stat span,html[data-contrast="high"] .info-rail span,
+html[data-contrast="high"] .info-card a,html[data-contrast="high"] .afford-option a,
+html[data-contrast="high"] .afford-option p{color:var(--ink)}
+/* Colorblind + dark: accent hues fail AA on dark surface, so links/stat numbers use ink */
+html[data-colorblind][data-theme="dark"] .info-card a,html[data-colorblind][data-theme="dark"] .afford-option a,
+html[data-colorblind][data-theme="dark"] .ic-stat b{color:var(--ink)}
 </style>
 
   
