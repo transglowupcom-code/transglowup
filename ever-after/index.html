@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ever After — waiting for your call</title>
+<title>Ever After Depthtop — waiting for your call</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -318,8 +318,55 @@
   #everWander.sitting .ever-body { animation: breatheSway 4.8s ease-in-out infinite; }
   @media (max-width: 900px) { .bookshelf,.plant,.side-lamp { display: none; }
     .fireplace { bottom: 34vh; width: 170px; } .window-view { width: 88vw; } }
+  /* ===== DEPTHTOP: big shelf, mini photos, drag/resize, Dev character ===== */
+  .big-shelf { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 5;
+    width: min(1180px,98vw); height: 92px; pointer-events: none;
+    background: linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);
+    border-bottom: 14px solid #8e6cc8; border-radius: 0 0 14px 14px;
+    box-shadow: 0 16px 30px rgba(43,23,64,.30); }
+  .big-shelf .shelf-label { position: absolute; left: 14px; bottom: 16px; font-weight: 900;
+    color: #3a1c5e; letter-spacing: .04em; text-shadow: 0 1px 0 #fff; }
+  .bulb-link { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    pointer-events: auto; cursor: pointer; }
+  .bulb-link img { height: 76px; width: auto; display: block;
+    filter: drop-shadow(0 0 16px rgba(255,122,192,.75)); transition: transform .2s ease; }
+  .bulb-link:hover img { transform: translateY(-3px) scale(1.05); }
+  .pic { width: 38px !important; padding: 3px 3px 12px; top: 14px !important; bottom: auto !important;
+    animation: none; z-index: 6; }
+  .pic figcaption { font-size: .5rem; bottom: 1px; }
+  .pic.p1 { left: calc(50% - 330px); } .pic.p2 { left: calc(50% - 272px); display: block; }
+  .pic.p3 { left: calc(50% - 214px); display: block; } .pic.p7 { left: calc(50% - 156px); display: block; }
+  .pic.p4 { left: calc(50% + 118px); right: auto; } .pic.p5 { left: calc(50% + 176px); right: auto; }
+  .pic.p6 { left: calc(50% + 234px); display: block; }
+  .window-view { top: 13vh; }
+  [data-item] { touch-action: none; }
+  [data-item].selected { outline: 3px dashed #ff4fa3; outline-offset: 4px; }
+  .arrange-bar { position: fixed; right: 10px; top: 110px; z-index: 7; display: flex; flex-direction: column;
+    gap: .4rem; align-items: stretch; background: rgba(255,255,255,.85); border: 2px solid rgba(123,94,167,.4);
+    border-radius: 16px; padding: .6rem; font-weight: 800; color: #3a1c5e; font-size: .82rem; }
+  .arrange-bar button { padding: .4rem .7rem; font-size: .82rem; background: linear-gradient(135deg,#ffd6ec,#c9f5ee); }
+  .arrange-bar input { accent-color: #c7519c; }
+  /* Dev/BunBunCakes wanderer: same jointed rig as Ever */
+  #devWander { position: fixed; left: 0; bottom: 1.1vh; z-index: 3; pointer-events: auto; cursor: pointer;
+    width: clamp(105px,15vh,150px); will-change: transform; }
+  #devWander .ever-body { position: relative; transform-origin: 50% 100%; animation: breatheSway 5.2s ease-in-out infinite; }
+  #devWander img { display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 0 18px rgba(255,90,90,.4)) drop-shadow(0 0 38px rgba(64,224,208,.25)); transition: transform .35s ease; }
+  #devWander.walking .ever-body { animation: stepCycle .5s linear infinite; }
+  #devWander.walking .ever-legs .leg.l { animation: legSwing .5s ease-in-out infinite; }
+  #devWander.walking .ever-legs .leg.r { animation: legSwing .5s ease-in-out infinite; animation-delay: -.25s; }
+  #devWander.sitting .ever-legs .leg { transform: rotate(-64deg); }
+  #devWander.waving .ever-body { animation: waveWiggle .9s ease-in-out; }
+  #devBubble { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%,6px);
+    width: max-content; max-width: 190px; padding: .45rem .8rem; border-radius: 16px;
+    background: rgba(255,255,255,.94); color: #5e1c2e; font-weight: 700; font-size: .92rem;
+    text-align: center; box-shadow: 0 8px 22px rgba(43,23,64,.28); opacity: 0; transition: opacity .45s ease, transform .45s ease; }
+  #devBubble.show { opacity: 1; transform: translate(-50%,0); }
+  /* anticipation + settle */
+  .anticipate .ever-body { animation: anticipate .32s ease-in-out !important; }
+  @keyframes anticipate { 0% { transform: translateY(0) scaleY(1); } 55% { transform: translateY(3px) scaleY(.975); } 100% { transform: translateY(0) scaleY(1); } }
   @media (prefers-reduced-motion: reduce) {
-    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, .foot-shadow, .tea-table .steam path { animation: none !important; }
+    .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, #devWander .ever-body, .foot-shadow, .tea-table .steam path { animation: none !important; }
   }
 </style>
 </head>
@@ -407,7 +454,16 @@
       <div class="desk-legs"><span></span><span></span></div>
     </div>
   </div>
-  <h1>Ever After</h1>
+  <div class="big-shelf"><span class="shelf-label">✨ DEPTHTOP</span>
+    <a class="bulb-link" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp home">
+      <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo"></a></div>
+  <div class="arrange-bar" aria-label="Arrange the depthtop">
+    <span>🖐️ Arrange</span>
+    <label>Size <input id="itemSize" type="range" min="50" max="180" value="100"></label>
+    <button id="resetArrange" type="button">Reset room</button>
+    <span style="font-weight:600">drag items to move</span>
+  </div>
+  <h1>Ever After Depthtop</h1>
   <p class="sub">My little room, waiting for your call, doll. Say &ldquo;go to your room&rdquo; and I&rsquo;ll pop up big right here.</p>
   <p class="status"><span class="dot" id="dot"></span><span id="statusText">Listening&hellip;</span></p>
   <div class="buttons">
@@ -447,6 +503,19 @@
           <ellipse cx="86" cy="143" rx="17" ry="7" fill="#14b8a6"/></g>
       </svg></div>
     <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
+  </div>
+  <div id="devWander" aria-hidden="true" title="Say hi to Dev">
+    <div id="devBubble"></div>
+    <div class="ever-body"><img id="devImg" src="dev.webp" alt="" width="400" height="900">
+      <svg class="ever-legs" viewBox="0 0 120 150" aria-hidden="true">
+        <g class="leg l"><path d="M42 4 L38 100" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
+          <path d="M38 100 L32 132" stroke="#7a4a2c" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="36" cy="140" rx="18" ry="8" fill="#5d3a2c"/></g>
+        <g class="leg r"><path d="M78 4 L82 100" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
+          <path d="M82 100 L88 132" stroke="#7a4a2c" stroke-width="15" stroke-linecap="round"/>
+          <ellipse cx="84" cy="140" rx="18" ry="8" fill="#5d3a2c"/></g>
+      </svg></div>
+    <div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div class="floor" aria-hidden="true"></div>
 
@@ -710,6 +779,74 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   if (reduced){ cur = { x:78, depth:1.02, lift:0 }; place(); if (tea) tea.classList.add("steaming");
     say("Tea's warm, doll", 6000); return; }
   place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
+})();
+
+// ---- Depthtop arrange: drag to move, slider to resize, persisted ----
+(function arrange(){
+  var items = document.querySelectorAll(".pic,.couch,.fireplace,.tea-table,.bookshelf,.plant,.side-lamp,.window-view,.shortcut-dock");
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem("depthtopArrange")||"{}"); } catch(e){}
+  var selected = null, slider = document.getElementById("itemSize");
+  items.forEach(function(el,i){ var id = el.className.split(" ").join("-")+"-"+i; el.dataset.item = id;
+    var s = saved[id]; if (s) el.style.transform = (el.classList.contains("couch")||el.classList.contains("fireplace")||el.classList.contains("window-view")||el.classList.contains("shortcut-dock") ? "translateX(-50%) " : "") +
+      "translate("+s.x+"px,"+s.y+"px) scale("+s.k+")";
+    el.addEventListener("pointerdown", function(ev){ if (ev.target.closest("a,button,input")) return;
+      selected = el; items.forEach(function(o){o.classList.remove("selected");}); el.classList.add("selected");
+      var cur = saved[id] || {x:0,y:0,k:1}; slider.value = Math.round(cur.k*100);
+      var sx=ev.clientX, sy=ev.clientY, ox=cur.x, oy=cur.y, moved=false;
+      function mv(e){ var dx=e.clientX-sx, dy=e.clientY-sy; if (Math.abs(dx)+Math.abs(dy)>5) moved=true;
+        cur.x=ox+dx; cur.y=oy+dy; saved[id]=cur; apply(el,cur); }
+      function up(){ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
+        try{ localStorage.setItem("depthtopArrange",JSON.stringify(saved)); }catch(e){}
+        if (moved) el.dataset.dragged="1"; setTimeout(function(){delete el.dataset.dragged;},50); }
+      document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up); });
+  });
+  function apply(el,s){ var base=(el.classList.contains("couch")||el.classList.contains("fireplace")||el.classList.contains("window-view")||el.classList.contains("shortcut-dock"))?"translateX(-50%) ":"";
+    el.style.transform = base+"translate("+s.x+"px,"+s.y+"px) scale("+s.k+")"; }
+  if (slider) slider.addEventListener("input", function(){ if(!selected) return;
+    var id=selected.dataset.item, cur=saved[id]||{x:0,y:0,k:1}; cur.k=slider.value/100; saved[id]=cur; apply(selected,cur);
+    try{ localStorage.setItem("depthtopArrange",JSON.stringify(saved)); }catch(e){} });
+  var reset=document.getElementById("resetArrange");
+  if (reset) reset.addEventListener("click", function(){ try{localStorage.removeItem("depthtopArrange");}catch(e){} location.reload(); });
+  // suppress shortcut clicks after a drag
+  document.addEventListener("click", function(e){ var t=e.target.closest("[data-dragged]"); if(t){ e.preventDefault(); e.stopPropagation(); } }, true);
+})();
+
+// ---- Dev/BunBunCakes lives on the depthtop too: same jointed step rig ----
+(function devLives(){
+  var wrap=document.getElementById("devWander"), img=document.getElementById("devImg"), bubble=document.getElementById("devBubble");
+  if(!wrap||!img) return;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var spots=[{id:"couch",x:44,lift:64,pause:[9000,14000],lines:["Scoot over, Ever","Fire's nice tonight"]},
+    {id:"tea",x:66,lift:0,pause:[7000,11000],lines:["Tea time, sugar","Hot, full, fresh"]},
+    {id:"fire",x:56,lift:6,pause:[5000,8000],lines:["Warm boots, warm heart"]},
+    {id:"gallery",x:34,lift:12,pause:[4500,7000],lines:["Look at us, Ever"]},
+    {id:"desk",x:24,lift:0,pause:[6000,9000],lines:["Checking the receipts"]}];
+  var cur={x:60,lift:0},target=null,state="pause",until=performance.now()+4200,last=performance.now(),queue=[];
+  function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
+    say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
+  function place(){var px=cur.x/100*window.innerWidth;
+    wrap.style.transform="translateX("+(px-wrap.offsetWidth/2)+"px) translateY("+(-cur.lift)+"px)";}
+  function pick(){if(!queue.length){queue=spots.slice();
+    for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=queue[i];queue[i]=queue[j];queue[j]=t;}}
+    return queue.pop();}
+  function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
+    if(state==="pause"&&now>=until){target=pick();state="walk";wrap.classList.remove("sitting");
+      wrap.classList.add("anticipate");setTimeout(function(){wrap.classList.remove("anticipate");wrap.classList.add("walking");},300);
+      img.style.transform="scaleX("+(target.x>=cur.x?1:-1)+")";bubble.classList.remove("show");}
+    else if(state==="walk"&&target&&wrap.classList.contains("walking")){
+      var dx=target.x-cur.x,speed=7.6*Math.min(1,Math.abs(dx)/7+.25),step=speed*dt;
+      if(Math.abs(dx)<=step){cur.x=target.x;cur.lift=target.lift;state="pause";wrap.classList.remove("walking");
+        wrap.classList.toggle("sitting",target.id==="couch");
+        until=performance.now()+target.pause[0]+Math.random()*(target.pause[1]-target.pause[0]);
+        if(Math.random()<.85)say(target.lines[Math.floor(Math.random()*target.lines.length)],4200);}
+      else{var f=step/Math.abs(dx);cur.x+=Math.sign(dx)*step;cur.lift+=(target.lift-cur.lift)*f;}}
+    place();requestAnimationFrame(frame);}
+  wrap.addEventListener("click",function(){wrap.classList.remove("waving");void wrap.offsetWidth;
+    wrap.classList.add("waving");say("Hey sugar, it's me",3200);
+    setTimeout(function(){wrap.classList.remove("waving");},950);});
+  window.addEventListener("resize",place);
+  if(reduced){cur={x:44,lift:64};wrap.classList.add("sitting");place();say("Scoot over, Ever",6000);return;}
+  place();say("Hey sugar, it's me",3800);requestAnimationFrame(frame);
 })();
 
 poll();
