@@ -300,14 +300,6 @@
   .plant.left { left: calc(50% - min(470px,45vw)); } .plant.right { right: calc(50% - min(470px,45vw)); }
   .tea-table { right: calc(50% - min(300px,40vw)); bottom: 4.5vh; z-index: 3; }
   .room-row { margin-top: 34vh; } h1 { font-size: clamp(1.6rem,4vw,2.4rem); }
-  .shortcut-dock { position: fixed; left: 50%; bottom: 1vh; transform: translateX(-50%); z-index: 6;
-    display: flex; gap: .45rem; flex-wrap: wrap; justify-content: center; max-width: 96vw;
-    background: rgba(255,255,255,.78); border: 2px solid rgba(123,94,167,.35); border-radius: 20px;
-    padding: .45rem .6rem; box-shadow: 0 12px 30px rgba(43,23,64,.28); backdrop-filter: blur(6px); }
-  .shortcut-dock a { text-decoration: none; font-weight: 800; font-size: .86rem; color: #3a1c5e;
-    background: linear-gradient(135deg,#ffd6ec,#c9f5ee); border: 2px solid #b388ff; border-radius: 999px;
-    padding: .38rem .75rem; transition: transform .15s ease; }
-  .shortcut-dock a:hover, .shortcut-dock a:focus-visible { transform: translateY(-2px); outline: 3px solid #3a1c5e; }
   .pic { pointer-events: auto; cursor: pointer; }
   /* VISIBLE LEGS: alternating swing + shoe, synced to step cycle */
   .ever-legs { position: absolute; left: 50%; bottom: -2%; width: 62%; height: 30%; z-index: 1;
@@ -323,19 +315,6 @@
   #everWander.sitting .ever-body { animation: breatheSway 4.8s ease-in-out infinite; }
   @media (max-width: 900px) { .bookshelf,.plant,.side-lamp { display: none; }
     .fireplace { bottom: 34vh; width: 170px; } .window-view { width: 88vw; } }
-  /* ===== DEPTHTOP: big shelf, mini photos, drag/resize, Dev character ===== */
-  .big-shelf { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 5;
-    width: min(1180px,98vw); height: 92px; pointer-events: none;
-    background: linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 70%);
-    border-bottom: 14px solid #8e6cc8; border-radius: 0 0 14px 14px;
-    box-shadow: 0 16px 30px rgba(43,23,64,.30); }
-  .big-shelf .shelf-label { position: absolute; left: 14px; bottom: 16px; font-weight: 900;
-    color: #3a1c5e; letter-spacing: .04em; text-shadow: 0 1px 0 #fff; }
-  .bulb-link { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
-    pointer-events: auto; cursor: pointer; }
-  .bulb-link img { height: 76px; width: auto; display: block;
-    filter: drop-shadow(0 0 16px rgba(255,122,192,.75)); transition: transform .2s ease; }
-  .bulb-link:hover img { transform: translateY(-3px) scale(1.05); }
   .pic { width: 38px !important; padding: 3px 3px 12px; top: 14px !important; bottom: auto !important;
     animation: none; z-index: 6; }
   .pic figcaption { font-size: .5rem; bottom: 1px; }
@@ -412,7 +391,7 @@
   body.day { filter: brightness(1.06) saturate(1.05); }
   /* hide flat-shape furniture/text piles; bg art carries the room */
   .window-view,.rug,.bookshelf,.plant,.side-lamp,.string-lights,.floor,.moon,
-  .room-row,.sub,.hint,.shortcut-dock,.big-shelf { display: none !important; }
+  .room-row,.sub,.hint { display: none !important; }
   .fireplace,.couch,.bed,.door { opacity: 0; } /* invisible hotspots aligned to bg */
   .fireplace { bottom: 26vh; } .couch { bottom: 14vh; }
   h1 { position: fixed; top: 3.2vh; left: 50%; transform: translateX(-50%); z-index: 6;
@@ -494,6 +473,21 @@
     border: 2px solid #fff; box-shadow: 0 3px 8px rgba(43,23,64,.45); cursor: nwse-resize;
     opacity: 0; transition: opacity .15s ease; }
   [data-free]:hover .corner-grip, [data-free].dragging .corner-grip { opacity: 1; }
+  .lock-pin { position:absolute; left:-9px; top:-9px; width:20px; height:20px; z-index:10;
+    border-radius:50%; border:2px solid #fff; background:rgba(43,23,64,.88); color:#ffd6ec;
+    font-size:10px; line-height:1; padding:0; cursor:pointer; opacity:0; transition:opacity .15s ease;
+    box-shadow:0 3px 8px rgba(43,23,64,.5); }
+  [data-free]:hover .lock-pin, [data-free]:focus-within .lock-pin, [data-free].locked .lock-pin { opacity:1; }
+  [data-free].locked { cursor:default; }
+  [data-free].locked:hover { outline-color:rgba(255,217,122,.7); }
+  [data-free].locked .corner-grip { display:none; }
+  /* contact shadows: items sit ON furniture, not hover */
+  .mantle-shorts a { box-shadow:0 3px 5px rgba(20,8,32,.55),0 10px 16px rgba(20,8,32,.35),inset 0 1px 0 rgba(255,255,255,.25) !important; }
+  .bulb-lamp img { filter:drop-shadow(0 4px 5px rgba(20,8,32,.5)) drop-shadow(0 0 14px rgba(255,122,192,.65)); }
+  .radio-player::after { content:""; position:absolute; left:8%; right:8%; bottom:-7px; height:10px;
+    border-radius:50%; background:radial-gradient(ellipse,rgba(20,8,32,.55),transparent 70%); pointer-events:none; }
+  .statue-bust::after { content:""; position:absolute; left:12%; right:12%; bottom:-6px; height:12px;
+    border-radius:50%; background:radial-gradient(ellipse,rgba(20,8,32,.6),transparent 70%); pointer-events:none; }
   h1 { pointer-events: auto; }
   .reset-tucked { position: fixed; right: 8px; bottom: 8px; z-index: 8; font-size: .72rem;
     padding: .3rem .6rem; opacity: .55; background: rgba(255,255,255,.8); }
@@ -847,7 +841,7 @@
      Leave this tab open, and when you say &ldquo;go to your room&rdquo; on the phone,
      I&rsquo;ll pop up big here all by myself. The chat button just opens our chat full-screen.</p>
   <div class="tea-table" id="teaTable" aria-hidden="true">
-    <svg viewBox="0 0 160 150" width="100%" height="auto" role="img" aria-label="A little tea table with a warm cup of tea">
+    <svg viewBox="0 0 160 150" width="100%" role="img" aria-label="A little tea table with a warm cup of tea">
       <g class="steam"><path d="M104 52 C96 40, 112 34, 104 20"/><path d="M122 52 C114 40, 130 34, 122 20"/></g>
       <ellipse cx="58" cy="74" rx="34" ry="27" fill="#ff7ac0"/>
       <path d="M26 68 Q6 62 12 48 Q24 52 30 60 Z" fill="#e14b9e"/>
@@ -1195,6 +1189,12 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var sel=".desk-lamp,.statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player";
   var items=document.querySelectorAll(sel);
   var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree2")||"{}");}catch(e){}
+  var locks={}; try{locks=JSON.parse(localStorage.getItem("depthtopLocks")||"{}");}catch(e){}
+  function persistLocks(){try{localStorage.setItem("depthtopLocks",JSON.stringify(locks));}catch(e){}}
+  window.__depthtopLocks={all:function(v){items.forEach(function(el){locks[el.dataset.free]=!!v;
+      el.classList.toggle("locked",!!v);var pin=el.querySelector(".lock-pin");
+      if(pin){pin.textContent=v?"\uD83D\uDD12":"\uD83D\uDD13";pin.title=v?"Locked — click to unlock":"Click to lock in place";}});
+    persistLocks();}};
   function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
   function apply(el,st){var d=(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))?Math.max(.62,Math.min(1.4,1+st.y/window.innerHeight*.85)):1;el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+(st.k*d)+")";if(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))el.style.zIndex=st.y>40?6:3;}
   function persist(){try{localStorage.setItem("depthtopFree2",JSON.stringify(saved));}catch(e){}}
@@ -1215,7 +1215,19 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     window.addEventListener("resize",function(){clampEl(el,st);});
     if(getComputedStyle(el).position==="static")el.style.position="relative";
     var grip=document.createElement("span"); grip.className="corner-grip"; grip.title="Drag to resize"; el.appendChild(grip);
+    var pin=document.createElement("button"); pin.type="button"; pin.className="lock-pin";
+    function paintPin(){var on=!!locks[id]; el.classList.toggle("locked",on);
+      pin.textContent=on?"\uD83D\uDD12":"\uD83D\uDD13";
+      pin.title=on?"Locked — click to unlock":"Click to lock in place";
+      pin.setAttribute("aria-label",pin.title);}
+    paintPin(); el.appendChild(pin);
+    pin.addEventListener("pointerdown",function(e){e.stopPropagation();});
+    pin.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
+      locks[id]=!locks[id]; persistLocks(); paintPin();});
+    el.addEventListener("contextmenu",function(e){e.preventDefault();
+      locks[id]=!locks[id]; persistLocks(); paintPin();});
     el.addEventListener("pointerdown",function(ev){
+      if(locks[id])return; /* locked: clicks/links still work, no drag/resize */
       if(ev.target.closest("input,select,textarea"))return;
       var resizing=ev.target===grip;
       var sx=ev.clientX,sy=ev.clientY,ox=st.x,oy=st.y,ok=st.k,moved=false;
@@ -1229,7 +1241,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
           setTimeout(function(){delete el.dataset.dragged;},80);}}
       document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
     });
-    el.addEventListener("wheel",function(e){e.preventDefault();
+    el.addEventListener("wheel",function(e){if(locks[id])return;e.preventDefault();
       st.k=Math.max(.3,Math.min(3,st.k+(e.deltaY<0?.05:-.05))); apply(el,st); persist();},{passive:false});
   });
   document.addEventListener("click",function(e){var t=e.target.closest("[data-dragged]");
@@ -1427,6 +1439,12 @@ setInterval(poll, POLL_MS);
   btn.textContent="\uD83D\uDDC4\uFE0F Cabinet";
   var stashWrap=document.createElement("div"); stashWrap.className="stash-list";
   stashWrap.innerHTML="<h2>Stashed in cabinet</h2><p style='font-size:.78rem;margin:.2rem 0'>Drag anything onto the cabinet to tuck it away.</p>";
+  var lockRow=document.createElement("div");
+  lockRow.innerHTML="<button type='button' id='lockAll'>\uD83D\uDD12 Lock everything in place</button>"+
+    "<button type='button' id='unlockAll'>\uD83D\uDD13 Unlock everything</button>";
+  panel.appendChild(lockRow);
+  lockRow.querySelector("#lockAll").addEventListener("click",function(){window.__depthtopLocks.all(true);});
+  lockRow.querySelector("#unlockAll").addEventListener("click",function(){window.__depthtopLocks.all(false);});
   panel.appendChild(stashWrap);
   var stash=[]; try{stash=JSON.parse(localStorage.getItem("depthtopStash")||"[]");}catch(e){}
   function nameOf(el){return (el.getAttribute("data-name")||el.title||el.textContent||el.dataset.free||"item").trim().slice(0,28);}
@@ -1443,6 +1461,7 @@ setInterval(poll, POLL_MS);
   renderStash();
   document.addEventListener("pointerup",function(e){
     var el=document.querySelector("[data-free].dragging"); if(!el||el===btn)return;
+    if(el.classList.contains("locked"))return; /* locked items can't be stashed */
     var r=btn.getBoundingClientRect(), pr=panel.getBoundingClientRect();
     var inBtn=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
     var inPanel=panel.classList.contains("open")&&e.clientX>=pr.left&&e.clientX<=pr.right&&e.clientY>=pr.top&&e.clientY<=pr.bottom;
