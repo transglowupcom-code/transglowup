@@ -737,6 +737,22 @@
     .statue-bust{width:42px;bottom:27vh;left:66vw}
     .fire-flames{top:49%;height:12.5%;width:7%}
     .fs-btn{width:40px;height:40px;top:8px;right:8px}}
+
+  /* PERFECT PLACEMENT Dec12: bust grounded, bulb clear of shortcuts/photos,
+     clock unclipped, fullscreen prompt out of the center, landscape tidy */
+  .statue-bust{left:64.6vw;bottom:8.5vh;width:clamp(58px,9vh,84px)}
+  .bulb-lamp{bottom:62.5vh}.bulb-lamp img{height:60px}
+  .wall-clock{left:44px}
+  .fs-prompt{left:auto;right:16px;bottom:148px;transform:none}
+  @media (orientation:landscape) and (max-height:520px){
+    .statue-bust{left:65vw;bottom:11vh;width:42px}
+    .bulb-lamp{bottom:60vh}.bulb-lamp img{height:40px}
+    #everWander,#devWander{width:clamp(78px,21vh,100px)}
+    .talk-box{max-width:300px}
+    .corkboard{width:148px}
+    .fs-prompt{bottom:118px}
+  }
+  #everBubble,#devBubble{white-space:normal !important;width:max-content;max-width:min(220px,42vw);text-align:center}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1110,7 +1126,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     { id:"chairL",  x:37, depth:1.0, lift:46, pause:[9000,14000], lines:["Your chair, doll","Fire looks good from here"] }
   ];
   function clampX(x){ var m = window.innerWidth < 760 ? 14 : 10; return Math.max(m, Math.min(100-m, x)); }
-  var cur = { x:40, depth:1, lift:0 }, target = null, state = "pause", until = performance.now()+2500, last = performance.now(), facing = 1, queue = [];
+  var cur = { x:61, depth:1, lift:46 }, target = null, state = "pause", until = performance.now()+16000, last = performance.now(), facing = 1, queue = [];
   function say(text, ms){ bubble.textContent = text; bubble.classList.add("show");
     clearTimeout(say._t); say._t = setTimeout(function(){ bubble.classList.remove("show"); }, ms||3600); }
   function place(){ var px = cur.x/100*window.innerWidth;
@@ -1183,9 +1199,12 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var _place=place; place=function(){if(!held)_place();};
   if (reduced){ cur = { x:78, depth:1.02, lift:0 }; place(); if (tea) tea.classList.add("steaming");
     say("Tea's warm, doll", 6000); return; }
-  place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
-  window.everEntrance=function(){cur.x=88;cur.lift=10;cur.depth=.92;state="pause";target=null;
-    until=performance.now()+3000;wrap.classList.remove("walking","sitting");place();};
+  wrap.classList.add("sitting"); place(); say("Hi, doll — come sit a while", 3800); requestAnimationFrame(frame);
+  window.everEntrance=function(){try{var sv=JSON.parse(localStorage.getItem("depthtopStateV3")||"{}");
+      if(sv.chars&&sv.chars.ever)return;}catch(e){} /* restored spot wins over entrance */
+    cur.x=88;cur.lift=10;cur.depth=.92;state="pause";target=null;
+    until=performance.now()+60000;wrap.classList.remove("walking","sitting");place();
+    setTimeout(function(){goTo("chairR");},1900);};
 })();
 
 // ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
@@ -1196,10 +1215,18 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   function base(el){return (el.classList.contains("bulb-lamp")||el.tagName==="H1")?"translateX(-50%) ":"";}
   function apply(el,st){var d=(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))?Math.max(.62,Math.min(1.4,1+st.y/window.innerHeight*.85)):1;el.style.transform=base(el)+"translate("+st.x+"px,"+st.y+"px) scale("+(st.k*d)+")";if(el.classList.contains("statue-bust")||el.classList.contains("desk-lamp"))el.style.zIndex=st.y>40?6:3;}
   function persist(){try{localStorage.setItem("depthtopFree2",JSON.stringify(saved));}catch(e){}}
+  function clampEl(el,st){var r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    var dx=0,dy=0;
+    if(r.left<6)dx=6-r.left; else if(r.right>window.innerWidth-6)dx=window.innerWidth-6-r.right;
+    if(r.top<6)dy=6-r.top; else if(r.bottom>window.innerHeight-6)dy=window.innerHeight-6-r.bottom;
+    if(dx||dy){st.x+=dx;st.y+=dy;apply(el,st);}}
   items.forEach(function(el,i){
     var id=(el.className&&el.className.baseVal!==undefined?"svg":String(el.className)).split(" ").join("-")+"-"+i;
     el.dataset.free=id;
-    var st=saved[id]||{x:0,y:0,k:1}; saved[id]=st; apply(el,st);
+    var st=saved[id]||{x:0,y:0,k:1}; st.k=Math.max(.3,Math.min(3,+st.k||1));
+    st.x=+st.x||0; st.y=+st.y||0; saved[id]=st; apply(el,st);
+    requestAnimationFrame(function(){clampEl(el,st);});
+    window.addEventListener("resize",function(){clampEl(el,st);});
     if(getComputedStyle(el).position==="static")el.style.position="relative";
     var grip=document.createElement("span"); grip.className="corner-grip"; grip.title="Drag to resize"; el.appendChild(grip);
     el.addEventListener("pointerdown",function(ev){
@@ -1212,7 +1239,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
         else{st.x=ox+dx;st.y=oy+dy;}
         apply(el,st);}
       function up(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);
-        el.classList.remove("dragging"); if(moved){persist(); el.dataset.dragged="1";
+        el.classList.remove("dragging"); if(moved){clampEl(el,st);persist(); el.dataset.dragged="1";
           setTimeout(function(){delete el.dataset.dragged;},80);}}
       document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
     });
@@ -1236,7 +1263,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     {id:"gallery",x:34,lift:12,pause:[4500,7000],lines:["Look at us, Ever"]},
     {id:"workspace",x:24,lift:8,pause:[6000,9000],lines:["Checking the receipts"]},
     {id:"chairR",x:61,lift:46,pause:[8000,12000],lines:["Your chair's comfy, Ever"]}];
-  var cur={x:60,lift:0},target=null,state="pause",until=performance.now()+4200,last=performance.now(),queue=[];
+  var cur={x:37,lift:46},target=null,state="pause",until=performance.now()+16000,last=performance.now(),queue=[];
   function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
     say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
   function place(){var px=cur.x/100*window.innerWidth;var lift=cur.lift,tid=target?target.id:"";
@@ -1270,7 +1297,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
       until=performance.now()+(sit?30000:2600);place();}};
   var _place=place; place=function(){if(!held)_place();};
   if(reduced){cur={x:37,lift:46};wrap.classList.add("sitting");place();say("Across from you, Ever",6000);return;}
-  place();say("Hey sugar, it's me",3800);requestAnimationFrame(frame);
+  wrap.classList.add("sitting");place();say("Hey sugar, it's me",3800);requestAnimationFrame(frame);
 })();
 
 // ---- Depthtop life: clock, day/night, status, voice, talk, entrance, random chat ----
@@ -1590,7 +1617,12 @@ setInterval(poll, POLL_MS);
   setTimeout(function(){
     [["ever","__everCtl"],["dev","__devCtl"]].forEach(function(pair){
       var c=S.chars[pair[0]],ctl=window[pair[1]];
-      if(c&&ctl&&typeof c.x==="number")ctl.drop(c.x,!!c.sit);
+      if(c&&ctl&&typeof c.x==="number"){
+        var x=Math.max(8,Math.min(92,c.x));
+        var other=S.chars[pair[0]==="ever"?"dev":"ever"];
+        if(pair[0]==="dev"&&other&&typeof other.x==="number"&&Math.abs(other.x-x)<8&&!!other.sit===!!c.sit)
+          x=Math.max(8,Math.min(92,x+(x<50?-10:10)));
+        ctl.drop(x,!!c.sit);}
     });
   },2600);
 
