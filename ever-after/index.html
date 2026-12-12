@@ -582,8 +582,64 @@
     .tray-btn { padding: .5rem .8rem; font-size: .92rem; }
     .empty-shelf::after { display: none; }
   }
+
+  /* ===== QUALITY PASS Dec12: one world, window vignette, clean UI ===== */
+  body::before{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;
+    box-shadow:inset 0 0 0 10px rgba(46,26,14,.85),inset 0 0 0 14px rgba(122,78,42,.9),inset 0 0 140px rgba(20,8,32,.55),inset 0 -60px 90px rgba(20,8,32,.35);}
+  h1{top:1.2vh;font-size:clamp(1.9rem,4.2vw,3.2rem);z-index:8}
+  .status{top:auto;bottom:16px;left:auto;right:186px;transform:none;background:rgba(43,23,64,.82);color:#ffe9f6;border:1px solid rgba(255,158,203,.5);
+    font-size:.8rem;padding:.35rem .9rem;backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .pic{width:46px !important;top:15.5vh !important;padding:4px 4px 6px;background:#fff8f2;border-radius:3px;
+    box-shadow:0 10px 22px rgba(20,8,32,.45)}
+  .pic figcaption{display:none}
+  .pic.p1{left:calc(50% - 205px)} .pic.p2{left:calc(50% - 143px)} .pic.p3{left:calc(50% - 81px)}
+  .pic.p7{left:calc(50% - 19px)} .pic.p4{left:calc(50% + 43px)} .pic.p5{left:calc(50% + 105px)} .pic.p6{left:calc(50% + 167px)}
+  .bulb-lamp{bottom:60.5vh;z-index:6} .bulb-lamp img{height:66px}
+  .mantle-shorts{bottom:58vh;gap:6px;z-index:6}
+  .mantle-shorts a{width:42px;height:42px;padding:0;border-radius:12px;font-size:20px;
+    background:linear-gradient(160deg,rgba(58,28,94,.92),rgba(43,23,64,.92));border:1.5px solid rgba(255,217,122,.75);
+    box-shadow:0 8px 18px rgba(20,8,32,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+  .wall-clock{width:62px;height:62px;top:84px;left:36px;border:5px solid #6b4423;
+    background:radial-gradient(circle,#fff8ec 62%,#f3dfc2);box-shadow:0 10px 22px rgba(20,8,32,.45)}
+  .wall-clock .hour{height:17px}.wall-clock .min{height:24px}.wall-clock .sec{height:27px}
+  .corkboard{top:84px;right:26px;width:196px;background:rgba(43,23,64,.88);border:2px solid rgba(255,158,203,.55);
+    color:#ffe9f6;backdrop-filter:blur(8px);border-radius:16px;box-shadow:0 14px 32px rgba(20,8,32,.5)}
+  .corkboard h2{color:#ffd6ec;font-size:.82rem}
+  .corkboard li{background:rgba(255,248,252,.94);color:#3a1c5e;font-size:.76rem}
+  .daynight{top:84px;right:226px;width:46px;height:46px;border-radius:50%;padding:0;font-size:1.25rem;
+    background:rgba(43,23,64,.88);border:2px solid rgba(255,217,122,.8);box-shadow:0 10px 22px rgba(20,8,32,.45)}
+  .talk-box{left:16px;bottom:16px;max-width:372px;background:rgba(43,23,64,.86);border:2px solid rgba(255,158,203,.5);
+    backdrop-filter:blur(8px);box-shadow:0 14px 32px rgba(20,8,32,.5)}
+  .talk-box input{background:#fff8f2;border-color:#ff9ecb;color:#3a1c5e}
+  .talk-box .talk-note{display:none}
+  .tea-table{display:none;width:86px;right:calc(50% - min(330px,42vw));bottom:3.2vh;filter:drop-shadow(0 8px 12px rgba(20,8,32,.4)) saturate(.9)}
+  .empty-shelf{background:none !important;border:none !important;box-shadow:none !important}
+  .empty-shelf::after{display:none}
+  .min-btn{width:22px;height:22px;min-width:22px;top:-8px;right:-8px;font-size:14px}
+  #everBubble,#devBubble{background:#fff8f2 !important;color:#3a1c5e !important;border:2px solid #ff9ecb;
+    border-radius:16px;padding:.4rem .7rem;font-weight:800;font-size:.85rem;box-shadow:0 10px 24px rgba(20,8,32,.45);z-index:9;white-space:nowrap}
+  .reset-tucked{right:16px;bottom:74px}
+  .tray-btn{right:16px;bottom:16px}
+  @media (orientation:landscape) and (max-height:520px){
+    h1{font-size:1.65rem;top:.6vh}
+    .pic{width:30px !important;top:19vh !important}
+    .pic.p1{left:calc(50% - 148px)}.pic.p2{left:calc(50% - 104px)}.pic.p3{left:calc(50% - 60px)}
+    .pic.p7{left:calc(50% - 16px)}.pic.p4{left:calc(50% + 28px)}.pic.p5{left:calc(50% + 72px)}.pic.p6{left:calc(50% + 116px)}
+    .bulb-lamp{bottom:61vh}.bulb-lamp img{height:48px}
+    .mantle-shorts{bottom:53vh}.mantle-shorts a{width:34px;height:34px;font-size:17px;border-radius:10px}
+    .wall-clock{width:46px;height:46px;top:52px;left:14px}
+    .corkboard{top:52px;right:12px;width:158px}
+    .daynight{top:52px;right:182px;width:40px;height:40px}
+    .talk-box{left:12px;bottom:12px;max-width:330px}
+    .status{display:none}
+    .tea-table{width:64px}
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#3a1c5e">
 </head>
 <body>
@@ -1255,6 +1311,28 @@ setInterval(poll, POLL_MS);
       if(stash.indexOf(el.dataset.free)<0)stash.push(el.dataset.free);
       persistStash(); renderStash(); }
   });
+})();
+</script>
+
+<script>
+(function pwa(){
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  var deferred=null;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
+    var b=document.getElementById("installApp");if(b)b.style.display="block";});
+  window.addEventListener("appinstalled",function(){deferred=null;
+    var b=document.getElementById("installApp");if(b)b.textContent="Ever After is installed \u2764";});
+  var tries=0;var iv=setInterval(function(){tries++;
+    var panel=document.querySelector(".tray-panel");if(!panel){if(tries>40)clearInterval(iv);return;}
+    clearInterval(iv);
+    var b=document.createElement("button");b.type="button";b.id="installApp";
+    b.textContent="\uD83D\uDCF1 Install Ever After app";
+    b.addEventListener("click",function(){
+      if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+      else{alert("To install on Samsung: open this page in Chrome, tap the \u22EE menu, then 'Install app' (or 'Add to Home screen'). Turn the phone sideways for landscape.");}});
+    panel.insertBefore(b,panel.children[1]||null);
+  },250);
 })();
 </script>
 </body>

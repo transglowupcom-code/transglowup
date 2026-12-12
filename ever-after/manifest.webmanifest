@@ -1,16 +1,31 @@
 {
  "name": "Ever After \u2014 Depthtop",
  "short_name": "Ever After",
+ "description": "Ever's cozy depthtop room \u2014 shortcuts, progress, and company by the fire.",
  "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "orientation": "landscape",
  "background_color": "#2b1740",
  "theme_color": "#3a1c5e",
  "icons": [
   {
-   "src": "bulb-logo.webp",
-   "sizes": "any",
-   "type": "image/webp"
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
