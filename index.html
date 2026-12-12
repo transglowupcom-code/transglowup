@@ -504,10 +504,10 @@ html:not([data-look]):not([data-theme="dark"]):not([data-colorblind]):not([data-
 /* Phone header compaction (2026-11-05): brand, Merch, Donate and gear all fit the top row on a small phone. */
 @media(max-width:560px){.jump-inner{gap:6px}.jump-home{padding:6px 8px;gap:6px}.jump-home span{font-size:.85rem}.brand-mark{width:24px;height:24px}.header-donate{min-height:36px;padding:6px 10px;font-size:.75rem}.tg-a11y-btn{width:44px;height:44px;font-size:20px}}
 
-.quick-exit{position:fixed;right:14px;bottom:98px;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:118px;min-height:64px;padding:10px 20px;border:4px solid #fff;border-radius:999px;background:linear-gradient(135deg,#d61e5b,#ad0068);color:#fff;font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.65rem;font-weight:900;letter-spacing:.06em;line-height:1;text-decoration:none;box-shadow:0 12px 32px rgba(43,15,56,.45);cursor:pointer}
+.panic-wrap{position:fixed;right:14px;bottom:98px;z-index:130;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.panic-hide{min-height:32px;padding:4px 12px;border:2px solid #fff;border-radius:999px;background:rgba(43,15,56,.88);color:#fff;font-size:.72rem;font-weight:800;cursor:pointer}.panic-show{position:fixed;right:0;bottom:110px;z-index:130;min-height:48px;padding:8px 10px;border:3px solid #fff;border-right:none;border-radius:14px 0 0 14px;background:linear-gradient(135deg,#d61e5b,#ad0068);color:#fff;font-size:.78rem;font-weight:900;writing-mode:vertical-rl;cursor:pointer;box-shadow:0 8px 22px rgba(43,15,56,.4)}.quick-exit{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:118px;min-height:64px;padding:10px 20px;border:4px solid #fff;border-radius:999px;background:linear-gradient(135deg,#d61e5b,#ad0068);color:#fff;font-family:"Bubblegum Sans","DM Sans",sans-serif;font-size:1.65rem;font-weight:900;letter-spacing:.06em;line-height:1;text-decoration:none;box-shadow:0 12px 32px rgba(43,15,56,.45);cursor:pointer}
 .quick-exit small{font-family:"DM Sans",sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.02em;margin-top:3px}
 .quick-exit:hover,.quick-exit:focus-visible{filter:brightness(1.15);outline:3px solid var(--blue-strong);outline-offset:2px}
-@media(max-width:640px){.quick-exit{right:10px;bottom:92px;min-width:104px;min-height:60px;font-size:1.45rem;padding:9px 16px}}
+@media(max-width:640px){.panic-wrap{right:10px;bottom:92px}.quick-exit{min-width:104px;min-height:60px;font-size:1.45rem;padding:9px 16px}}
 .youth-note{padding:18px 20px;margin:18px 0}.youth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}.youth-grid .card{padding:20px}.youth-num{display:block;font-size:1.25rem;font-weight:900;margin:6px 0}.state-picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}.state-picker select{min-height:48px;padding:10px 14px;border-radius:14px;font:inherit;font-weight:700}
 </style>
 <!-- TransGlowUp SEO head tags — merge into <head> of index.html in the next batched deploy.
@@ -1291,10 +1291,15 @@ form.addEventListener("submit",function(e){e.preventDefault();var q=input.value.
 (function(){var pill=document.getElementById("visitor-pill"),count=document.getElementById("visitor-count");if(!pill||!count){return}var key="tg-visit-counted",counted=false;try{counted=!!sessionStorage.getItem(key)}catch(e){}var url=counted?"https://abacus.jasoncameron.dev/get/transglowup/pageviews":"https://abacus.jasoncameron.dev/hit/transglowup/pageviews";fetch(url).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==="number"){count.textContent=d.value.toLocaleString("en-US");try{sessionStorage.setItem(key,"1")}catch(e){}}else{pill.hidden=true}}).catch(function(){pill.hidden=true})})();
 </script>
 <!-- Pages rebuild 2026-11-05: re-trigger after stuck build dc4f8e85 -->
-<button type="button" class="quick-exit" id="panicBtn" aria-label="Panic button: leave this page immediately and go to Google">PANIC<small>Quick exit → Google</small></button>
+<div class="panic-wrap" id="panicWrap"><button type="button" class="quick-exit" id="panicBtn" aria-label="Panic button: leave this page immediately and go to Google">PANIC<small>Quick exit → Google</small></button><button type="button" class="panic-hide" id="panicHide" aria-label="Hide the panic button">hide ✕</button></div><button type="button" class="panic-show" id="panicShow" aria-label="Show the panic button" hidden>show PANIC</button>
 <script>
 (function(){function go(){window.location.replace("https://www.google.com/");}
 var b=document.getElementById("panicBtn");if(b){b.addEventListener("click",go);}
+var wrap=document.getElementById("panicWrap"),hide=document.getElementById("panicHide"),show=document.getElementById("panicShow");
+function setPanic(hidden){if(wrap){wrap.hidden=hidden;}if(show){show.hidden=!hidden;}try{sessionStorage.setItem("tg-panic-hidden",hidden?"1":"0");}catch(e){}}
+try{if(sessionStorage.getItem("tg-panic-hidden")==="1"){setPanic(true);}}catch(e){}
+if(hide){hide.addEventListener("click",function(){setPanic(true);});}
+if(show){show.addEventListener("click",function(){setPanic(false);});}
 var n=0,timer=null;document.addEventListener("keydown",function(e){if(e.key==="Escape"){n++;clearTimeout(timer);timer=setTimeout(function(){n=0;},1500);if(n>=3){go();}}});
 var sel=document.getElementById("youth-state"),out=document.getElementById("youth-state-out");
 if(sel&&out){sel.addEventListener("change",function(){if(sel.value){out.textContent="For "+sel.value+": open the Equality Maps and ID Documents Center below and choose "+sel.value+", check the federal directory for "+sel.value+"'s child-abuse reporting number, and dial 211 for local mediation, counseling, and legal aid in "+sel.value+". Laws change fast — confirm anything important with an official source or local professional.";}});}
