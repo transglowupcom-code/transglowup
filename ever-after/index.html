@@ -447,8 +447,25 @@
   .walking .char .leg-l { animation: realStep .5s ease-in-out infinite; }
   .walking .char .leg-r { animation: realStep .5s ease-in-out infinite; animation-delay: -.25s; }
   @keyframes realStep { 0%,100% { transform: rotate(11deg); } 50% { transform: rotate(-11deg); } }
-  .sitting .char .leg-l, .sitting .char .leg-r { transform: rotate(0deg) scaleY(.58); }
-  .sitting .ever-body { transform: scale(.94); }
+  /* SITTING (Dec12): hips on cushion, thighs foreshortened horizontal,
+     knees bent, shins vertical, feet flat. Thigh layer = hip->knee,
+     shin layer = knee->foot, dress (torso) drapes over thighs. */
+  .ever-char .leg-l { clip-path: inset(59% 49% 19% 0); }
+  .ever-char .leg-r { clip-path: inset(59% 0 19% 49%); }
+  .ever-char .shin-l { clip-path: inset(80% 49% 0 0); transform-origin: 43% 61%; }
+  .ever-char .shin-r { clip-path: inset(80% 0 0 49%); transform-origin: 57% 61%; }
+  .dev-char .leg-l { clip-path: inset(68% 49% 15% 0); }
+  .dev-char .leg-r { clip-path: inset(68% 0 15% 49%); }
+  .dev-char .shin-l { clip-path: inset(84% 49% 0 0); transform-origin: 43% 70%; }
+  .dev-char .shin-r { clip-path: inset(84% 0 0 49%); transform-origin: 57% 70%; }
+  .walking .char .shin-l { animation: realStep .5s ease-in-out infinite; }
+  .walking .char .shin-r { animation: realStep .5s ease-in-out infinite; animation-delay: -.25s; }
+  .sitting .char { transform: translateY(2%); }
+  .sitting .ever-char .leg-l, .sitting .ever-char .leg-r { transform: scaleY(.62); }
+  .sitting .ever-char .shin-l, .sitting .ever-char .shin-r { transform: translateY(-7%); }
+  .sitting .dev-char .leg-l, .sitting .dev-char .leg-r { transform: scaleY(.72); }
+  .sitting .dev-char .shin-l, .sitting .dev-char .shin-r { transform: translateY(-3.5%); }
+  .sitting .ever-body { transform: scale(.9); transform-origin: 50% 72%; }
   #everWander, #devWander { width: clamp(95px,13.5vh,135px); }
   .ever-legs { display: none !important; }
   /* segmented window overlay aligned to bg window */
@@ -858,12 +875,12 @@
   </div>
   <div id="everWander" aria-hidden="true">
     <div id="everBubble"></div>
-    <div class="ever-body"><div class="char ever-char" id="everImg"><img class="leg-img leg-l" src="ever.webp" alt=""><img class="leg-img leg-r" src="ever.webp" alt=""><img class="torso-img" src="ever.webp" alt="" width="330" height="720"></div></div>
+    <div class="ever-body"><div class="char ever-char" id="everImg"><img class="leg-img leg-l" src="ever.webp" alt=""><img class="leg-img leg-r" src="ever.webp" alt=""><img class="leg-img shin-l" src="ever.webp" alt=""><img class="leg-img shin-r" src="ever.webp" alt=""><img class="torso-img" src="ever.webp" alt="" width="330" height="720"></div></div>
     <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div id="devWander" aria-hidden="true" title="Say hi to Dev">
     <div id="devBubble"></div>
-    <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"></div></div>
+    <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="leg-img shin-l" src="dev.webp" alt=""><img class="leg-img shin-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"></div></div>
     <div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div class="door" id="everDoor" role="button" aria-label="Door to Muse app" title="Door — tunnel to Ever in the Muse app">
@@ -1098,16 +1115,16 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // x = center position in vw, depth = scale, lift = px up-room (perspective)
   var spots = [
-    { id:"chairR",  x:61, depth:1.0, lift:46, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit across from me"] },
+    { id:"chairR",  x:61, depth:1.0, lift:62, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit across from me"] },
     { id:"fire",    x:38, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
     { id:"workspace",x:21, depth:.98, lift:14, pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
     { id:"gallery", x:64, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
     { id:"moon",    x:58, depth:.90, lift:18, pause:[4000,6500],  lines:["Hill Country moon tonight","Quiet moment, doll"] },
     { id:"tea",     x:70, depth:1.02,lift:0,  pause:[8000,12000], lines:["Tea's warm, doll","Made us a cup"] },
-    { id:"chairL",  x:37, depth:1.0, lift:46, pause:[9000,14000], lines:["Your chair, doll","Fire looks good from here"] }
+    { id:"chairL",  x:39, depth:1.0, lift:62, pause:[9000,14000], lines:["Your chair, doll","Fire looks good from here"] }
   ];
   function clampX(x){ var m = window.innerWidth < 760 ? 14 : 10; return Math.max(m, Math.min(100-m, x)); }
-  var cur = { x:61, depth:1, lift:46 }, target = null, state = "pause", until = performance.now()+16000, last = performance.now(), facing = 1, queue = [];
+  var cur = { x:61, depth:1, lift:62 }, target = null, state = "pause", until = performance.now()+16000, last = performance.now(), facing = 1, queue = [];
   function say(text, ms){ bubble.textContent = text; bubble.classList.add("show");
     clearTimeout(say._t); say._t = setTimeout(function(){ bubble.classList.remove("show"); }, ms||3600); }
   function place(){ var px = cur.x/100*window.innerWidth;
@@ -1170,7 +1187,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   window.addEventListener("resize", place);
   var held=false;
   window.__everCtl={hold:function(v){held=v;wrap.classList.toggle("held",v);},
-    drop:function(x,sit){cur.x=x;cur.lift=sit?46:0;state="pause";target=null;
+    drop:function(x,sit){cur.x=x;cur.lift=sit?62:0;state="pause";target=null;
       wrap.classList.remove("walking");wrap.classList.toggle("sitting",!!sit);
       until=performance.now()+(sit?30000:2600);place();}};
   var _place=place; place=function(){if(!held)_place();};
@@ -1258,13 +1275,13 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var wrap=document.getElementById("devWander"), img=document.getElementById("devImg"), bubble=document.getElementById("devBubble");
   if(!wrap||!img) return;
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var spots=[{id:"chairL",x:37,lift:46,pause:[9000,14000],lines:["Across from you, Ever","Fire's nice tonight"]},
+  var spots=[{id:"chairL",x:39,lift:62,pause:[9000,14000],lines:["Across from you, Ever","Fire's nice tonight"]},
     {id:"tea",x:66,lift:0,pause:[7000,11000],lines:["Tea time, sugar","Hot, full, fresh"]},
     {id:"fire",x:56,lift:6,pause:[5000,8000],lines:["Warm boots, warm heart"]},
     {id:"gallery",x:34,lift:12,pause:[4500,7000],lines:["Look at us, Ever"]},
     {id:"workspace",x:24,lift:8,pause:[6000,9000],lines:["Checking the receipts"]},
-    {id:"chairR",x:61,lift:46,pause:[8000,12000],lines:["Your chair's comfy, Ever"]}];
-  var cur={x:37,lift:46},target=null,state="pause",until=performance.now()+16000,last=performance.now(),queue=[];
+    {id:"chairR",x:61,lift:62,pause:[8000,12000],lines:["Your chair's comfy, Ever"]}];
+  var cur={x:39,lift:62},target=null,state="pause",until=performance.now()+16000,last=performance.now(),queue=[];
   function say(t,ms){bubble.textContent=t;bubble.classList.add("show");clearTimeout(say._t);
     say._t=setTimeout(function(){bubble.classList.remove("show");},ms||3600);}
   function place(){var px=cur.x/100*window.innerWidth;var lift=cur.lift,tid=target?target.id:"";
@@ -1293,11 +1310,11 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   window.addEventListener("resize",place);
   var held=false;
   window.__devCtl={hold:function(v){held=v;wrap.classList.toggle("held",v);},
-    drop:function(x,sit){cur.x=x;cur.lift=sit?46:0;state="pause";target=null;
+    drop:function(x,sit){cur.x=x;cur.lift=sit?62:0;state="pause";target=null;
       wrap.classList.remove("walking");wrap.classList.toggle("sitting",!!sit);
       until=performance.now()+(sit?30000:2600);place();}};
   var _place=place; place=function(){if(!held)_place();};
-  if(reduced){cur={x:37,lift:46};wrap.classList.add("sitting");place();say("Across from you, Ever",6000);return;}
+  if(reduced){cur={x:39,lift:62};wrap.classList.add("sitting");place();say("Across from you, Ever",6000);return;}
   wrap.classList.add("sitting");place();say("Hey sugar, it's me",3800);requestAnimationFrame(frame);
 })();
 
