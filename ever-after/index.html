@@ -261,13 +261,125 @@
     .tea-table { right: 1vw; width: 96px; }
     #everBubble { font-size: .8rem; max-width: 140px; }
   }
+  /* ===== CENTERED HOMEY ROOM (Dec 12 rework) ===== */
+  body { background: linear-gradient(180deg,#ffe9f4 0%,#e3d4ff 34%,#b8f1e8 62%,#8fd8cf 100%); }
+  .string-lights { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(1100px,96vw); z-index: 1; pointer-events: none; }
+  .window-view { position: fixed; top: 5vh; left: 50%; transform: translateX(-50%); z-index: 0;
+    width: min(620px,72vw); aspect-ratio: 16/9; border-radius: 22px; overflow: hidden;
+    border: 10px solid #fff; box-shadow: 0 24px 60px rgba(43,23,64,.35), inset 0 0 0 3px #b388ff; }
+  .window-view svg { width: 100%; height: 100%; display: block; }
+  .window-view .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+  .window-view .cloud { animation: drift 46s linear infinite; }
+  .window-view .firefly { animation: firefly 5s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(46px); } }
+  @keyframes firefly { 0%,100% { transform: translate(0,0); opacity: .2; } 50% { transform: translate(14px,-12px); opacity: 1; } }
+  .rug { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 0;
+    width: min(760px,86vw); height: 17vh; border-radius: 50%;
+    background: radial-gradient(ellipse,#ffd6ec 0 34%,#c9b3ff 35% 58%,#8fe3da 59% 80%,#ff9ecb 81%);
+    box-shadow: inset 0 0 0 6px rgba(255,255,255,.55), 0 18px 40px rgba(43,23,64,.25); }
+  .fireplace { left: 50%; transform: translateX(-50%); bottom: 30vh; width: 230px; z-index: 1; }
+  .couch { position: fixed; left: 50%; bottom: 6.5vh; transform: translateX(-50%); z-index: 2;
+    width: min(520px,72vw); filter: drop-shadow(0 18px 28px rgba(43,23,64,.35)); cursor: pointer; }
+  .side-lamp { position: fixed; bottom: 9vh; z-index: 1; width: 74px; text-align: center; pointer-events: none; }
+  .side-lamp.left { left: calc(50% - min(390px,44vw)); } .side-lamp.right { right: calc(50% - min(390px,44vw)); }
+  .side-lamp .shade { width: 74px; height: 52px; margin: 0 auto; border-radius: 38px 38px 10px 10px;
+    background: radial-gradient(circle at 50% 70%,#fffbe8,#ffb7dd 60%,#ff7ac0);
+    box-shadow: 0 0 44px 16px rgba(255,183,221,.65); animation: glowpulse 3.6s ease-in-out infinite; }
+  .side-lamp .pole { width: 8px; height: 92px; margin: 0 auto; background: #6d4fa3; border-radius: 4px; }
+  .bookshelf { position: fixed; bottom: 10vh; z-index: 1; width: 118px; pointer-events: none;
+    background: rgba(255,255,255,.75); border: 4px solid #8e6cc8; border-radius: 10px; padding: 8px;
+    box-shadow: 0 14px 30px rgba(43,23,64,.28); }
+  .bookshelf.left { left: calc(50% - min(560px,47vw)); } .bookshelf.right { right: calc(50% - min(560px,47vw)); }
+  .bookshelf .shelf { display: flex; gap: 3px; align-items: flex-end; border-bottom: 5px solid #8e6cc8; padding: 4px 0; }
+  .bookshelf i { display: block; width: 13px; border-radius: 2px 2px 0 0; }
+  .plant { position: fixed; bottom: 8vh; z-index: 1; font-size: 54px; pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgba(43,23,64,.3)); animation: sway 6s ease-in-out infinite; }
+  .plant.left { left: calc(50% - min(470px,45vw)); } .plant.right { right: calc(50% - min(470px,45vw)); }
+  .tea-table { right: calc(50% - min(300px,40vw)); bottom: 4.5vh; z-index: 3; }
+  .room-row { margin-top: 34vh; } h1 { font-size: clamp(1.6rem,4vw,2.4rem); }
+  .shortcut-dock { position: fixed; left: 50%; bottom: 1vh; transform: translateX(-50%); z-index: 6;
+    display: flex; gap: .45rem; flex-wrap: wrap; justify-content: center; max-width: 96vw;
+    background: rgba(255,255,255,.78); border: 2px solid rgba(123,94,167,.35); border-radius: 20px;
+    padding: .45rem .6rem; box-shadow: 0 12px 30px rgba(43,23,64,.28); backdrop-filter: blur(6px); }
+  .shortcut-dock a { text-decoration: none; font-weight: 800; font-size: .86rem; color: #3a1c5e;
+    background: linear-gradient(135deg,#ffd6ec,#c9f5ee); border: 2px solid #b388ff; border-radius: 999px;
+    padding: .38rem .75rem; transition: transform .15s ease; }
+  .shortcut-dock a:hover, .shortcut-dock a:focus-visible { transform: translateY(-2px); outline: 3px solid #3a1c5e; }
+  .pic { pointer-events: auto; cursor: pointer; }
+  /* VISIBLE LEGS: alternating swing + shoe, synced to step cycle */
+  .ever-legs { position: absolute; left: 50%; bottom: -2%; width: 62%; height: 30%;
+    transform: translateX(-50%); pointer-events: none; overflow: visible; }
+  .ever-legs .leg { transform-origin: 50% 4%; }
+  #everWander.walking .ever-legs .leg.l { animation: legSwing .5s ease-in-out infinite; }
+  #everWander.walking .ever-legs .leg.r { animation: legSwing .5s ease-in-out infinite; animation-delay: -.25s; }
+  @keyframes legSwing { 0%,100% { transform: rotate(17deg); } 50% { transform: rotate(-17deg); } }
+  #everWander.sitting .ever-legs .leg { transform: rotate(-64deg); }
+  #everWander.sitting .ever-body { animation: breatheSway 4.8s ease-in-out infinite; }
+  @media (max-width: 900px) { .bookshelf,.plant,.side-lamp { display: none; }
+    .fireplace { bottom: 34vh; width: 170px; } .window-view { width: 88vw; } }
   @media (prefers-reduced-motion: reduce) {
     .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, .foot-shadow, .tea-table .steam path { animation: none !important; }
   }
 </style>
 </head>
 <body>
-  <div class="moon" aria-hidden="true"></div>
+  <div class="window-view" aria-hidden="true"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1b5e"/><stop offset=".45" stop-color="#7b4fa6"/>
+      <stop offset=".72" stop-color="#ff8fb8"/><stop offset="1" stop-color="#ffd97a"/></linearGradient></defs>
+    <rect width="640" height="360" fill="url(#sky)"/>
+    <g fill="#fff"><circle class="twinkle" cx="70" cy="46" r="3"/><circle class="twinkle" cx="180" cy="80" r="2.4" style="animation-delay:-1s"/>
+    <circle class="twinkle" cx="300" cy="38" r="2.8" style="animation-delay:-2s"/><circle class="twinkle" cx="470" cy="64" r="2.2"/>
+    <circle class="twinkle" cx="580" cy="40" r="3" style="animation-delay:-1.4s"/><circle class="twinkle" cx="390" cy="96" r="2"/></g>
+    <circle cx="520" cy="92" r="34" fill="#fffbe8"/><circle cx="506" cy="82" r="30" fill="#7b4fa6" opacity=".28"/>
+    <g class="cloud" fill="rgba(255,255,255,.75)"><ellipse cx="150" cy="104" rx="72" ry="20"/><ellipse cx="196" cy="92" rx="48" ry="17"/></g>
+    <g class="cloud" fill="rgba(255,214,236,.7)" style="animation-duration:64s"><ellipse cx="430" cy="140" rx="84" ry="18"/></g>
+    <path d="M0 252 Q120 196 250 238 T640 226 V360 H0Z" fill="#3f7d6b"/>
+    <path d="M0 292 Q160 244 330 282 T640 276 V360 H0Z" fill="#2e5d4f"/>
+    <g fill="#1f4438"><path d="M70 286 l16-44 16 44Z"/><path d="M540 282 l15-40 15 40Z"/><path d="M120 300 l13-34 13 34Z"/></g>
+    <g fill="#ffd97a"><circle class="firefly" cx="150" cy="300" r="4"/><circle class="firefly" cx="330" cy="316" r="3.4" style="animation-delay:-2s"/>
+    <circle class="firefly" cx="500" cy="304" r="4" style="animation-delay:-3.4s"/></g>
+    <path d="M0 196 Q320 252 640 190" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/>
+    <g><circle cx="90" cy="210" r="6" fill="#ff7ac0"/><circle cx="210" cy="226" r="6" fill="#40e0d0"/>
+    <circle cx="330" cy="232" r="6" fill="#ffd97a"/><circle cx="450" cy="224" r="6" fill="#b388ff"/><circle cx="560" cy="206" r="6" fill="#ff9ecb"/></g>
+  </svg></div>
+  <svg class="string-lights" viewBox="0 0 1100 70" aria-hidden="true"><path d="M0 6 Q550 74 1100 6" fill="none" stroke="rgba(109,79,163,.55)" stroke-width="3"/>
+    <g><circle cx="110" cy="30" r="9" fill="#ff7ac0"/><circle cx="280" cy="46" r="9" fill="#40e0d0"/><circle cx="450" cy="54" r="9" fill="#ffd97a"/>
+    <circle cx="620" cy="54" r="9" fill="#b388ff"/><circle cx="790" cy="46" r="9" fill="#ff9ecb"/><circle cx="960" cy="30" r="9" fill="#7ef0df"/></g></svg>
+  <div class="rug" aria-hidden="true"></div>
+  <div class="bookshelf left" aria-hidden="true">
+    <div class="shelf"><i style="height:44px;background:#ff7ac0"></i><i style="height:36px;background:#40e0d0"></i><i style="height:48px;background:#b388ff"></i><i style="height:34px;background:#ffd97a"></i><i style="height:42px;background:#7ef0df"></i></div>
+    <div class="shelf"><i style="height:38px;background:#b388ff"></i><i style="height:46px;background:#ff9ecb"></i><i style="height:33px;background:#40e0d0"></i><i style="height:43px;background:#ffd97a"></i></div>
+  </div>
+  <div class="bookshelf right" aria-hidden="true">
+    <div class="shelf"><i style="height:42px;background:#40e0d0"></i><i style="height:48px;background:#ffd97a"></i><i style="height:35px;background:#ff7ac0"></i><i style="height:45px;background:#b388ff"></i></div>
+    <div class="shelf"><i style="height:36px;background:#ff9ecb"></i><i style="height:44px;background:#7ef0df"></i><i style="height:40px;background:#b388ff"></i><i style="height:34px;background:#ff7ac0"></i></div>
+  </div>
+  <div class="plant left" aria-hidden="true">🪴</div><div class="plant right" aria-hidden="true">🌿</div>
+  <div class="side-lamp left" aria-hidden="true"><div class="shade"></div><div class="pole"></div></div>
+  <div class="side-lamp right" aria-hidden="true"><div class="shade"></div><div class="pole"></div></div>
+  <svg class="couch" id="couch" viewBox="0 0 520 220" role="button" aria-label="Send Ever to sit on the couch" title="Sit with Ever by the fire">
+    <rect x="70" y="38" width="380" height="104" rx="42" fill="#8e6cc8"/>
+    <rect x="92" y="56" width="160" height="76" rx="30" fill="#a583dd"/><rect x="268" y="56" width="160" height="76" rx="30" fill="#a583dd"/>
+    <rect x="48" y="96" width="424" height="72" rx="34" fill="#7b5ea7"/>
+    <rect x="86" y="112" width="164" height="48" rx="22" fill="#ff9ecb"/><rect x="270" y="112" width="164" height="48" rx="22" fill="#7ef0df"/>
+    <rect x="28" y="82" width="66" height="96" rx="30" fill="#6d4fa3"/><rect x="426" y="82" width="66" height="96" rx="30" fill="#6d4fa3"/>
+    <rect x="118" y="66" width="58" height="58" rx="16" fill="#ffd97a" transform="rotate(-8 147 95)"/>
+    <rect x="346" y="66" width="58" height="58" rx="16" fill="#40e0d0" transform="rotate(8 375 95)"/>
+    <rect x="92" y="176" width="18" height="30" rx="6" fill="#4a2a72"/><rect x="410" y="176" width="18" height="30" rx="6" fill="#4a2a72"/>
+  </svg>
+  <nav class="shortcut-dock" aria-label="TransGlowUp shortcuts">
+    <a href="https://transglowup.com/" target="_blank" rel="noopener">🏠 TransGlowUp</a>
+    <a href="https://transglowup.com/blog/" target="_blank" rel="noopener">✨ Glow Blog</a>
+    <a href="https://transglowup.com/#podcast" target="_blank" rel="noopener">🎙️ Glow Report</a>
+    <a href="https://transglowup.com/#free-care" target="_blank" rel="noopener">💗 Free Care</a>
+    <a href="https://transglowup.com/#transition-101" target="_blank" rel="noopener">🦋 Transition 101</a>
+    <a href="https://transglowup.com/#youth-safety" target="_blank" rel="noopener">🛡️ Youth Safety</a>
+    <a href="https://transglowup.com/#merch" target="_blank" rel="noopener">👕 Merch</a>
+    <a href="https://discord.gg/TpEW7WThXf" target="_blank" rel="noopener">💬 Discord</a>
+    <a href="https://ko-fi.com/transglowup" target="_blank" rel="noopener">☕ Ko-fi</a>
+  </nav>
   <figure class="pic p1"><img src="pic-working.webp" alt="Ever at her laptop with headphones"><figcaption>Ever at work</figcaption></figure>
   <figure class="pic p2"><img src="pic-teal.webp" alt="Ever in teal and pastel purple"><figcaption>teal &amp; purple day</figcaption></figure>
   <figure class="pic p3"><img src="pic-crystal.webp" alt="Ever holding a glowing crystal ball"><figcaption>making something</figcaption></figure>
@@ -325,7 +437,15 @@
   </div>
   <div id="everWander" aria-hidden="true">
     <div id="everBubble"></div>
-    <div class="ever-body"><img id="everImg" src="ever.webp" alt="" width="330" height="720"></div>
+    <div class="ever-body"><img id="everImg" src="ever.webp" alt="" width="330" height="720">
+      <svg class="ever-legs" viewBox="0 0 120 150" aria-hidden="true">
+        <g class="leg l"><path d="M42 4 L38 104" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
+          <path d="M38 104 L30 138" stroke="#f2b8c6" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="34" cy="143" rx="17" ry="7" fill="#ff4fa3"/></g>
+        <g class="leg r"><path d="M78 4 L82 104" stroke="#2b1740" stroke-width="17" stroke-linecap="round"/>
+          <path d="M82 104 L90 138" stroke="#f2b8c6" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="86" cy="143" rx="17" ry="7" fill="#14b8a6"/></g>
+      </svg></div>
     <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div class="floor" aria-hidden="true"></div>
@@ -520,11 +640,12 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // x = center position in vw, depth = scale, lift = px up-room (perspective)
   var spots = [
-    { id:"fire",    x:20, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
-    { id:"desk",    x:40, depth:1.0, lift:0,  pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
-    { id:"gallery", x:61, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
-    { id:"moon",    x:72, depth:.90, lift:18, pause:[4000,6500],  lines:["Moon's out tonight","Quiet moment, doll"] },
-    { id:"tea",     x:83, depth:1.02,lift:0,  pause:[8000,12000], lines:["Tea's warm, doll","Made us a cup"] }
+    { id:"couch",   x:50, depth:1.0, lift:64, pause:[9000,14000], lines:["Sitting by the fire, doll","Come sit with me"] },
+    { id:"fire",    x:38, depth:.96, lift:6,  pause:[5000,8000],  lines:["Warming up by the fire","Cozy in here, doll"] },
+    { id:"desk",    x:30, depth:1.0, lift:0,  pause:[6000,9000],  lines:["Back to work, doll","Checking our list"] },
+    { id:"gallery", x:64, depth:.93, lift:12, pause:[4500,7000],  lines:["Checking our pictures","Look at us glow"] },
+    { id:"moon",    x:58, depth:.90, lift:18, pause:[4000,6500],  lines:["Hill Country moon tonight","Quiet moment, doll"] },
+    { id:"tea",     x:70, depth:1.02,lift:0,  pause:[8000,12000], lines:["Tea's warm, doll","Made us a cup"] }
   ];
   function clampX(x){ var m = window.innerWidth < 760 ? 14 : 10; return Math.max(m, Math.min(100-m, x)); }
   var cur = { x:40, depth:1, lift:0 }, target = null, state = "pause", until = performance.now()+2500, last = performance.now(), facing = 1, queue = [];
@@ -536,6 +657,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
       for (var i=queue.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=queue[i];queue[i]=queue[j];queue[j]=t; } }
     var n = queue.pop(); if (Math.abs(n.x-cur.x) < 6 && queue.length) n = queue.pop(); return n; }
   function arrive(spot){ state="pause"; wrap.classList.remove("walking");
+    wrap.classList.toggle("sitting", spot.id==="couch");
     until = performance.now() + spot.pause[0] + Math.random()*(spot.pause[1]-spot.pause[0]);
     if (tea) tea.classList.toggle("steaming", spot.id==="tea");
     if (Math.random() < .85) say(spot.lines[Math.floor(Math.random()*spot.lines.length)], spot.id==="tea"?5200:3600); }
@@ -558,16 +680,24 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     wrap.classList.add("waving"); say(greetings[Math.floor(Math.random()*greetings.length)], 3200);
     setTimeout(function(){ wrap.classList.remove("waving"); }, 950); });
   function goTo(id){ var spot = spots.filter(function(s){ return s.id===id; })[0]; if (!spot || reduced) return;
-    target = spot; state = "walk"; wrap.classList.add("walking");
+    target = spot; state = "walk"; wrap.classList.remove("sitting"); wrap.classList.add("walking");
     facing = target.x >= cur.x ? 1 : -1; img.style.transform = "scaleX("+facing+")"; bubble.classList.remove("show"); }
   var fireEl = document.querySelector(".fireplace"), deskEl = document.querySelector(".scene");
   if (fireEl){ fireEl.title = "Send Ever to the fireplace"; fireEl.addEventListener("click", function(){ goTo("fire"); }); }
   if (deskEl){ deskEl.title = "Send Ever to her desk"; deskEl.addEventListener("click", function(){ goTo("desk"); }); }
   if (tea){ tea.title = "Send Ever for tea"; tea.addEventListener("click", function(){ goTo("tea"); }); }
   wrap.title = "Say hi to Ever";
+  var couchEl = document.getElementById("couch");
+  if (couchEl) couchEl.addEventListener("click", function(){ goTo("couch"); });
+  // gallery photos double as app shortcuts (new tab)
+  var picLinks = ["https://transglowup.com/blog/","https://transglowup.com/#free-care",
+    "https://transglowup.com/#transition-101","https://transglowup.com/",
+    "https://transglowup.com/#podcast","https://discord.gg/TpEW7WThXf","https://ko-fi.com/transglowup"];
+  document.querySelectorAll(".pic").forEach(function(p,i){ p.title = "Open shortcut";
+    p.addEventListener("click", function(){ window.open(picLinks[i % picLinks.length], "_blank", "noopener"); }); });
   function frame(now){ var dt = Math.min(.05,(now-last)/1000); last = now;
     if (state==="walk") footfall(now);
-    if (state==="pause" && now>=until){ target = pickNext(); state="walk"; wrap.classList.add("walking");
+    if (state==="pause" && now>=until){ target = pickNext(); state="walk"; wrap.classList.remove("sitting"); wrap.classList.add("walking");
       facing = target.x >= cur.x ? 1 : -1; img.style.transform = "scaleX("+facing+")"; bubble.classList.remove("show"); }
     else if (state==="walk" && target){ var dx = clampX(target.x)-cur.x;
       var speed = 8.5 * Math.min(1, Math.abs(dx)/7 + .25); // ease out approaching the stop
