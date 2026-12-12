@@ -308,8 +308,11 @@
   .shortcut-dock a:hover, .shortcut-dock a:focus-visible { transform: translateY(-2px); outline: 3px solid #3a1c5e; }
   .pic { pointer-events: auto; cursor: pointer; }
   /* VISIBLE LEGS: alternating swing + shoe, synced to step cycle */
-  .ever-legs { position: absolute; left: 50%; bottom: -2%; width: 62%; height: 30%;
+  .ever-legs { position: absolute; left: 50%; bottom: -2%; width: 62%; height: 30%; z-index: 1;
     transform: translateX(-50%); pointer-events: none; overflow: visible; }
+  /* dress falls OVER hips/thighs: character image layers above leg rig,
+     legs emerge under the hem through transparent areas */
+  #everWander img, #devWander img { position: relative; z-index: 2; }
   .ever-legs .leg { transform-origin: 50% 4%; }
   #everWander.walking .ever-legs .leg.l { animation: legSwing .5s ease-in-out infinite; }
   #everWander.walking .ever-legs .leg.r { animation: legSwing .5s ease-in-out infinite; animation-delay: -.25s; }
@@ -401,6 +404,50 @@
   .talk-box .talk-note { flex-basis: 100%; font-size: .74rem; font-weight: 700; color: #4a2a72; }
   .zzz { position: absolute; font-weight: 900; color: #6d4fa3; animation: floaty 3s ease-in-out infinite; }
   @media (max-width: 900px) { .bed,.door,.wall-clock { display: none; } .corkboard { width: 160px; top: 100px; } }
+  /* ===== ART DIRECTION: apartment bg, declutter, mantle shortcuts ===== */
+  body { background: #2b1740 url("room-bg.webp") center center / cover no-repeat fixed; }
+  body.night { filter: brightness(.72) saturate(.92) hue-rotate(-6deg); }
+  body.day { filter: brightness(1.06) saturate(1.05); }
+  /* hide flat-shape furniture/text piles; bg art carries the room */
+  .window-view,.rug,.bookshelf,.plant,.side-lamp,.string-lights,.floor,.moon,
+  .room-row,.sub,.hint,.shortcut-dock,.big-shelf { display: none !important; }
+  .fireplace,.couch,.bed,.door { opacity: 0; } /* invisible hotspots aligned to bg */
+  .fireplace { bottom: 26vh; } .couch { bottom: 14vh; }
+  h1 { position: fixed; top: 3.2vh; left: 50%; transform: translateX(-50%); z-index: 6;
+    font-family: "Segoe Script","Brush Script MT",cursive; font-weight: 700;
+    font-size: clamp(2.2rem,5.5vw,4rem); color: #fff;
+    text-shadow: 0 0 6px #ff7ac0,0 0 16px #ff7ac0,0 0 34px #40e0d0,0 0 54px rgba(64,224,208,.7);
+    animation: ropeFlicker 4.5s ease-in-out infinite; pointer-events: none; white-space: nowrap; }
+  @keyframes ropeFlicker { 0%,100% { opacity: 1; } 48% { opacity: .92; } 52% { opacity: .78; } 56% { opacity: .96; } }
+  .status { position: fixed; top: 12vh; left: 50%; transform: translateX(-50%); z-index: 6; margin: 0; }
+  .buttons { position: fixed; top: 108px; left: 10px; z-index: 7; margin: 0; flex-direction: column; gap: .45rem; }
+  .buttons button { padding: .5rem .9rem; font-size: .88rem; }
+  .volume { position: fixed; top: 290px; left: 10px; z-index: 7; margin: 0; background: rgba(255,255,255,.85);
+    border-radius: 999px; padding: .3rem .7rem; }
+  /* mantle shortcut photo rectangles */
+  .mantle-shorts { position: fixed; left: 50%; bottom: 57vh; transform: translateX(-50%); z-index: 6;
+    display: flex; gap: 7px; justify-content: center; }
+  .mantle-shorts a { position: relative; width: 46px; height: 56px; background: #fff; padding: 4px 4px 14px;
+    border-radius: 4px; box-shadow: 0 8px 18px rgba(43,23,64,.4); text-decoration: none;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    transition: transform .18s ease; }
+  .mantle-shorts a:hover { transform: translateY(-5px) rotate(-2deg) scale(1.12); z-index: 2; }
+  .mantle-shorts a::after { content: attr(data-name); position: absolute; bottom: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%) translateY(4px); background: #3a1c5e; color: #fff; font-size: .78rem;
+    font-weight: 800; padding: .3rem .65rem; border-radius: 999px; white-space: nowrap; opacity: 0;
+    pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+  .mantle-shorts a:hover::after, .mantle-shorts a:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* bulb = center lamp */
+  .bulb-lamp { position: fixed; left: 50%; bottom: 34vh; transform: translateX(-50%); z-index: 4; cursor: pointer; }
+  .bulb-lamp img { height: 92px; width: auto; display: block;
+    filter: drop-shadow(0 0 22px rgba(255,122,192,.9)) drop-shadow(0 0 48px rgba(64,224,208,.55));
+    animation: glowpulse 3.4s ease-in-out infinite; transition: transform .2s ease; }
+  .bulb-lamp:hover img { transform: scale(1.07); }
+  .daynight { position: fixed; top: 100px; right: 238px; z-index: 7; font-size: 1.5rem;
+    background: rgba(255,255,255,.9); border: 2px solid #b388ff; padding: .35rem .7rem; }
+  .pic { top: 4.5vh !important; }
+  @media (max-width: 900px) { .mantle-shorts { bottom: 60vh; } .mantle-shorts a { width: 36px; height: 46px; font-size: 19px; }
+    .daynight { right: 180px; } .buttons { top: 96px; } }
   @media (prefers-reduced-motion: reduce) {
     .moon, .lamp::before, .dot, .sparkle, .flame, .ember, .fire-glow, .ever, .pic, #everWander .ever-body, #everWander img, #devWander .ever-body, .foot-shadow, .tea-table .steam path { animation: none !important; }
   }
@@ -495,6 +542,8 @@
       <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo"></a></div>
   <div class="arrange-bar" aria-label="Arrange the depthtop">
     <span>🖐️ Arrange</span>
+    <button id="editToggle" type="button" aria-pressed="false">✏️ Edit mode: off</button>
+    <span><button id="sizeDown" type="button">−</button> <button id="sizeUp" type="button">+</button></span>
     <label>Size <input id="itemSize" type="range" min="50" max="180" value="100"></label>
     <button id="resetArrange" type="button">Reset room</button>
     <span style="font-weight:600">drag items to move</span>
@@ -576,6 +625,20 @@
     <button type="button" id="voiceBtn" aria-pressed="false">🔇 Ever's voice</button>
     <span class="talk-note">Room talk is greetings + status. Real back-and-forth with Ever lives in the Muse app — use the door or bulb tunnel. Pop-up needs this tab open + PC awake.</span>
   </form>
+  <nav class="mantle-shorts" aria-label="Mantle shortcuts">
+    <a href="https://transglowup.com/" target="_blank" rel="noopener" data-name="TransGlowUp">🏠</a>
+    <a href="https://transglowup.com/blog/" target="_blank" rel="noopener" data-name="Glow Blog">✨</a>
+    <a href="https://transglowup.com/#podcast" target="_blank" rel="noopener" data-name="Glow Report">🎙️</a>
+    <a href="https://transglowup.com/#free-care" target="_blank" rel="noopener" data-name="Free Care">💗</a>
+    <a href="https://transglowup.com/#transition-101" target="_blank" rel="noopener" data-name="Transition 101">🦋</a>
+    <a href="https://transglowup.com/#youth-safety" target="_blank" rel="noopener" data-name="Youth Safety">🛡️</a>
+    <a href="https://transglowup.com/#merch" target="_blank" rel="noopener" data-name="Merch">👕</a>
+    <a href="https://discord.gg/TpEW7WThXf" target="_blank" rel="noopener" data-name="Discord">💬</a>
+    <a href="https://ko-fi.com/transglowup" target="_blank" rel="noopener" data-name="Ko-fi">☕</a>
+  </nav>
+  <a class="bulb-lamp" href="https://transglowup.com/" target="_blank" rel="noopener" title="TransGlowUp — home">
+    <img src="bulb-logo.webp" alt="TransGlowUp mic-bulb logo lamp"></a>
+  <button class="daynight" id="dayNight" type="button" aria-label="Toggle day and night">🌙</button>
   <div class="floor" aria-hidden="true"></div>
 
 <script>
@@ -849,7 +912,9 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   items.forEach(function(el,i){ var id = el.className.split(" ").join("-")+"-"+i; el.dataset.item = id;
     var s = saved[id]; if (s) el.style.transform = (el.classList.contains("couch")||el.classList.contains("fireplace")||el.classList.contains("window-view")||el.classList.contains("shortcut-dock") ? "translateX(-50%) " : "") +
       "translate("+s.x+"px,"+s.y+"px) scale("+s.k+")";
-    el.addEventListener("pointerdown", function(ev){ if (ev.target.closest("a,button,input")) return;
+    el.addEventListener("pointerdown", function(ev){ if (!document.body.classList.contains("editing")) return;
+      if (ev.target.closest("a,button,input") && !document.body.classList.contains("editing")) return;
+      ev.preventDefault();
       selected = el; items.forEach(function(o){o.classList.remove("selected");}); el.classList.add("selected");
       var cur = saved[id] || {x:0,y:0,k:1}; slider.value = Math.round(cur.k*100);
       var sx=ev.clientX, sy=ev.clientY, ox=cur.x, oy=cur.y, moved=false;
@@ -991,6 +1056,28 @@ document.getElementById("toggleListen").addEventListener("click", function () {
       setTimeout(function(){ if(db){db.textContent=c[1];db.classList.add("show");
         setTimeout(function(){db.classList.remove("show");},3800);} },2100);
       randomChat(); }, 38000+Math.random()*70000); })();
+})();
+
+// day/night: real hour default, click moon/sun overrides + persists; edit mode + resize keys
+(function dayNight(){
+  var btn=document.getElementById("dayNight"); if(!btn)return;
+  function apply(mode){ document.body.classList.toggle("night",mode==="night");
+    document.body.classList.toggle("day",mode==="day"); btn.textContent=mode==="night"?"☀️":"🌙"; }
+  var saved=null; try{saved=localStorage.getItem("depthtopDayNight");}catch(e){}
+  var hr=new Date().getHours();
+  apply(saved||((hr>=7&&hr<19)?"day":"night"));
+  btn.addEventListener("click",function(){ var next=document.body.classList.contains("night")?"day":"night";
+    apply(next); try{localStorage.setItem("depthtopDayNight",next);}catch(e){} });
+  var et=document.getElementById("editToggle");
+  if(et)et.addEventListener("click",function(){ var on=document.body.classList.toggle("editing");
+    et.textContent="✏️ Edit mode: "+(on?"on — drag things":"off"); et.setAttribute("aria-pressed",String(on)); });
+  function bump(d){ var s=document.getElementById("itemSize"); if(!s)return;
+    s.value=Math.max(50,Math.min(180,+s.value+d)); s.dispatchEvent(new Event("input")); }
+  var up=document.getElementById("sizeUp"),dn=document.getElementById("sizeDown");
+  if(up)up.addEventListener("click",function(){bump(10);});
+  if(dn)dn.addEventListener("click",function(){bump(-10);});
+  document.addEventListener("wheel",function(e){ if(!document.body.classList.contains("editing"))return;
+    if(e.target.closest("[data-item]")){ e.preventDefault(); bump(e.deltaY<0?5:-5); } },{passive:false});
 })();
 
 poll();
