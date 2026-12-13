@@ -1,47 +1,83 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ever After — verified download</title>
+<title>Depthtop Beta — one-tap install</title>
 <meta name="theme-color" content="#3a1c5e"><link rel="icon" href="../icon-192.png">
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#2b1740;color:#ffe9f6;display:flex;justify-content:center;padding:24px 16px 48px}
-main{max-width:560px;width:100%}h1{color:#fff;text-shadow:0 0 12px #ff7ac0}
-button.dl{display:block;width:100%;text-align:center;font-weight:900;font-size:1.15rem;color:#3a1c5e;background:linear-gradient(135deg,#ffd6ec,#c9f5ee);border:2px solid #ff9ecb;border-radius:999px;padding:1rem;margin:18px 0 8px;cursor:pointer}
-.small{font-size:.85rem;opacity:.9;line-height:1.5}ol li{margin:.55em 0}</style></head>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b1740;color:#ffe9f6;display:flex;justify-content:center;padding:24px 16px 48px}
+main{max-width:560px;width:100%}h1{color:#fff;text-shadow:0 0 12px #ff7ac0;margin:.4rem 0}
+button.dl{display:block;width:100%;text-align:center;font-weight:900;font-size:1.3rem;color:#3a1c5e;background:linear-gradient(135deg,#ffd6ec,#c9f5ee);border:3px solid #ff9ecb;border-radius:999px;padding:1.15rem;margin:18px 0 8px;cursor:pointer;min-height:64px}
+button.dl:focus-visible,button.copy:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.codebox{display:none;background:#3a1c5e;border:2px dashed #ff9ecb;border-radius:18px;padding:14px;text-align:center;margin:14px 0}
+.code{font-size:1.9rem;font-weight:900;letter-spacing:.18em;color:#fff}
+button.copy{font-weight:900;font-size:1rem;padding:.7rem 1.4rem;border-radius:999px;border:2px solid #b388ff;background:#fff;color:#3a1c5e;cursor:pointer;min-height:48px;margin-top:8px}
+.small{font-size:.9rem;opacity:.92;line-height:1.55}ol li{margin:.6em 0;font-size:1.02rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
 <body><main>
-<img src="../icon-512.png" alt="Ever After app icon" style="width:96px;height:96px;border-radius:24px">
-<h1>Ever After</h1>
-<p>Our cozy little cottage, as a real app. <b>Verified recipients only</b> — this download unlocks with your personal link.</p>
-<p id="msg">Checking your link…</p>
-<button class="dl" id="dl" style="display:none">⬇ Download Ever After for Android (2.6 MB)</button>
-<ol><li>Tap download, then tap the finished file.</li>
-<li>If asked: Settings → Allow from this source → back.</li>
-<li>Tap Install → Install anyway if it warns.</li>
-<li>Open Ever After, turn phone sideways, enter your activation code once.</li></ol>
-<p class="small">No link? Ask Dev for your verified recipient link. Copies won't activate for anyone else.
+<img src="../icon-512.png" alt="Depthtop Beta app icon" style="width:96px;height:96px;border-radius:24px">
+<h1>Depthtop Beta</h1>
+<p>Ever's little home, as a real app — <b>beta testers only</b>. One tap installs it, and your activation code copies itself.</p>
+<p id="msg" role="status">Checking your link…</p>
+<button class="dl" id="dl" style="display:none">⬇ Install Depthtop Beta</button>
+<div class="codebox" id="codebox">
+  <div class="small">Your activation code (copied for you when you tap Install):</div>
+  <div class="code" id="code"></div>
+  <button class="copy" id="copy" type="button">Copy my code</button>
+</div>
+<ol>
+<li>Tap <b>Install</b> above, then tap the finished download.</li>
+<li>If asked: <b>Settings → Allow from this source → back</b>.</li>
+<li>Tap <b>Install → Install anyway</b> if it warns (normal outside the Play Store).</li>
+<li>Open <b>Depthtop Beta</b>, turn your phone sideways. It activates itself from your copied code — or tap <b>Paste my code</b>.</li>
+<li>Sign the guest book by the door. That's your tester log.</li>
+</ol>
+<p class="small"><b>Updates:</b> open this same personal link again and tap Install — the new version replaces the old, your room stays.
+<b>Your data:</b> room layout and guest book live on your phone only; guest comments are sent to Dev. Uninstalling erases the app's data on that phone.
+No link? Ask Dev for your tester link. Copies won't activate for anyone else.
 <a href="../" style="color:#ffd6ec">Open the web room</a> · © 2026 TransGlowUp</p>
 <script>
-(async function(){
+(function(){
   var msg=document.getElementById("msg"),btn=document.getElementById("dl");
-  var token=new URLSearchParams(location.search).get("t");
-  if(!token){msg.textContent="🔒 This app is for verified recipients. Open your personal link from Dev to download.";return;}
-  try{
-    var allow=await (await fetch("allowlist.json?t="+Date.now())).json();
-    var th=[].map.call(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))),
-      function(b){return b.toString(16).padStart(2,"0");}).join("");
-    if(allow.tokens.indexOf(th)<0){msg.textContent="🔒 That link isn't a verified recipient (or was revoked).";return;}
-    msg.textContent="✅ Verified recipient. You're in, doll.";
+  var q=new URLSearchParams(location.search),token=q.get("t"),code=(q.get("c")||"").toUpperCase();
+  function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){
+    return [].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+  if(!token){msg.textContent="🔒 This beta is for verified testers. Open your personal link from Dev to install.";return;}
+  if(code){document.getElementById("code").textContent=code;
+    document.getElementById("codebox").style.display="block";}
+  document.getElementById("copy").addEventListener("click",function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(code);
+    this.textContent="Copied ✓";});
+  Promise.all([fetch("allowlist.json?t="+Date.now()).then(function(r){return r.json();}),sha(token)])
+  .then(function(res){
+    var allow=res[0],th=res[1];
+    if(allow.tokens.indexOf(th)<0){msg.textContent="🔒 That link isn't a verified tester (or was revoked). Ask Dev for a fresh link.";return;}
+    msg.textContent="✅ Verified tester. You're in.";
     btn.style.display="block";
-    btn.addEventListener("click",async function(){
-      btn.textContent="Unlocking…";
-      var buf=new Uint8Array(await (await fetch("EverAfter.apk.enc")).arrayBuffer());
-      var key=await crypto.subtle.importKey("raw",
-        await crypto.subtle.digest("SHA-256",new TextEncoder().encode(token)),"AES-GCM",false,["decrypt"]);
-      var plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
-      a.download="EverAfter.apk";a.click();
-      btn.textContent="⬇ Download Ever After for Android (2.6 MB)";
+    btn.addEventListener("click",function(){
+      btn.disabled=true;btn.textContent="Unlocking your copy…";
+      /* One tap: copy activation code first, then download the app. */
+      var copied=(code&&navigator.clipboard)?navigator.clipboard.writeText(code).catch(function(){}):Promise.resolve();
+      copied.then(function(){return fetch("beta/"+th+".enc").then(function(r){
+          if(!r.ok)return fetch("EverAfter.apk.enc");
+          return r;});})
+      .then(function(r){return r.arrayBuffer();})
+      .then(function(buf0){
+        var buf=new Uint8Array(buf0);
+        return crypto.subtle.digest("SHA-256",new TextEncoder().encode(token))
+          .then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);})
+          .then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));});
+      })
+      .then(function(plain){
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
+        a.download="DepthtopBeta.apk";a.click();
+        btn.disabled=false;btn.textContent="⬇ Install Depthtop Beta";
+        msg.textContent="✅ Downloaded and code copied. Tap the finished download to install.";
+      })
+      .catch(function(){btn.disabled=false;btn.textContent="⬇ Install Depthtop Beta";
+        msg.textContent="Something hiccuped — tap Install again, or ask Dev for a fresh link.";});
     });
-  }catch(e){msg.textContent="Something hiccuped — try your link again.";}
+  }).catch(function(){msg.textContent="Couldn't check your link — check your connection and reload.";});
 })();
 </script></main></body></html>

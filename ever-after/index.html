@@ -776,7 +776,7 @@
   .guest-panel h2{margin:.1rem 0 .5rem}
   .guest-panel input,.guest-panel textarea{width:100%;box-sizing:border-box;margin:.3rem 0;padding:.55rem .8rem;
     border:2px solid #ff9ecb;border-radius:12px;font:inherit;background:#fff}
-  .guest-panel button{font-weight:900;padding:.55rem 1.1rem;border-radius:999px;border:2px solid #b388ff;cursor:pointer;
+  .guest-panel button{font-weight:900;padding:.55rem 1.1rem;min-height:48px;font-size:1rem;border-radius:999px;border:2px solid #b388ff;cursor:pointer;
     background:linear-gradient(135deg,#ffd6ec,#c9f5ee);color:#3a1c5e;margin:.3rem .3rem 0 0}
   .guest-entries{margin-top:.7rem;border-top:2px dashed #c7519c;padding-top:.5rem}
   .guest-entries div{margin:.45rem 0;font-size:.9rem}
@@ -898,6 +898,19 @@ body[data-room="paris"].night{filter:brightness(.78) saturate(.94) hue-rotate(-4
 </style>
 </head>
 <body>
+<script>
+/* Hardening: storage full/private mode, missing assets, stray errors
+   must never blank the room. Falls back to in-memory storage. */
+(function(){try{var k="__dt_probe";localStorage.setItem(k,"1");localStorage.removeItem(k);}
+catch(e){var mem={};try{Object.defineProperty(window,"localStorage",{value:{
+  getItem:function(k){return k in mem?mem[k]:null;},
+  setItem:function(k,v){mem[k]=String(v);},
+  removeItem:function(k){delete mem[k];},clear:function(){mem={};}}});}catch(e2){}}
+document.addEventListener("error",function(e){
+  var t=e.target;if(t&&t.tagName==="IMG"){t.style.visibility="hidden";}},true);
+window.addEventListener("unhandledrejection",function(e){e.preventDefault();});
+})();
+</script>
 <script>
 /* Room choice before first paint (no cottage flash). ?room= is QA/preview. */
 (function(){var ROOMS=["cottage","beach","tokyo","forest","paris"],r=null;
@@ -2131,25 +2144,91 @@ setInterval(poll, POLL_MS);
   fetch("recipient.json").then(function(r){return r.json();}).then(function(rec){
     var credit=document.querySelector(".credit");
     if(credit)credit.textContent+=" \u00B7 licensed to "+rec.id;
-    if(localStorage.getItem("depthtopActivated")===rec.check)return;
+    if(localStorage.getItem("depthtopActivated")===rec.check){betaWelcome(false);return;}
     var ov=document.createElement("div");
     ov.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(43,23,64,.96);color:#ffe9f6;"+
       "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui;text-align:center;padding:24px";
-    ov.innerHTML="<h1 style='margin:0'>Ever After</h1><p>This copy is licensed to a verified recipient.<br>Enter your activation code, doll.</p>"+
+    ov.innerHTML="<h1 style='margin:0'>Depthtop Beta</h1><p>Welcome, tester. This copy is licensed to a verified recipient.<br>Your code was copied when you tapped Install \u2014 tap Paste my code, or type it here.</p>"+
       "<input id='actCode' autocomplete='off' style='font-size:1.2rem;padding:.6rem 1rem;border-radius:999px;border:2px solid #ff9ecb;text-align:center;text-transform:uppercase'>"+
       "<button id='actGo' style='font-size:1.05rem;font-weight:900;padding:.7rem 1.6rem;border-radius:999px;border:2px solid #ff9ecb;background:linear-gradient(135deg,#ffd6ec,#c9f5ee);color:#3a1c5e'>Activate</button>"+
+      "<button id='actPaste' style='font-size:1rem;font-weight:900;padding:.6rem 1.4rem;border-radius:999px;border:2px solid #b388ff;background:#fff;color:#3a1c5e'>Paste my code</button>"+
       "<p id='actMsg' style='min-height:1.2em'></p>";
     document.body.appendChild(ov);
     function go(){
       var code=document.getElementById("actCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
       crypto.subtle.digest("SHA-256",new TextEncoder().encode(code+":"+rec.id)).then(function(buf){
         var hex=[].map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0");}).join("");
-        if(hex===rec.check){localStorage.setItem("depthtopActivated",rec.check);ov.remove();}
+        if(hex===rec.check){localStorage.setItem("depthtopActivated",rec.check);ov.remove();betaWelcome(true);}
         else document.getElementById("actMsg").textContent="That code doesn't match this copy.";
       });}
     document.getElementById("actGo").addEventListener("click",go);
+    document.getElementById("actPaste").addEventListener("click",function(){
+      try{var t=window.EverAfterNative&&window.EverAfterNative.clipboard?window.EverAfterNative.clipboard():"";
+        if(t){document.getElementById("actCode").value=t;go();return;}}catch(e){}
+      if(navigator.clipboard&&navigator.clipboard.readText)
+        navigator.clipboard.readText().then(function(t){
+          document.getElementById("actCode").value=t||"";go();}).catch(function(){
+          document.getElementById("actMsg").textContent="Paste didn't work \u2014 type the code from your install page.";});
+    });
+    /* One-click flow: install page copied the code; auto-activate if it matches. */
+    try{var clip=window.EverAfterNative&&window.EverAfterNative.clipboard?window.EverAfterNative.clipboard():"";
+      if(clip){document.getElementById("actCode").value=clip;go();}}catch(e){}
     document.getElementById("actCode").addEventListener("keydown",function(e){if(e.key==="Enter")go();});
   }).catch(function(){});
+  function betaWelcome(justActivated){
+    try{
+      var entries=[];try{entries=JSON.parse(localStorage.getItem("depthtopGuestBook")||"[]");}catch(e){}
+      if(!localStorage.getItem("depthtopBetaWelcomed")){
+        localStorage.setItem("depthtopBetaWelcomed","1");
+        if(justActivated||!entries.length){
+          setTimeout(function(){
+            var card=document.createElement("div");card.id="betaOnboard";
+            card.setAttribute("role","dialog");card.setAttribute("aria-label","Welcome to Depthtop Beta");
+            card.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;"+
+              "width:min(430px,92vw);background:#3a1c5e;color:#ffe9f6;border:3px solid #ff9ecb;border-radius:24px;"+
+              "padding:20px;font-family:system-ui;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)";
+            card.innerHTML="<h2 style='margin:.1rem 0 .4rem'>Welcome to Depthtop Beta</h2>"+
+              "<p style='margin:.2rem 0 1rem'>Three taps and you're home, tester.</p>";
+            function step(label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;
+              b.style.cssText="display:block;width:100%;min-height:56px;margin:.5rem 0;font-size:1.05rem;font-weight:900;"+
+                "border-radius:999px;border:2px solid #ff9ecb;background:linear-gradient(135deg,#ffd6ec,#c9f5ee);color:#3a1c5e;cursor:pointer";
+              b.addEventListener("click",function(){fn();});
+              card.appendChild(b);return b;}
+            step("1 \u00B7 Sign the guest book",function(){card.remove();
+              var b=document.getElementById("guestBook");if(b)b.click();});
+            step("2 \u00B7 Pick your room",function(){card.remove();
+              var b=document.getElementById("roomBtn");if(b)b.click();});
+            step("3 \u00B7 Sound on \u2014 hear us talk",function(){card.remove();
+              try{if(window.__depthtopVoiceToggle)window.__depthtopVoiceToggle();}catch(e){}});
+            var skip=document.createElement("button");skip.type="button";skip.textContent="Just look around";
+            skip.style.cssText="min-height:48px;margin-top:.4rem;background:none;border:none;color:#ffd6ec;"+
+              "font-weight:800;font-size:1rem;cursor:pointer;text-decoration:underline";
+            skip.addEventListener("click",function(){card.remove();});
+            card.appendChild(skip);document.body.appendChild(card);
+          },900);
+        }
+      }else if(!localStorage.getItem("depthtopBetaFeedbackPrompted")){
+        localStorage.setItem("depthtopBetaFeedbackPrompted","1");
+        setTimeout(function(){
+          var note=document.getElementById("guestNote");
+          if(note)note.placeholder="How was your first visit? Tell Dev what worked and what broke\u2026";
+          var b=document.getElementById("guestBook");if(b)b.click();
+        },1400);
+      }
+    }catch(e){}
+    /* Update check: new beta builds land behind the same personal link. */
+    try{fetch("https://transglowup.com/ever-after/download/version.json?t="+Date.now())
+      .then(function(r){return r.json();}).then(function(v){
+        if(v&&v.version&&v.version!=="1.3"){
+          var bar=document.createElement("div");
+          bar.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;"+
+            "background:#3a1c5e;color:#ffe9f6;border:2px solid #ff9ecb;border-radius:999px;"+
+            "padding:.55rem 1.1rem;font:700 .9rem system-ui;text-align:center";
+          bar.textContent="Depthtop Beta "+v.version+" is ready \u2014 open your personal install link to update.";
+          document.body.appendChild(bar);
+          setTimeout(function(){bar.remove();},12000);
+        }}).catch(function(){});}catch(e){}
+  }
 })();
 </script>
 
@@ -2312,8 +2391,8 @@ setInterval(poll, POLL_MS);
 </script>
   <button class="guest-book" id="guestBook" type="button" title="Guest book — sign in, doll" aria-label="Open guest book">📖</button>
   <div class="guest-panel" id="guestPanel" role="dialog" aria-label="Ever After guest book">
-    <h2>📖 Ever After guest book</h2>
-    <p style="margin:.2rem 0;font-size:.88rem">Sign in, sugar. Entries stay on this device, private.</p>
+    <h2>📖 Depthtop Beta guest book</h2>
+    <p style="margin:.2rem 0;font-size:.88rem">Beta testers: sign in and leave feedback, sugar. Entries stay on this device; comments also go to Dev. Uninstalling the app erases this device’s room layout and guest book.</p>
     <input id="guestName" placeholder="Your name" autocomplete="name">
     <textarea id="guestNote" rows="2" placeholder="A little note (optional)"></textarea>
     <button id="guestSign" type="button">Sign the book</button>
@@ -2349,7 +2428,7 @@ setInterval(poll, POLL_MS);
   document.getElementById("guestSign").addEventListener("click",function(){
     var name=document.getElementById("guestName").value.trim()||"Guest";
     var note=document.getElementById("guestNote").value.trim();
-    var entry={name:name,note:note,version:"Depthtop 1.2",
+    var entry={name:name,note:note,version:"Depthtop Beta 1.3",
       device:(/Android/i.test(navigator.userAgent)?"Android":/iPhone|iPad/i.test(navigator.userAgent)?"iOS":"Desktop")+
         (window.EverAfterNative?" app":" web"),
       date:new Date().toLocaleString([],{dateStyle:"medium",timeStyle:"short"})};
