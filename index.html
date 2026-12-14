@@ -127,6 +127,17 @@ html{scroll-padding-top:78px}
 }
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.jump-links,.tg-nav-extra{transition:none}}
 </style>
+<style>/* Contrast fixes 2026-12-14: AA 4.5:1, pastel identity preserved */
+:root{--danger:#c81e1e}
+html[data-theme="dark"]:not([data-colorblind="achroma"]){--danger:#ff9eb5}
+html[data-theme="dark"] .urgent{color:#33161f}
+html[data-colorblind="protan"],html[data-colorblind="deutan"]{--pink-strong:#996200}
+html[data-theme="dark"][data-colorblind="protan"],html[data-theme="dark"][data-colorblind="deutan"]{--pink-strong:#c98a00}
+html[data-theme="dark"][data-colorblind="protan"] .jump-links a,html[data-theme="dark"][data-colorblind="deutan"] .jump-links a,html[data-theme="dark"][data-colorblind="protan"] .contact-card button,html[data-theme="dark"][data-colorblind="deutan"] .contact-card button{color:#2b1a00}
+html:not([data-look]):not([data-theme="dark"]):not([data-colorblind]):not([data-contrast]){--muted:#6d5878}
+html[data-look="classic"]:not([data-theme="dark"]) h1,html[data-look="classic"]:not([data-theme="dark"]) h2,html[data-look="dopamine"]:not([data-theme="dark"]) h1,html[data-look="dopamine"]:not([data-theme="dark"]) h2{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+html[data-look] .jump-bar .tg-nav-extra:not(.header-donate){color:#fff}
+</style>
 </head>
 <body>
 <a class="tg-skip" href="#main-content">Skip to main content</a>
