@@ -2733,12 +2733,29 @@ setInterval(poll, POLL_MS);
   applyAccent(C.accent);
   /* neon sign text, auto avatar-name rule */
   var h1=document.querySelector("h1"),sign=panel.querySelector("#cuSign");
-  function applySign(t){var text=(t||"").trim();
+  function cleanName(n){return String(n||"").replace(/\s+/g," ").trim().slice(0,24);}
+  function applySign(t){var text=cleanName(t);
     if(text&&text.indexOf(" ")<0&&!/after$/i.test(text))text=text+" After";
-    C.neonText=text;save();if(h1)h1.textContent=text||"Ever After";sign.value=text;}
+    C.neonText=text;save();if(h1)h1.textContent=text||"Ever After";sign.value=text;
+    return h1?h1.textContent:"Ever After";}
   panel.querySelector("#cuSignGo").addEventListener("click",function(){applySign(sign.value);});
   sign.addEventListener("keydown",function(e){if(e.key==="Enter")applySign(sign.value);});
-  if(C.neonText)applySign(C.neonText);
+  /* Avatar-pack auto-naming (Dec 14, 2026): loading a pack sets the sign
+     from pack.name (or pack.id) with no manual editing. A pack with no
+     usable name keeps the clean "Ever After" default, never blank. */
+  function loadAvatarPack(pack){
+    var name=cleanName(pack&&(pack.name||pack.id));
+    C.avatarName=name;save();
+    try{localStorage.setItem("depthtopAvatarPack",
+      JSON.stringify({id:cleanName(pack&&pack.id),name:name}));}catch(e){}
+    return applySign(name);}
+  window.__depthtopLoadAvatarPack=loadAvatarPack;
+  document.addEventListener("depthtop-avatar-pack",function(e){
+    loadAvatarPack(e.detail||{});});
+  var packParam=new URLSearchParams(location.search).get("avatar");
+  if(packParam!==null){loadAvatarPack({name:packParam});}
+  else if(C.avatarName){applySign(C.avatarName);}
+  else if(C.neonText){applySign(C.neonText);}
   /* outfit tint variants (assets are single illustrations; tint is honest) */
   var outfits={original:"none",pastel:"hue-rotate(25deg) saturate(1.15)",
     violet:"hue-rotate(55deg) saturate(1.1)",teal:"hue-rotate(120deg) saturate(1.05)",
