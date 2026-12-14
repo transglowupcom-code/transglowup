@@ -869,11 +869,41 @@ body[data-room="beach"]{background-color:#dff3ef;background-image:url("room-beac
 body[data-room="tokyo"]{background-color:#24102e;background-image:url("room-tokyo.webp")}
 body[data-room="forest"]{background-color:#1d2b1a;background-image:url("room-forest.webp")}
 body[data-room="paris"]{background-color:#f3e4da;background-image:url("room-paris.webp")}
+body[data-room="kitchen"]{background-color:#3a2145;background-image:url("room-kitchen.webp")}
+body[data-room="gaming"]{background-color:#24102e;background-image:url("room-gaming.webp")}
+body[data-room="kitchen"].night{filter:brightness(.8) saturate(.95)}
+body[data-room="gaming"].day{filter:brightness(.94) saturate(1.05)}
+body[data-room="gaming"].night{filter:brightness(.88) saturate(1.08)}
 body[data-room="beach"].night{filter:brightness(.8) saturate(.95) hue-rotate(-4deg)}
 body[data-room="tokyo"].day{filter:brightness(.92) saturate(1.05)}
 body[data-room="tokyo"].night{filter:brightness(.85) saturate(1.05)}
 body[data-room="forest"].night{filter:brightness(.74) saturate(.95)}
 body[data-room="paris"].night{filter:brightness(.78) saturate(.94) hue-rotate(-4deg)}
+.photo-frame{position:fixed;left:17%;top:16%;z-index:7;width:150px;aspect-ratio:4/5;cursor:pointer;
+  border:10px solid #8a5a2b;outline:3px solid #ffd97a;border-radius:6px;background:#2b1740;
+  box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.4);overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.photo-frame .pf-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;color:#ffe9f6;font-weight:800;font-size:.85rem;line-height:1.5;
+  background:linear-gradient(160deg,#4a2566,#2b1740);pointer-events:none}
+.photo-frame .pf-remove{position:absolute;top:4px;right:4px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;
+  border:2px solid #fff;background:rgba(43,23,64,.9);color:#fff;font-weight:900;cursor:pointer;z-index:2}
+.room-tools{position:fixed;right:14px;bottom:96px;z-index:12;width:min(252px,78vw);max-height:54vh;overflow:auto;
+  background:rgba(35,18,55,.94);color:#ffe9f6;border:2px solid var(--accent,#ff7ac0);
+  border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.5);font-size:.85rem}
+.room-tools h2{margin:.1rem 0 .45rem;font-size:.95rem}
+.room-tools .row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0}
+.room-tools button,.room-tools a{min-height:40px;padding:.35rem .6rem;border-radius:999px;cursor:pointer;
+  font-weight:800;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.09);
+  color:#ffe9f6;text-decoration:none;display:inline-flex;align-items:center}
+.room-tools input[type=text],.room-tools input[type=number]{min-height:40px;border-radius:10px;flex:1;min-width:0;
+  border:2px solid rgba(255,255,255,.4);background:#1d1030;color:#fff;padding:.3rem .5rem}
+.room-tools ul{margin:.3rem 0;padding-left:1.1rem;max-height:110px;overflow:auto}
+.room-tools .done{text-decoration:line-through;opacity:.6}
+.room-tools .big{font-size:1.35rem;font-weight:900;text-align:center}
+@media (orientation:landscape) and (max-height:520px){
+  .photo-frame{width:104px;top:12%} .room-tools{bottom:70px;width:224px;max-height:58vh;overflow:auto}}
+@media (prefers-reduced-motion:reduce){.photo-frame,.room-tools{transition:none!important}}
 #roomBtn{position:fixed;left:16px;top:214px;z-index:13;cursor:pointer;font-weight:900;
   padding:.5rem .8rem;border-radius:999px;border:2px solid #ffd97a;
   background:rgba(43,23,64,.88);color:#ffe9f6}
@@ -913,7 +943,7 @@ window.addEventListener("unhandledrejection",function(e){e.preventDefault();});
 </script>
 <script>
 /* Room choice before first paint (no cottage flash). ?room= is QA/preview. */
-(function(){var ROOMS=["cottage","beach","tokyo","forest","paris"],r=null;
+(function(){var ROOMS=["cottage","beach","tokyo","forest","paris","kitchen","gaming"],r=null;
 try{r=new URLSearchParams(location.search).get("room")||localStorage.getItem("depthtopRoom");}catch(e){}
 document.body.dataset.room=ROOMS.indexOf(r)>=0?r:"cottage";})();
 </script>
@@ -1059,6 +1089,13 @@ document.body.dataset.room=ROOMS.indexOf(r)>=0?r:"cottage";})();
   <div class="empty-shelf" title="Dev's empty shelf — drag your things onto it"></div>
   <div class="statue-bust" title="Little statue — drag me anywhere"><img src="statue-bust.webp" alt="Marble statue bust with small horns on a pedestal"></div>
   <div class="credit">© 2026 TransGlowUp · All rights reserved</div>
+  <div class="photo-frame" id="photoFrame" title="Your picture frame — tap to add your photo, drag anywhere">
+    <img id="photoFrameImg" alt="Your uploaded photo in the frame" hidden>
+    <span class="pf-empty" id="photoFrameEmpty">🖼️<br>Tap to add<br>your photo</span>
+    <button type="button" class="pf-remove" id="photoFrameRemove" aria-label="Remove photo from frame" hidden>✕</button>
+    <input type="file" id="photoFrameInput" accept="image/*" hidden aria-label="Upload a photo for the frame">
+  </div>
+  <aside class="room-tools" id="roomTools" hidden></aside>
   <button class="radio-player" id="radioBtn" type="button" title="Ever After radio — click to play, drag anywhere" aria-label="Open Spotify radio"><img src="radio.webp" alt="Little wooden cottage radio"></button>
   <div class="fire-flames" aria-hidden="true"><i></i><i></i><i></i></div>
   <button class="fs-btn" id="fsBtn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
@@ -1361,7 +1398,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
 
 // ---- Depthtop FREE REIGN: grab anything, drag/drop, corner freeform resize ----
 (function freeReign(){
-  var sel=".desk-lamp,.statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player,.guest-book";
+  var sel=".desk-lamp,.statue-bust,.pic,.mantle-shorts a,.bulb-lamp,.corkboard,.wall-clock,.tea-table,.daynight,h1,.talk-box,.status,.radio-player,.guest-book,.photo-frame,.room-tools";
   var items=document.querySelectorAll(sel);
   var saved={}; try{saved=JSON.parse(localStorage.getItem("depthtopFree2")||"{}");}catch(e){}
   var locks={}; try{locks=JSON.parse(localStorage.getItem("depthtopLocks")||"{}");}catch(e){}
@@ -2527,7 +2564,15 @@ setInterval(poll, POLL_MS);
     {id:"paris",name:"🎨 Parisian Attic Atelier",bg:"room-paris.webp",
      desc:"Blush velvet, easel, rooftops at dusk.",
      palette:"cream-blush-gold",centerpiece:"marble fireplace",
-     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"}];
+     anchors:"desk-l/chairs-center/hearth-c/bookshelf-r/door-r"},
+    {id:"kitchen",name:"🍳 Pastel Goth Kitchen",bg:"room-kitchen.webp",
+     desc:"Copper pots, pink fridge, brick oven hearth.",
+     palette:"plum-teal-pastel-pink",centerpiece:"brick oven hearth",
+     anchors:"counter-l/chairs-center/oven-c/pantry-r/door-r"},
+    {id:"gaming",name:"🎮 Neon Gaming Room",bg:"room-gaming.webp",
+     desc:"Dual monitors, big screen, pink-cyan neon glow.",
+     palette:"plum-neon-pink-cyan",centerpiece:"fireplace + big screen",
+     anchors:"setup-l/chairs-center/hearth-c/shelves-r/door-r"}];
   window.__depthtopRooms=ROOMS;
   var current=document.body.dataset.room||"cottage";
   function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -2581,7 +2626,7 @@ setInterval(poll, POLL_MS);
   var fire=document.getElementById("toggleFire");
   if(fire&&current!=="cottage")
     fire.textContent=fire.textContent.replace("fireplace",
-      current==="forest"?"wood-stove":"hearth");
+      current==="forest"?"wood-stove":current==="kitchen"?"oven hearth":"hearth");
 })();
 </script>
 <style>
@@ -2734,6 +2779,134 @@ setInterval(poll, POLL_MS);
   mk("standBtn","🧍 Stand up",0,function(){
     if(window.__devGo)window.__devGo("tea");
     if(window.__everGo)window.__everGo("tea");});
+})();
+</script>
+<script>
+/* Picture frame (Dev, Dec 14, 2026): tap to upload, display in frame,
+   replace/remove, draggable/lockable via free-reign, persisted ONLY
+   on this device (downscaled JPEG in localStorage, never sent anywhere). */
+(function photoFrame(){
+  var frame=document.getElementById("photoFrame");if(!frame)return;
+  var img=document.getElementById("photoFrameImg"),
+      empty=document.getElementById("photoFrameEmpty"),
+      remove=document.getElementById("photoFrameRemove"),
+      input=document.getElementById("photoFrameInput"),
+      KEY="depthtopPhotoFrame";
+  function show(src){
+    if(src){img.src=src;img.hidden=false;empty.style.display="none";remove.hidden=false;}
+    else{img.removeAttribute("src");img.hidden=true;empty.style.display="flex";remove.hidden=true;}}
+  try{show(localStorage.getItem(KEY));}catch(e){show(null);}
+  frame.addEventListener("click",function(e){
+    if(frame.dataset.dragged||e.target===remove)return;
+    input.click();});
+  remove.addEventListener("pointerdown",function(e){e.stopPropagation();});
+  remove.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
+    try{localStorage.removeItem(KEY);}catch(err){} show(null);});
+  input.addEventListener("change",function(){
+    var f=input.files&&input.files[0];input.value="";
+    if(!f||!/^image\//.test(f.type))return;
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){
+      URL.revokeObjectURL(url);
+      function encode(max,q){
+        var k=Math.min(1,max/Math.max(im.width,im.height)),
+            c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(im.width*k));
+        c.height=Math.max(1,Math.round(im.height*k));
+        c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+        return c.toDataURL("image/jpeg",q);}
+      var data=encode(900,.82);
+      try{localStorage.setItem(KEY,data);}
+      catch(e){try{data=encode(600,.7);localStorage.setItem(KEY,data);}
+        catch(e2){alert("That photo is too big for this device's room storage, doll — try a smaller one.");return;}}
+      show(data);};
+    im.src=url;});
+  window.__depthtopPhotoFrame={has:function(){return !img.hidden;}};
+})();
+
+/* Room tools (Dev, Dec 14, 2026): useful in-room apps per room.
+   Kitchen: timer + recipe ideas + grocery list (on-device).
+   Gaming: launchers for completed TransGlowUp projects only. $0. */
+(function roomTools(){
+  var card=document.getElementById("roomTools");if(!card)return;
+  var room=document.body.dataset.room;
+  if(room!=="kitchen"&&room!=="gaming")return;
+  card.hidden=false;
+  if(room==="gaming"){
+    card.innerHTML="<h2>🎮 Game night</h2><div class='row'>"+
+      "<a target='_blank' rel='noopener' href='https://discord.gg/TpEW7WThXf'>💬 Discord</a>"+
+      "<a target='_blank' rel='noopener' href='https://transglowup.com/blog/'>✨ Glow Blog</a>"+
+      "<a target='_blank' rel='noopener' href='https://transglowup.com/#podcast'>🎙️ Glow Report</a>"+
+      "<a target='_blank' rel='noopener' href='https://www.redbubble.com/people/Transglowup/shop'>👕 Merch</a>"+
+      "<a target='_blank' rel='noopener' href='https://ko-fi.com/transglowup'>☕ Ko-fi</a>"+
+      "<a target='_blank' rel='noopener' href='https://www.instagram.com/bun.bun.cakes/'>📸 Instagram</a>"+
+      "<a target='_blank' rel='noopener' href='https://www.threads.net/@bun.bun.cakes'>🧵 Threads</a></div>"+
+      "<p>Radio's on the table 📻 — paste a Spotify link and it remembers.</p>";
+    return;
+  }
+  var RECIPES=["🍳 Biscuits + gravy night","🌮 Taco Tuesday, doll","🍝 Garlic butter pasta",
+    "🥞 Pancakes for dinner","🍲 Slow-cooker chili","🥗 Big glow salad + grilled cheese",
+    "🍕 Homemade pizza night","🧁 Pastel goth cupcakes, obviously"];
+  var list=[];try{list=JSON.parse(localStorage.getItem("depthtopGrocery")||"[]");}catch(e){}
+  card.innerHTML="<h2>🍳 Kitchen tools</h2>"+
+    "<div class='big' id='ktTime'>--:--</div><div class='row'>"+
+    "<button type='button' data-min='5'>5m</button><button type='button' data-min='13'>13m biscuits</button>"+
+    "<button type='button' data-min='25'>25m</button><button type='button' id='ktStop'>Stop</button></div>"+
+    "<div class='row'><input type='number' id='ktCustom' min='1' max='240' placeholder='Minutes' aria-label='Custom timer minutes'>"+
+    "<button type='button' id='ktGo'>Start</button></div>"+
+    "<p id='ktRecipe'></p><div class='row'><button type='button' id='ktShuffle'>🎲 Meal idea</button></div>"+
+    "<h2>🛒 Grocery list</h2><ul id='ktList'></ul>"+
+    "<div class='row'><input type='text' id='ktItem' placeholder='Add item…' aria-label='Grocery item'>"+
+    "<button type='button' id='ktAdd'>Add</button><button type='button' id='ktCopy'>Copy list</button></div>";
+  var endAt=0,tick=null;
+  try{endAt=+localStorage.getItem("depthtopTimerEnd")||0;}catch(e){}
+  function beep(){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [0,.35,.7].forEach(function(d){var o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+      g.gain.setValueAtTime(.25,ctx.currentTime+d);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d+.3);
+      o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.32);});}catch(e){}}
+  function paint(){
+    var el=document.getElementById("ktTime");if(!el)return;
+    var left=Math.max(0,Math.round((endAt-Date.now())/1000));
+    el.textContent=endAt?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):"--:--";
+    if(endAt&&left<=0){endAt=0;try{localStorage.removeItem("depthtopTimerEnd");}catch(e){}
+      el.textContent="⏰ Done, doll!";beep();clearInterval(tick);tick=null;}}
+  function start(min){endAt=Date.now()+min*60000;
+    try{localStorage.setItem("depthtopTimerEnd",String(endAt));}catch(e){}
+    clearInterval(tick);tick=setInterval(paint,500);paint();}
+  card.querySelectorAll("[data-min]").forEach(function(b){
+    b.addEventListener("click",function(){start(+b.dataset.min);});});
+  document.getElementById("ktGo").addEventListener("click",function(){
+    var m=+document.getElementById("ktCustom").value;if(m>0)start(m);});
+  document.getElementById("ktStop").addEventListener("click",function(){
+    endAt=0;clearInterval(tick);tick=null;
+    try{localStorage.removeItem("depthtopTimerEnd");}catch(e){}paint();});
+  if(endAt>Date.now()){tick=setInterval(paint,500);} paint();
+  function recipe(){document.getElementById("ktRecipe").textContent=
+    RECIPES[Math.floor(Math.random()*RECIPES.length)];}
+  document.getElementById("ktShuffle").addEventListener("click",recipe);recipe();
+  function saveList(){try{localStorage.setItem("depthtopGrocery",JSON.stringify(list));}catch(e){}}
+  function paintList(){var ul=document.getElementById("ktList");ul.innerHTML="";
+    list.forEach(function(it,i){var li=document.createElement("li");
+      li.textContent=it.t;li.className=it.done?"done":"";li.title="Tap to check off";
+      li.addEventListener("click",function(){it.done=!it.done;saveList();paintList();});
+      var x=document.createElement("button");x.type="button";x.textContent="✕";
+      x.setAttribute("aria-label","Remove "+it.t);
+      x.addEventListener("click",function(e){e.stopPropagation();
+        list.splice(i,1);saveList();paintList();});
+      li.appendChild(document.createTextNode(" "));li.appendChild(x);ul.appendChild(li);});}
+  function add(){var inp=document.getElementById("ktItem"),v=inp.value.trim();
+    if(!v)return;list.push({t:v,done:false});inp.value="";saveList();paintList();}
+  document.getElementById("ktAdd").addEventListener("click",add);
+  document.getElementById("ktItem").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();add();}});
+  document.getElementById("ktCopy").addEventListener("click",function(){
+    var txt=list.filter(function(i){return!i.done;})
+      .map(function(i){return"- "+i.t;}).join("\n")||"(empty)";
+    if(navigator.clipboard)navigator.clipboard.writeText(txt);});
+  paintList();
+  window.__depthtopKitchen={start:start,recipes:RECIPES};
 })();
 </script>
 </body>
