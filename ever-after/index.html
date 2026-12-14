@@ -466,6 +466,23 @@
   .sitting .dev-char .leg-l, .sitting .dev-char .leg-r { transform: scaleY(.55); }
   .sitting .dev-char .shin-l, .sitting .dev-char .shin-r { transform: translateY(-3.5%); }
   .sitting .ever-body { transform: scale(.92) translateY(3%); transform-origin: 50% 78%; }
+  /* TRUE SEATED TOGGLE (Dev, Dec 14 2026): seated sprite variant swapped in,
+     hips on the cushion, contact shadow on seat, feet flat in front of chair
+     base. Standing layers hidden while sitting; no perched standing body. */
+  .char .seated-img{display:none;width:112%;max-width:none;margin-left:-6%}
+  .sitting .char .seated-img{display:block}
+  .sitting .char .leg-img,.sitting .char .torso-img{display:none}
+  .sitting .char{transform:translateY(1%) scale(.95);transform-origin:50% 100%}
+  #devWander.sitting .char{transform:translateY(-5%) scale(.93)}
+  .sitting .ever-body{transform:none}
+  #everWander.sitting,#devWander.sitting{z-index:3}
+  .sitting .foot-shadow{opacity:.25}
+  .seat-shadow{position:absolute;left:2%;right:2%;bottom:24%;height:9%;z-index:0;
+    border-radius:50%;background:radial-gradient(ellipse,rgba(20,8,32,.55),transparent 70%);
+    opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .sitting .seat-shadow{opacity:1}
+  .char{z-index:1}
+
   #everWander, #devWander { width: clamp(95px,13.5vh,135px); }
   .ever-legs { display: none !important; }
   /* segmented window overlay aligned to bg window */
@@ -1048,13 +1065,13 @@ document.body.dataset.room=ROOMS.indexOf(r)>=0?r:"cottage";})();
     </svg>
   </div>
   <div id="everWander" aria-hidden="true">
-    <div id="everBubble"></div>
-    <div class="ever-body"><div class="char ever-char" id="everImg"><img class="leg-img leg-l" src="ever.webp" alt=""><img class="leg-img leg-r" src="ever.webp" alt=""><img class="leg-img shin-l" src="ever.webp" alt=""><img class="leg-img shin-r" src="ever.webp" alt=""><img class="torso-img" src="ever.webp" alt="" width="330" height="720"></div></div>
+    <div id="everBubble"></div><div class="seat-shadow"></div>
+    <div class="ever-body"><div class="char ever-char" id="everImg"><img class="leg-img leg-l" src="ever.webp" alt=""><img class="leg-img leg-r" src="ever.webp" alt=""><img class="leg-img shin-l" src="ever.webp" alt=""><img class="leg-img shin-r" src="ever.webp" alt=""><img class="torso-img" src="ever.webp" alt="" width="330" height="720"><img class="seated-img" src="ever-seated.webp" alt="" width="341" height="760"></div></div>
     <div id="everShadow"></div><div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div id="devWander" aria-hidden="true" title="Say hi to Dev">
-    <div id="devBubble"></div>
-    <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="leg-img shin-l" src="dev.webp" alt=""><img class="leg-img shin-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"></div></div>
+    <div id="devBubble"></div><div class="seat-shadow"></div>
+    <div class="ever-body"><div class="char dev-char" id="devImg"><img class="leg-img leg-l" src="dev.webp" alt=""><img class="leg-img leg-r" src="dev.webp" alt=""><img class="leg-img shin-l" src="dev.webp" alt=""><img class="leg-img shin-r" src="dev.webp" alt=""><img class="torso-img" src="dev.webp" alt="" width="400" height="900"><img class="seated-img" src="dev-seated.webp" alt="" width="432" height="835"></div></div>
     <div class="foot-shadow left"></div><div class="foot-shadow right"></div>
   </div>
   <div class="door" id="everDoor" role="button" aria-label="Door to Muse app" title="Door — tunnel to Ever in the Muse app">
@@ -1355,6 +1372,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     wrap.className=wrap.className.replace(/\busing-\w+/g,"").trim();
     wrap.classList.add("walking"); bubble.classList.remove("show"); }
   function goTo(id){ var spot = spots.filter(function(s){ return s.id===id; })[0]; if (!spot || reduced) return;
+    if(id.indexOf("chair")!==0&&window.__sitLock)window.__sitLock.ever=false;
     startWalk(spot); }
   window.__everGo=goTo;
   var fireEl = document.querySelector(".fireplace"), deskEl = document.querySelector(".scene");
@@ -1362,13 +1380,12 @@ document.getElementById("toggleListen").addEventListener("click", function () {
   if (deskEl){ deskEl.title = "Send Ever to her desk"; deskEl.addEventListener("click", function(){ goTo("desk"); }); }
   if (tea){ tea.title = "Send Ever for tea"; tea.addEventListener("click", function(){ goTo("tea"); }); }
   wrap.title = "Say hi to Ever";
-  var couchEl = document.getElementById("couch");
-  if (couchEl) couchEl.addEventListener("click", function(){ goTo("chairR"); });
+  /* couch click = Ever sit toggle, wired in sit-toggle script below */
   // gallery photos are just photos (draggable) — icons live on the mantle only,
   // one main TransGlowUp link (the bulb). Dec 12 cleanup: completed projects only.
   function frame(now){ var dt = Math.min(.05,(now-last)/1000); last = now;
     if (state==="walk") footfall(now);
-    if (state==="pause" && now>=until){ startWalk(pickNext()); }
+    if (state==="pause" && now>=until && !(window.__sitLock&&window.__sitLock.ever&&wrap.classList.contains("sitting"))){ startWalk(pickNext()); }
     else if (state==="walk" && target && path.length){ var wp=path[0];
       var dx=clampX(wp.x)-cur.x, dl=wp.lift-cur.lift;
       var dist=Math.sqrt(dx*dx+(dl/6)*(dl/6));
@@ -1496,7 +1513,7 @@ document.getElementById("toggleListen").addEventListener("click", function () {
     for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=queue[i];queue[i]=queue[j];queue[j]=t;}}
     return queue.pop();}
   function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;
-    if(state==="pause"&&now>=until){target=pick();state="walk";wrap.classList.remove("sitting");
+    if(state==="pause"&&now>=until&&!(window.__sitLock&&window.__sitLock.dev&&wrap.classList.contains("sitting"))){target=pick();state="walk";wrap.classList.remove("sitting");
       wrap.className=wrap.className.replace(/\busing-\w+/g,"").trim();
       path=window.__depthtopRoute?window.__depthtopRoute(cur,target):[{x:target.x,lift:target.lift}];
       wrap.classList.add("anticipate");setTimeout(function(){wrap.classList.remove("anticipate");wrap.classList.add("walking");},300);
@@ -1519,7 +1536,8 @@ document.getElementById("toggleListen").addEventListener("click", function () {
       else{cur.x+=dx/dist*step;cur.lift+=dl/dist*step;}}
     place();requestAnimationFrame(frame);}
   function goTo(id){var spot=spots.filter(function(s){return s.id===id;})[0];
-    if(!spot||reduced)return;target=spot;state="walk";wrap.classList.remove("sitting");
+    if(!spot||reduced)return;if(id.indexOf("chair")!==0&&window.__sitLock)window.__sitLock.dev=false;
+    target=spot;state="walk";wrap.classList.remove("sitting");
     wrap.className=wrap.className.replace(/\busing-\w+/g,"").trim();
     path=window.__depthtopRoute?window.__depthtopRoute(cur,target):[{x:target.x,lift:target.lift}];
     wrap.classList.add("walking");bubble.classList.remove("show");}
@@ -2760,25 +2778,84 @@ setInterval(poll, POLL_MS);
   font-weight:900;border:2px solid #fff;background:rgba(43,23,64,.92);color:#ffe9f6;
   box-shadow:0 10px 22px rgba(0,0,0,.45)}
 .sit-btn:active{transform:scale(.96)}
-#sitDev{left:31%;bottom:40vh}#sitEver{left:57%;bottom:40vh}
+#sitDev{left:27%;bottom:33vh}#sitEver{left:59%;bottom:33vh}
 #standBtn{left:50%;transform:translateX(-50%);bottom:12px}
 @media (orientation:landscape) and (max-height:520px){
   #sitDev,#sitEver{bottom:36vh;font-size:.8rem;min-height:44px}}
 @media (prefers-reduced-motion:reduce){.sit-btn{transition:none!important}}
 </style>
 <script>
-/* Sit buttons (Dev, Dec 14, 2026): tap -> avatar walks around furniture
-   (A* route) to the chair, then seated pose. Stand sends both to front. */
-(function sitButtons(){
-  function mk(id,label,left,fn){var b=document.createElement("button");
+/* Sit TOGGLE (Dev, Dec 14, 2026): tap sit -> avatar walks around
+   furniture (A* route) to the chair/couch, is placed ON the cushion in
+   the true seated pose and STAYS seated (sit-lock). Tap again -> stands
+   up in front of the seat, standing pose, free to walk. Persisted. */
+(function sitToggle(){
+  window.__sitLock={ever:false,dev:false};
+  var KEY="depthtopSitToggle", saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+  var CFG={
+    dev:{wrap:"devWander",chair:"chairL",front:"tea",go:"__devGo",btn:"sitDev",name:"Dev"},
+    ever:{wrap:"everWander",chair:"chairR",front:"tea",go:"__everGo",btn:"sitEver",name:"Ever"}};
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(
+    {dev:!!window.__sitLock.dev,ever:!!window.__sitLock.ever}));}catch(e){}}
+  function isSeated(k){var w=document.getElementById(CFG[k].wrap);
+    return !!(window.__sitLock[k]&&w&&w.classList.contains("sitting"));}
+  function paint(){
+    ["dev","ever"].forEach(function(k){
+      var b=document.getElementById(CFG[k].btn);if(!b)return;
+      var on=!!window.__sitLock[k];
+      b.textContent=on?("🧍 "+CFG[k].name+" stand"):("🪑 "+CFG[k].name+" sit");
+      b.setAttribute("aria-pressed",on?"true":"false");
+      b.setAttribute("aria-label",on?("Stand "+CFG[k].name+" up"):("Sit "+CFG[k].name+" on the chair"));});
+    var sb=document.getElementById("standBtn");
+    if(sb)sb.style.display=(window.__sitLock.dev||window.__sitLock.ever)?"":"none";}
+  function toggle(k){
+    var c=CFG[k];
+    if(window.__sitLock[k]){ /* toggle OFF: stand in front of seat */
+      window.__sitLock[k]=false;persist();paint();
+      if(window[c.go])window[c.go](c.front);
+    }else{ /* toggle ON: walk to seat, sit on cushion, stay */
+      window.__sitLock[k]=true;persist();paint();
+      if(window[c.go])window[c.go](c.chair);
+    }}
+  function mk(id,label,fn){var b=document.createElement("button");
     b.id=id;b.type="button";b.className="sit-btn";b.textContent=label;
-    b.setAttribute("aria-label",label);b.addEventListener("click",fn);
-    document.body.appendChild(b);return b;}
-  mk("sitDev","🪑 Dev sit",0,function(){if(window.__devGo)window.__devGo("chairL");});
-  mk("sitEver","🪑 Ever sit",0,function(){if(window.__everGo)window.__everGo("chairR");});
-  mk("standBtn","🧍 Stand up",0,function(){
-    if(window.__devGo)window.__devGo("tea");
-    if(window.__everGo)window.__everGo("tea");});
+    b.setAttribute("aria-label",label);b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",fn);document.body.appendChild(b);return b;}
+  mk("sitDev","🪑 Dev sit",function(){toggle("dev");});
+  mk("sitEver","🪑 Ever sit",function(){toggle("ever");});
+  mk("standBtn","🧍 Stand up",function(){
+    if(window.__sitLock.dev)toggle("dev");
+    if(window.__sitLock.ever)toggle("ever");});
+  var couch=document.getElementById("couch");
+  if(couch){couch.setAttribute("aria-label","Toggle Ever sitting on the couch");
+    couch.title="Tap: Ever sits on the couch / stands up";
+    couch.addEventListener("click",function(){toggle("ever");});}
+  /* restore persisted seated state after entrance settles */
+  if(saved.dev||saved.ever)setTimeout(function(){
+    ["dev","ever"].forEach(function(k){
+      if(saved[k]&&!window.__sitLock[k])toggle(k);});
+  },3400);
+  paint();setInterval(paint,1500);
+  window.__depthtopSitToggle={toggle:toggle,isSeated:isSeated,
+    state:function(){return{dev:isSeated("dev"),ever:isSeated("ever"),
+      lock:Object.assign({},window.__sitLock)};}};
+  if(new URLSearchParams(location.search).has("sitValidate"))setTimeout(function(){
+    var spots=[{id:"chairL",x:39,lift:62},{id:"chairR",x:61,lift:62},
+      {id:"fire",x:44,lift:10},{id:"workspace",x:28.5,lift:6},
+      {id:"bookshelf",x:82.5,lift:8},{id:"tea",x:56.5,lift:2},
+      {id:"radio",x:49.5,lift:0},{id:"cabinet",x:88,lift:2}];
+    var bad=window.__depthtopCollision?window.__depthtopCollision.validate(spots):["no-validator"];
+    document.body.dataset.sitValidate=bad.length?bad.join(";"):"0-intersections";
+    document.title="SITVALIDATE:"+document.body.dataset.sitValidate;},800);
+  /* QA hook: ?sitTest=both|dev|ever seats instantly via drop() */
+  var q=new URLSearchParams(location.search).get("sitTest");
+  if(q)setTimeout(function(){
+    if(q==="both"||q==="dev"){window.__sitLock.dev=true;
+      if(window.__devCtl)window.__devCtl.drop(39,true,62);}
+    if(q==="both"||q==="ever"){window.__sitLock.ever=true;
+      if(window.__everCtl)window.__everCtl.drop(61,true,62);}
+    paint();},600);
 })();
 </script>
 <script>
