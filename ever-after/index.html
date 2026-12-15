@@ -472,6 +472,13 @@
   .char .seated-img{display:none;width:112%;max-width:none;margin-left:-6%}
   .sitting .char .seated-img{display:block}
   .sitting .char .leg-img,.sitting .char .torso-img{display:none}
+  /* BUGFIX Dec 15 2026: #everWander img{display:block} (ID specificity) beat
+     .char .seated-img{display:none}, so the seated sprite always rendered
+     stacked with the standing body = duplicate floating characters. */
+  #everWander .char img.seated-img,#devWander .char img.seated-img{display:none}
+  #everWander.sitting .char img.seated-img,#devWander.sitting .char img.seated-img{display:block}
+  #everWander.sitting .char img.leg-img,#devWander.sitting .char img.leg-img,
+  #everWander.sitting .char img.torso-img,#devWander.sitting .char img.torso-img{display:none!important}
   .sitting .char{transform:translateY(1%) scale(.95);transform-origin:50% 100%}
   #devWander.sitting .char{transform:translateY(-5%) scale(.93)}
   .sitting .ever-body{transform:none}
