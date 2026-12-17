@@ -1,7 +1,7 @@
 {
- "version": "1.6.1",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.1.zip",
- "sha256": "77584d85da20ecd06bd99b5d90bf0d034b576dc6adc46b4b945c4aa0b467c9b1",
- "notes": "Voice + recognize + guests + 24/7 listening v1.6.1: Lily-like voice picker; Dev recognized by editable cues, greeted as doll; unknown guests greeted warmly, asked who they are, name remembered in local known-people list and greeted next time; always-listening persists after Wake across restarts, visible indicator, stop listening/Sleep turns off. No biometric templates, frames never stored.",
- "signature": "pHlUUUt4Mzv7adc3rwvPlbTY9N0M8aMDVWgEXT86ZoxreLu04CoBW0vBuf7Uh+aLd8UC2jx4ZTseydsmT6ddDg=="
+ "version": "1.6.2",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.2.zip",
+ "sha256": "0dc3a1dc580f4b9e1bf9fc3c7dda33db73a11c9646a6f5c2c7870d73b5545198",
+ "notes": "Only Ever voice v1.6.2: Lily-like natural adult woman voice everywhere (room, phone, Wake, greetings); alternate/robotic/male voices removed from picker and defaults; plus v1.6.1 guests, known people, 24/7 listening, Dev recognition.",
+ "signature": "tUrc42JECcbZovIjIXnsAPD/XvyFY2TCg9dKRl5opNxfbv4Cz9chz2mwgPZ9wiMS/9L5PbNR6Mf8W6lnvy7+DQ=="
 }
