@@ -1,0 +1,7 @@
+{
+ "version": "1.0.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.0.0.zip",
+ "sha256": "6665c676b993eb5678f6bd7834112a553ac318c7e0139425083533546ca78f1e",
+ "notes": "Self-update channel proof package (signed files only).",
+ "signature": "w7aQszN3kb1eU3WoA/XcmccMH4yViRTZk5J7pdyIloMvDwF9BCA6xFqb4VVIwtnDhBDRTHhyTFYai1lQqnNhDw=="
+}
