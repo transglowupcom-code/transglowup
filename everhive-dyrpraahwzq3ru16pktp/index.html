@@ -47,6 +47,11 @@ ol.steps{font-size:1.08rem}ol.steps li{margin:.55em 0}
 .note{color:var(--muted);font-size:.95rem}
 footer{text-align:center;color:var(--muted);font-style:italic;padding:20px}
 .sheet{width:100%;border-radius:22px;border:1px solid var(--line);margin-top:16px}
+.share{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.share p{margin:0 0 8px;font-family:system-ui,sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.08em;color:var(--honey2)}
+.share a{display:block;word-break:break-all;color:var(--honey2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;margin-bottom:10px}
+.share button{background:var(--honey2);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:system-ui,sans-serif;font-weight:700;cursor:pointer}
+.share button:focus-visible,.share a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -73,8 +78,10 @@ footer{text-align:center;color:var(--muted);font-style:italic;padding:20px}
 <section>
 <p class="num">02 · WATCH</p><h2>Everything, explained</h2>
 <div class="videos">
-<div><h3>The full explainer</h3><video controls preload="metadata" src="assets/explainer.mp4"></video></div>
-<div><h3>The infographic</h3><video controls preload="metadata" src="assets/infographic.mp4"></video></div>
+<div><h3>The full explainer</h3><video controls preload="metadata" src="assets/explainer.mp4"></video>
+<div class="share"><p>SHAREABLE LINK</p><a href="https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/explainer.mp4">https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/explainer.mp4</a><button type="button" data-copy="https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/explainer.mp4">Tap to copy link</button></div></div>
+<div><h3>The infographic</h3><video controls preload="metadata" src="assets/infographic.mp4"></video>
+<div class="share"><p>SHAREABLE LINK</p><a href="https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/infographic.mp4">https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/infographic.mp4</a><button type="button" data-copy="https://transglowup.com/everhive-dyrpraahwzq3ru16pktp/assets/infographic.mp4">Tap to copy link</button></div></div>
 </div>
 </section>
 
@@ -180,5 +187,16 @@ footer{text-align:center;color:var(--muted);font-style:italic;padding:20px}
 
 <footer>Everhive Archive · private link only · Happily Ever After, with bees 🐝</footer>
 </div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var url=btn.getAttribute('data-copy');
+    function done(){var old=btn.textContent;btn.textContent='Copied ✓';setTimeout(function(){btn.textContent=old;},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){fallback();});}
+    else{fallback();}
+    function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='Copy the link above';}document.body.removeChild(ta);}
+  });
+});
+</script>
 </body>
 </html>
