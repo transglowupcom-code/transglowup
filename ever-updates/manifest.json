@@ -1,7 +1,7 @@
 {
- "version": "1.9.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.9.0.zip",
- "sha256": "bd7a647fc96fc290fb6c876c3bd6eb7d12871a6aed5701306d9ccb54a00b3faf",
- "notes": "Body v1.9.0: vision describe (Hands screenshot + qwen3-vl, frame never stored), browser open/search/read public pages only (logged, no forms/logins/purchases), Downloads/Desktop file organizer (dry-run first, local-only apply, never overwrites, undo). Plus Aria+Piper voice, whisper ears, sleep consolidation, recognition, 24/7 listening, self-learning, 5s updates.",
- "signature": "FXwWpirypTxlBqMtWQ4ndqoK1IXCe1EpvD2MdHRVl5pYrDNIXW56kSRkBsUEjTsJ/hSg9r7HBCXNOxkyONzTAA=="
+ "version": "2.0.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.0.0.zip",
+ "sha256": "f392693c882da155a76e30347ae306dc1e1ba25a6e7ecfdcf5fe9234319121e6",
+ "notes": "Body v2.0.0: wake-word Ever (transcript detector, cooldown; openWakeWord NC models not shipped), clipboard local-only (pyperclip BSD-3 scout pattern, contents never logged), notifications + reminders (spoken, plyer MIT optional toast), CAD enrollment for Dev hive (pairing code local-only, hashed credential, allowlisted tasks, heartbeat/dispatch), GitHub scout list + clipboard_helper skill. Plus Aria+Piper voice, whisper, vision/browser/files, recognition, 5s updates.",
+ "signature": "m8TwsaNJ6RSMroiz0a1WOKvjUlJmMa5VdjQTcjhORJAULOz1sk0MKFPTVr9g9IChkj9Y94K9lQHHNjf8tTDvAA=="
 }
