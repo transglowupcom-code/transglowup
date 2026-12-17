@@ -1,7 +1,7 @@
 {
- "version": "1.8.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.8.0.zip",
- "sha256": "6f89d5694b074069f28e326f8c59fa9c1df711a5c6387d7d195719f0cc39755d",
- "notes": "Offline body v1.8.0: Piper offline neural voice fallback (amy, free model auto-download), faster-whisper local ears (audio deleted, never stored), sleep consolidation nightly 3am + local trigger. Plus Aria voice, recognition, 24/7 listening, self-learning, 5s updates.",
- "signature": "2xleLkxRrjf5j7j8kx8x7wfGSBRjpeVJR1TXGRJFo8P+jlhb2Gg90JhteEk5p1nTqqYA9sFOCLfo8j37ne+oAA=="
+ "version": "1.9.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.9.0.zip",
+ "sha256": "bd7a647fc96fc290fb6c876c3bd6eb7d12871a6aed5701306d9ccb54a00b3faf",
+ "notes": "Body v1.9.0: vision describe (Hands screenshot + qwen3-vl, frame never stored), browser open/search/read public pages only (logged, no forms/logins/purchases), Downloads/Desktop file organizer (dry-run first, local-only apply, never overwrites, undo). Plus Aria+Piper voice, whisper ears, sleep consolidation, recognition, 24/7 listening, self-learning, 5s updates.",
+ "signature": "FXwWpirypTxlBqMtWQ4ndqoK1IXCe1EpvD2MdHRVl5pYrDNIXW56kSRkBsUEjTsJ/hSg9r7HBCXNOxkyONzTAA=="
 }
