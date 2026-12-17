@@ -1,7 +1,7 @@
 {
- "version": "1.1.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.1.0.zip",
- "sha256": "3c79c6dc5b8ee48ee23cb4e64e6b4dabd0f8cd8968b4b6d5c9da7b6a24e50fc1",
- "notes": "Hands v1.1.0: mouse, keyboard, screenshot. OFF until Dev flips the hive toggle; every action logged.",
- "signature": "ZYv+8B197zSxzUu90IHBxdimLVcH1LSPfyVzNpgtwqpsxio9TtwWDvGUc1IQTkS0O30oR9/i8/FAFL35bU59Bw=="
+ "version": "1.2.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.2.0.zip",
+ "sha256": "9438f1cfae6e49b795635f1d2ac7c0cd49fdb697d7a1b671b2ce84b6d1c31ecf",
+ "notes": "Senses v1.2.0: eyes, ears, mouth (all OFF until Dev flips hive toggles; nothing recorded; generic descriptions, no face ID) + self-update polling every 5 minutes.",
+ "signature": "s1+vqXGA5TaUK1B9Ok02BeJHo0ODFKesibeN5wE6Ofn/6fc+947yyP+NH0G1ti6sFZoCOka+F6xJExF2Tb3yBg=="
 }
