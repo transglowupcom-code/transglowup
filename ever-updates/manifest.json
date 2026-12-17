@@ -1,7 +1,7 @@
 {
- "version": "1.6.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.0.zip",
- "sha256": "396310b7acdffc39d41cbf4df7f57229a715e0e627574ad08b0cc883d9a6f01e",
- "notes": "Voice + recognize Dev v1.6.0: Ever voice picks closest natural adult woman (Lily-like, rate/pitch warm, picker in Hive popup persisted); owner cues editable local-only, eyes description compared by local model, greets doll when Dev likely seen, generic greeting otherwise. No biometric templates, frames never stored.",
- "signature": "iTtVOpt1HxGwnCduYGjnb6M0lgB/Ri+wsvT6R7VEUZuASPEzDS0bIPKf82xZKPBERKjG5jvQZsBF7rMeoMSVDg=="
+ "version": "1.6.1",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.1.zip",
+ "sha256": "77584d85da20ecd06bd99b5d90bf0d034b576dc6adc46b4b945c4aa0b467c9b1",
+ "notes": "Voice + recognize + guests + 24/7 listening v1.6.1: Lily-like voice picker; Dev recognized by editable cues, greeted as doll; unknown guests greeted warmly, asked who they are, name remembered in local known-people list and greeted next time; always-listening persists after Wake across restarts, visible indicator, stop listening/Sleep turns off. No biometric templates, frames never stored.",
+ "signature": "pHlUUUt4Mzv7adc3rwvPlbTY9N0M8aMDVWgEXT86ZoxreLu04CoBW0vBuf7Uh+aLd8UC2jx4ZTseydsmT6ddDg=="
 }
