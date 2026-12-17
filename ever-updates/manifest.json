@@ -1,7 +1,7 @@
 {
- "version": "1.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.4.0.zip",
- "sha256": "394f31dafc755753fe13a111b1a97b1587e5c242a2eca74b31eb00ac0eb62e2f",
- "notes": "Real memory v1.4.0: persistent local memory on this PC only, chat auto-remembers, keyword recall in chat, Hive popup search, forget/export local-only, Dev-editable seed file. 5-minute signed polling kept.",
- "signature": "VTqxDaP1l0MH9AzPnnLAur8duET5AaXI3eSRUJdypiuWFg9XJQdAeUGSOrgoKcdlbWsd13/YR32CJErkdXpOAw=="
+ "version": "1.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.5.0.zip",
+ "sha256": "ac594d73c941ed18908f7d9b450660a965b8ae5854a9aa66b2572cef42d6e9c0",
+ "notes": "Skills v1.5.0: Ever makes and runs her own tools in data/skills (note_taker + day_summary starters); create/run token-gated, Dev switch local-only, subprocess timeout + capped output, logged.",
+ "signature": "EJJQBqNMunb2z0ds+uXpyowylPLQzrOBucPid3PZkt51Mky4+xryFFOeZQMt/FXuGAsOVUd9MoiDSxm2ewseDw=="
 }
