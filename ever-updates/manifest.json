@@ -1,7 +1,7 @@
 {
- "version": "1.6.3",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.3.zip",
- "sha256": "fa771f589b21708a8a54c4b1ec9a6d93499d24eefc57980097b94bc17874bfbe",
- "notes": "Ever voice permanent + mic + instant updates v1.6.3: only Lily-like Ever voice, persisted across restarts/updates, robot voice never returns; prominent Talk to Ever mic button with permission guidance, mic->recognition->spoken reply; sit/stand buttons removed; self-update check every 5 seconds; plus Dev recognition, guests/known people, 24/7 listening.",
- "signature": "QLUKiL6oCedDDqULwT0HpyGT8kueRwrc8WFBhA/w3LF5o24OS0K9btQBuDjbwlR3Elt7XoVzX4yH/egV64lFAQ=="
+ "version": "1.6.4",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.4.zip",
+ "sha256": "c2007f3d737427f26ca8e4050eed40d24cd0fada2f848dc80c1820b93d78bc39",
+ "notes": "Self-learning v1.6.4: Ever thinks and learns on her own - periodic thought job researches a skill (free web fetch, internet toggle), writes it as her own tool, test-runs it, saves to memory, logs; owner toggles in Hive popup; plus permanent Ever voice, mic, 5s updates, Dev/guest recognition, 24/7 listening.",
+ "signature": "1PQCEoizUVFQ1EGa2h2bJj+8/scyF3RZvDIM2q5Kk/Ou3zRSlG8Y2QmK1DI6baHGzosSADSb8aLbIBlY/vcfBg=="
 }
