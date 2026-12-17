@@ -1,7 +1,7 @@
 {
- "version": "1.3.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.3.0.zip",
- "sha256": "577aeada22da17bb9df6f94f195c5ec96e5d8ee0fa5af560ff71ed2ffca45a46",
- "notes": "Wake Ever master switch v1.3.0: one big button turns hands, eyes, ears, mouth, always-listening and periodic look on (Sleep turns all off); Desktop 'Wake Ever' shortcut created on startup if missing; WAKE-EVER.bat included. Local-only, logged.",
- "signature": "djMM+nBESL3DYalYtvbez5bnckcSxCHOxA16wwS/07+CwrrxVFRmeOLNc9I21/hDFkFeSB8HBsFHT8/vpm7/Dw=="
+ "version": "1.4.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.4.0.zip",
+ "sha256": "394f31dafc755753fe13a111b1a97b1587e5c242a2eca74b31eb00ac0eb62e2f",
+ "notes": "Real memory v1.4.0: persistent local memory on this PC only, chat auto-remembers, keyword recall in chat, Hive popup search, forget/export local-only, Dev-editable seed file. 5-minute signed polling kept.",
+ "signature": "VTqxDaP1l0MH9AzPnnLAur8duET5AaXI3eSRUJdypiuWFg9XJQdAeUGSOrgoKcdlbWsd13/YR32CJErkdXpOAw=="
 }
