@@ -1,7 +1,7 @@
 {
- "version": "1.6.4",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.4.zip",
- "sha256": "c2007f3d737427f26ca8e4050eed40d24cd0fada2f848dc80c1820b93d78bc39",
- "notes": "Self-learning v1.6.4: Ever thinks and learns on her own - periodic thought job researches a skill (free web fetch, internet toggle), writes it as her own tool, test-runs it, saves to memory, logs; owner toggles in Hive popup; plus permanent Ever voice, mic, 5s updates, Dev/guest recognition, 24/7 listening.",
- "signature": "1PQCEoizUVFQ1EGa2h2bJj+8/scyF3RZvDIM2q5Kk/Ou3zRSlG8Y2QmK1DI6baHGzosSADSb8aLbIBlY/vcfBg=="
+ "version": "1.7.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.7.0.zip",
+ "sha256": "a43ea77167bf761603d212d7fcce03b1250488a5299874729b4e8cd369bb116b",
+ "notes": "Voice fixed properly v1.7.0: server-side neural Aria voice (free edge-tts auto-install, +5%, cached mp3, browser female-only fallback, never robot), spoken+visible Got it doll command ack, persistent scrollable chat history with local clear. Plus recognition, 24/7 listening, self-learning, 5s updates.",
+ "signature": "n85g1k3T2WVGyBpmDcTOX3SyV6Vs/a5S95kHzDI61j5l3IBPPY4S6OL/XGvpWacNgaEjisM0qwuu7s9LQMlGDw=="
 }
