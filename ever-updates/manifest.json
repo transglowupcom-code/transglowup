@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.0.0.zip",
- "sha256": "6665c676b993eb5678f6bd7834112a553ac318c7e0139425083533546ca78f1e",
- "notes": "Self-update channel proof package (signed files only).",
- "signature": "w7aQszN3kb1eU3WoA/XcmccMH4yViRTZk5J7pdyIloMvDwF9BCA6xFqb4VVIwtnDhBDRTHhyTFYai1lQqnNhDw=="
+ "version": "1.1.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.1.0.zip",
+ "sha256": "3c79c6dc5b8ee48ee23cb4e64e6b4dabd0f8cd8968b4b6d5c9da7b6a24e50fc1",
+ "notes": "Hands v1.1.0: mouse, keyboard, screenshot. OFF until Dev flips the hive toggle; every action logged.",
+ "signature": "ZYv+8B197zSxzUu90IHBxdimLVcH1LSPfyVzNpgtwqpsxio9TtwWDvGUc1IQTkS0O30oR9/i8/FAFL35bU59Bw=="
 }
