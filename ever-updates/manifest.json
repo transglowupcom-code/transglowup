@@ -1,7 +1,7 @@
 {
- "version": "1.5.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.5.0.zip",
- "sha256": "ac594d73c941ed18908f7d9b450660a965b8ae5854a9aa66b2572cef42d6e9c0",
- "notes": "Skills v1.5.0: Ever makes and runs her own tools in data/skills (note_taker + day_summary starters); create/run token-gated, Dev switch local-only, subprocess timeout + capped output, logged.",
- "signature": "EJJQBqNMunb2z0ds+uXpyowylPLQzrOBucPid3PZkt51Mky4+xryFFOeZQMt/FXuGAsOVUd9MoiDSxm2ewseDw=="
+ "version": "1.6.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-1.6.0.zip",
+ "sha256": "396310b7acdffc39d41cbf4df7f57229a715e0e627574ad08b0cc883d9a6f01e",
+ "notes": "Voice + recognize Dev v1.6.0: Ever voice picks closest natural adult woman (Lily-like, rate/pitch warm, picker in Hive popup persisted); owner cues editable local-only, eyes description compared by local model, greets doll when Dev likely seen, generic greeting otherwise. No biometric templates, frames never stored.",
+ "signature": "iTtVOpt1HxGwnCduYGjnb6M0lgB/Ri+wsvT6R7VEUZuASPEzDS0bIPKf82xZKPBERKjG5jvQZsBF7rMeoMSVDg=="
 }
