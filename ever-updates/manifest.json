@@ -1,7 +1,7 @@
 {
- "version": "7.7.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.7.0.zip",
- "sha256": "e98be6721a7a6431b52efb2221b4b0c7538fa4228e46efa8340d30a21e913b75",
- "notes": "Microphone toggle + all senses on open (Dev Dec 18): one microphone toggle in chat box (ON listening/OFF, aria-pressed), eyes/ears/mouth/always-listening/monitor auto-enable when room opens with browser camera+mic permission prompts, toggles after open respected, hands stay Dev Wake tap. Sit/stand bubbles removed totally. Dev avatar still removed, only Ever. Lean LZMA. Dev edition.",
- "signature": "PTXnQ8EzJOlIxRFugStw/yy8c8mLGDvCLZuqzAHHea7ATR7LO2mcJ+lZqL9jz0zYA43y3Zkre9T98hp2dZIYCA=="
+ "version": "7.8.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.8.0.zip",
+ "sha256": "9af7508531253a5b7996c471494fe823d8e46f3f6c37331328b36bd3bd01a49e",
+ "notes": "Clean room build (Dec 18): completely new tidy UI served directly - chat + microphone toggle + senses auto-on at open + Finished Projects cabinet + corkboard + controls, no clutter. Real model replies only, scripted responses removed (no acks/greetings/fallback lines; model down = plain error). Owner character/companion removed entirely, no sit/stand. Dedicated Wake Up Ever desktop shortcut created by one-click installer and hive startup. Lean LZMA.",
+ "signature": "OupoevblSzf1fTQIXxDZxuYRFrlEHxpz+D2ytziA/+frMK2TGI3c5n0IpkQr5woSjvfEqJxnC7Oy9cqYyXRpCQ=="
 }
