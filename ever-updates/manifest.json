@@ -1,7 +1,7 @@
 {
- "version": "7.6.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.6.0.zip",
- "sha256": "3df09cd8fa9128c043574ab89346f6ee0c78aaa402d28704447133df60a871f7",
- "notes": "Finished Projects filing cabinet (Dev Dec 18): labeled cabinet in room, 30 completed projects filed by category, clickable drawers/items with details, /api/finished-projects endpoint, corkboard points to cabinet for finished work. Dev avatar still removed, only Ever. Lean LZMA. Dev edition.",
- "signature": "nqQWntNzKuDH+4zLrfGGkUj44VR7EWA5mhUfBGW035GS1IFI6v0tVAIaXxDmbV14eeUz0m3sViNlUyzv0jJ8AA=="
+ "version": "7.7.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.7.0.zip",
+ "sha256": "e98be6721a7a6431b52efb2221b4b0c7538fa4228e46efa8340d30a21e913b75",
+ "notes": "Microphone toggle + all senses on open (Dev Dec 18): one microphone toggle in chat box (ON listening/OFF, aria-pressed), eyes/ears/mouth/always-listening/monitor auto-enable when room opens with browser camera+mic permission prompts, toggles after open respected, hands stay Dev Wake tap. Sit/stand bubbles removed totally. Dev avatar still removed, only Ever. Lean LZMA. Dev edition.",
+ "signature": "PTXnQ8EzJOlIxRFugStw/yy8c8mLGDvCLZuqzAHHea7ATR7LO2mcJ+lZqL9jz0zYA43y3Zkre9T98hp2dZIYCA=="
 }
