@@ -1,7 +1,7 @@
 {
- "version": "3.9.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.9.0.zip",
- "sha256": "c21ae841aed3c78af737a62022d820525867d0fd3da1253372f65611de488c7f",
- "notes": "Focus deeper: pair drills, KPI dashboard, paper backtest simulated only, brainstorm scoring, speech shadowing, security audit, HA LAN scenes owner-toggle, campaign tracker, Gantt, grant alerts, networking speak. Dev edition.",
- "signature": "A5r5sQ7Zd1ymE9DOzPwkPs+zVAryyOPE5aIbRMxkQK5TkyfjDFrAHcIm3kYgi5jShs6UcxnkHzCiSZ+9xF1TCA=="
+ "version": "4.0.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.0.0.zip",
+ "sha256": "b9ed751efad12ee98099f3307780d44b088eb5d3049ece35694e8d10cf10a488",
+ "notes": "List 17 focus deeper still: code sandbox test-runner/kata ladder, KPI trend/invoice aging/pricing, paper compare+walk-forward simulated only, idea tournament/7-day prototype, speech ladder/fillers, phishing drill, HA entities/schedule LAN, receipts packet/history quiz, Gantt dependencies/grant outline/draft queue. Dev edition.",
+ "signature": "AAun5iZv/oAcEp7v1QqnPjYaQF34caG/KJr1LOUmovP0MP5CPnn8JdWDiPqYUQdOb4cuTSoyNA4L05tqWKkCDw=="
 }
