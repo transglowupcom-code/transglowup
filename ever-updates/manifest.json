@@ -1,7 +1,7 @@
 {
- "version": "3.6.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.6.0.zip",
- "sha256": "229a327a579ca4a59d9bb7fc4ff2551e861c52e2603e6e4ea96890dafc1e5a2b",
- "notes": "List 14: PB printable page + streak leaderboard, cover preview sheet + packet page-count footer, 30-day verdict chart + best grounded day, week-over-week watch delta. Dev edition.",
- "signature": "P5HtUEG9uM1HkA6LpjeLUcC295c8sKvl7JQuWgB+6w3tlmm7MiJWWC/V/hCX2A9TZu7NbPJx0TQnWMTwQkAmDg=="
+ "version": "3.7.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.7.0.zip",
+ "sha256": "9b46f23e902d0f93ddaf1263995fe6f3ca1dcac1ca5f3343f2a078baf1a1abee",
+ "notes": "List 15: leaderboard printable + PB history by date, cover pick persists + contents footer, best-day replay + grounded streak, WoW by kind spoken + quietest week. Dev edition.",
+ "signature": "MsM198AEJElDpVMjfNS//tNX3oV4p64fWWkr7FjIbX93bJr4hGCjWN6VV82mDGDck+GKIBw258e72d3u83VeBw=="
 }
