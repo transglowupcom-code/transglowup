@@ -1,7 +1,7 @@
 {
- "version": "2.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.4.0.zip",
- "sha256": "d62a5cc5bc6a56b5602971a7e8ae6494691ed0545ec692b8eae521ca9462c33a",
- "notes": "24/7 monitor+awareness plus GitHub license-clean abilities: MediaPipe presence/gaze/expression, lip-sync avatar, WebRTC local signaling, screen-share describe, automation/control (apps/windows/workflows/schedules/smart-home-local, owner toggle, local-only, logged). NC rejected.",
- "signature": "HgGqmcO0zUaWrDM03LZfiLkFOsmnCwgPvYYMc3uvX7qDROIVikxj7rGUGJ+v2eJQ0wrh6NidsWhRHv+SKmTjAQ=="
+ "version": "2.4.1",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.4.1.zip",
+ "sha256": "4c279a6cc956f55d1686fb00e60fef12b8bb6d12402870277af1c4712ba22ee7",
+ "notes": "Voice fix: AriaNeural neural ONLY, browser speechSynthesis fallback killed (wrong-voice bug), stale edge-tts self-heal upgrade+subprocess retry, autoplay queue-to-tap, lip-sync suspended-context guard. Hive buttons clickable: popup z-index above Hive button, decorative overlays click-through, card buttons pointer-events auto. Dev edition.",
+ "signature": "5uvPyFK17Z7VHeHNGBcZ6IZf6jJF+dlYG2e7nUkRy+5YYOg4FZsOq52sebOmDk6mlr9gG6tBizECxCs9Ksk3Ag=="
 }
