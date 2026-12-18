@@ -1,7 +1,7 @@
 {
- "version": "2.8.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.8.0.zip",
- "sha256": "d8aef508d141da3cdaf9fbdeda8627bef21caadd32289d386b98d8889e0461f9",
- "notes": "List 6: plant/dog watch (generic scene words, gentle nudges, cooldown, no frames/ID), sign-language basics (/sign ASL fingerspelling display + practice), CAD tone kind (bees play real sine tones on phone speakers; orchestra queues tone tasks, re-pair old bees). Dev edition.",
- "signature": "TG+EPdqc+EP3kHkJ3SpqUCRDxp/Dq9Z3Mh1LcEuN92G5l09/72+2oTtUK9Kug64B+B/7NDJcr+rVl1EEY9zbBA=="
+ "version": "2.9.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.9.0.zip",
+ "sha256": "4d1fe6e2409e770db4563139170347bebd8232400136143a22590eaec6781bbf",
+ "notes": "List 7: sign recognition scaffold (landmarks only, honest subset), Larva pen-pals local signed letters file relay, screen pair-programmer confirm-per-action, watch auto-wiring (camera looks feed plant/dog watch, spoken nudges) + wires v2.8 module that shipped unwired. Dev edition.",
+ "signature": "JN+0jg8asNK9jq/Cvcg6JcXtlaacrfbdzgh2W/j/mB4s7XORGRTf8A/0xqfhHPRfHwpuDBasvDZBzMjo+iPjDg=="
 }
