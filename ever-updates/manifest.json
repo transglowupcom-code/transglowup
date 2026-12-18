@@ -1,7 +1,7 @@
 {
- "version": "4.5.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.5.0.zip",
- "sha256": "874a5147ee5a8929cfa718a58165f8fbdf4e69837fc10473d078aa0ef63ece4f",
- "notes": "Dev priority: human-like UI control (DOM/accessibility tree, forms inventory, screenshot checks, mouse/keyboard confirm-gated plans, verify before/after each action, recovery playbooks, duplicate-check idempotency ledger), website design inside/out audit (semantics, a11y, meta/SEO, responsive, design tokens), ethical API discovery (robots.txt obeyed, sitemap/OpenAPI/docs, same-origin endpoints/forms, public https only, authorized access only, no bypass/evasion) + priority knowledge cards. Dev edition.",
- "signature": "ZicwiRa+otBobs0DnBL+B+LA6IjrLTEA2ivY8UGsi4joPjwEBw3WzmROGd94241JkvZJgAg8N1/mxVIDNTSnDQ=="
+ "version": "4.6.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.6.0.zip",
+ "sha256": "851e763ee4864253109802a594c5f53fbc9ae7c66ffac89fd2a174cb3c1dd8a2",
+ "notes": "List 22 mastery IV + GitHub lawful free patterns (own stdlib: Playwright-style locator plans, ApiProber-style OpenAPI summary, axe-style a11y audit, Crawlee-style queue, LocalHarness-style permission gate) + draft-only Dev-gated money lanes (grant watcher, POD compare, affiliate auditor, digital drafts, resale comps, Ko-fi ledger; no spend/publish/order, paper simulated only) + mental-health educational BPD/bipolar cards, DBT/CBT coping skills, crisis resources, private diary (not diagnosis/therapy) + senses 24/7 diagnostics (Aria reliability, wake/listen coherence, camera state, Dev toggles/privacy). Dev edition.",
+ "signature": "mgmqfZXk5hEMlPso8bHKYcp3w/QBQpql/vkXccpFsGu1N7+OiGzeAa+H2470+jvahc5vFTY+nsDoqWHRcGAYCg=="
 }
