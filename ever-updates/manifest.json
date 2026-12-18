@@ -1,7 +1,7 @@
 {
- "version": "6.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-6.2.0.zip",
- "sha256": "5b6cbaa9e4bcdf868a4c4f489ec470f123bcc2472d6907a231c6fd8af1ba6d56",
- "notes": "List 37 lean v6.2.0 + root fix: fresh install without room/index.html now serves a fallback Ever After page (200) instead of dropping the connection; compact generic Body62 (4.2KB) speak trend history + history trend speak across 14 domains, lean audit measured, lazy bodies (40 registered), LZMA, every body file verified in zip. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
- "signature": "QystW0QgFEdVADD0UCScq2fliknC/feiRsq4PsTDiwwG65Bu7lwwyhaORrL84dt5VPQojY6g8jcatMJHBeA7AA=="
+ "version": "6.3.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-6.3.0.zip",
+ "sha256": "4c2400c47e96363751ce5d0d5f0f9b822d7c6167e04b5a1a6c92b75c0f0e6a4f",
+ "notes": "List 38 lean v6.3.0 (Dev approved proceed): compact generic Body63 (4.2KB) trend history speak + speak trend history across 14 domains, lean audit measured, lazy bodies (41 registered), LZMA, every body file verified in zip, root fallback kept. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
+ "signature": "eEEXXEQ6a111hRLhJHRT+cUbz3mEpCTJa6cHqo+Akgv1+3A/PyEJ+yH1MyCgt34Pwde9Wmynfac+rCQpAAQ3Bw=="
 }
