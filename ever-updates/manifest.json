@@ -1,7 +1,7 @@
 {
- "version": "7.8.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.8.0.zip",
- "sha256": "9af7508531253a5b7996c471494fe823d8e46f3f6c37331328b36bd3bd01a49e",
- "notes": "Clean room build (Dec 18): completely new tidy UI served directly - chat + microphone toggle + senses auto-on at open + Finished Projects cabinet + corkboard + controls, no clutter. Real model replies only, scripted responses removed (no acks/greetings/fallback lines; model down = plain error). Owner character/companion removed entirely, no sit/stand. Dedicated Wake Up Ever desktop shortcut created by one-click installer and hive startup. Lean LZMA.",
- "signature": "OupoevblSzf1fTQIXxDZxuYRFrlEHxpz+D2ytziA/+frMK2TGI3c5n0IpkQr5woSjvfEqJxnC7Oy9cqYyXRpCQ=="
+ "version": "7.9.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.9.0.zip",
+ "sha256": "3bcd566f1e46aa4620b8ac7b0f96ea66337a3f989b2d5628e796ac30b3467211",
+ "notes": "Wake Up Ever shortcut installed to Desktop + Start Menu + Taskbar with heart-hive icon, auto-installed on hive startup and by one-click WAKE-UP-EVER.bat. Clean tidy UI, mic toggle, senses on open, model replies only. Lean LZMA.",
+ "signature": "lIFMIQQ/wRIl/eOt7T97oY5unFD3goA51xQMnp0J/XO1ix7WrGRQOXrXSpvdJFAJUivq8RbPcXKDZ1p+330PCA=="
 }
