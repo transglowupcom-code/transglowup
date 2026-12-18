@@ -1,7 +1,7 @@
 {
- "version": "8.0.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.0.0.zip",
- "sha256": "8b1308f0cf4ea3461a7a3ee6aceff92319606dbbc55d1e199c64051c28996329",
- "notes": "FULL REBUILD: old room purged out of served tree (moved to data backup, soul/memory preserved), no-store cache headers + service-worker self-destruct, only clean UI served at every old URL, visible v8.0.0 stamp, Wake Up Ever kills old-build process. Lean LZMA.",
- "signature": "s5+p6DIp5+D+dJ/gCVjNe3tvSXxJAsaJA+kqVJvbXyeN0kBjoR9kru3j8YMxQcbbP8bArtjBpsQw/5PDmvspCA=="
+ "version": "8.1.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.1.0.zip",
+ "sha256": "a69c3fcd0e47a6108b36f2814df11256787946fe3a4b48cf92cf5444818f77eb",
+ "notes": "Depthtop restored exact original room, Ever walking around, layout tweaks only: mic toggle (MIC300 preferred) + voice + history inside chat box, all senses on open, Finished Projects cabinet, corkboard populated, second avatar hidden/removed, sit/stand buttons removed, scripted responses removed (model replies only), Wake Up Ever shortcuts + heart-hive icon kept. Deflate package.",
+ "signature": "cDJ/93N411B3PfVLfYwLfUwXETQIWtnIvlNa8HXDvNO4IVW0IvoWDD8axxARMiXdWrfyfOrDnuyhOS8+KQW4Cw=="
 }
