@@ -1,7 +1,7 @@
 {
- "version": "2.1.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.1.0.zip",
- "sha256": "65edc41296835f949fd1135f3d0b42b3de18c9fc34f89b1922a5a33a5da4000d",
- "notes": "Body v2.1.0: LoRA prep (dataset from soul/memory/chat, QLoRA dry-run script, training waits Dev+GPU), video presence room (/presence camera preview, talk loop, look, frames never stored), blog/agency earning private drafts + ledger (major/money to Dev, nothing published), own wake-model prep (local samples Dev records, openWakeWord code plan, no NC weights). Plus all v2.0 body.",
- "signature": "l1ASctVb4SF3tS/Kcodwbc+JwKn9S0d0c3/tkljLsy70TNHPOAGBbQgcIGmpaM2+NIs7Us+uKnH/dU3VmdyeCg=="
+ "version": "2.2.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.2.0.zip",
+ "sha256": "5b8bd50d6e474eadcbbab7dafc3e5ef337619781e9805e94b1244069313e2057",
+ "notes": "Hive button back: big golden beehive icon top-right opens hive popup; fixed room script breakage that hid it. Plus all v2.1 body.",
+ "signature": "z/Ax3B+T8tCeXE+PGYsQoXiz6LEew16pVA/fa4xmog0lbnYYc+I3+xkI2S/ErFI8qP/l7pVX3MzCh8aScSHFAw=="
 }
