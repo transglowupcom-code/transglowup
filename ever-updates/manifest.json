@@ -1,7 +1,7 @@
 {
- "version": "2.6.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.6.0.zip",
- "sha256": "0698365ecaef1a8a49b15b9a59b1e77f88a2be5bd4cc2bdcd16cd5857fb2df54",
- "notes": "List 4: room weather (Open-Meteo free Burnet default, rain/snow/cloud/sun overlay + private mood tint), voice-to-workflow (spoken routine preview/save/replay allowlisted steps), local RAG library (TF-IDF over her own files/memory, cited extractive answers, secrets excluded, nothing leaves PC). Dev edition.",
- "signature": "Lv1zuCluCGy8o/SfOFb5O8xdtrrEfYp4diLD1qkoQhG5Fuc+imrUhyNGyrjn2XT4eKKe7K5jhF+G1Acj646CDg=="
+ "version": "2.7.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.7.0.zip",
+ "sha256": "f8d8a52ec3a5abef774f673918820bd2edb26669a736673a87b1785bc9c65d65",
+ "notes": "List 5: bee CAD orchestra (room WebAudio + tone echo tasks to online bees), memory palace /palace filing-cabinet jars, energy saver (idle detect, local-only Ollama unload, CAD offload advice), emotion-aware pacing (generic scores/text -> speech rate + break offer, never diagnoses). Dev edition.",
+ "signature": "PWuhNsii37kZfXnTTNHJ+so6kofTXXjfECb0n+ScFzCXUeFPdK4cCQeYMi/foL2kjNxV6AEzx+nFGdkz2qLLBw=="
 }
