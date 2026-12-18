@@ -1,7 +1,7 @@
 {
- "version": "8.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.2.0.zip",
- "sha256": "6f15ebb9f1f22f84c286e13df97b235d67ae7c5689291a1e865e0f7cebe3f27c",
- "notes": "Ever avatar fixed: ever-seated.webp restored to package (missing in v8.1, sitting Ever was invisible), visible-avatar CSS guard, seated image fallback to ever.webp, apple-touch/icon assets included. Depthtop room, MIC300 mic toggle, senses on open, cabinet, corkboard kept. Deflate package.",
- "signature": "ZZnxUXh8JcI0qU71whqtR23EZqd/+xd9Q5rvrNVm8hRa2KJ9cnwEJx397+iewSOQV7idwepOeGrkW8gGVnCNAA=="
+ "version": "8.3.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.3.0.zip",
+ "sha256": "793060bbb2b5072a9f0cbff69e07f90d5cfdcb6232ac3616c22f1e680799be9d",
+ "notes": "Normal chat box: conversation history + text input + Send, microphone toggle, microphone selection dropdown (MIC300 default/preferred, choice remembered), Ever replies audibly by default unless muted (mute remembered). Avatar seated fix kept. Deflate package.",
+ "signature": "m4rSC1xAtTGUQX+/+g+B6uVJ7/2S6v3ekqHEPGPSujPsUb5syxHbsf50BmZSXPAY2hgUkVpW140Mld173LwFBg=="
 }
