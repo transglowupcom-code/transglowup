@@ -1,7 +1,7 @@
 {
- "version": "8.5.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.5.0.zip",
- "sha256": "9ac863096ecb39837f2ebac6398dfe626416694b567736d81a6b67c0fbedb794",
- "notes": "All toggles fixed: mic/voice/eyes/ears/always/monitor/hands/wake/sleep one handler, optimistic labels, rollback on error, user-off sticks, MIC300 selection restart, drag never swallows control clicks. Depthtop room kept. Deflate package.",
- "signature": "UBn7vRU9KME6SRNVWHgUnCeRakvTb7jSz/QGmXOteZijbwFBJLdVEC4TbH6Y+23K6O5OU6Lo0c1SbiURba6hCA=="
+ "version": "8.6.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.6.0.zip",
+ "sha256": "fa0e6dfb6f88676ed9f4ec3e594c9fd0a8175235f206acb1f7fca2c48ade4064",
+ "notes": "List 49 focus drill-down: per-domain drill plan, level, focus score, weakest-domain next drill across 14 focus domains (paper simulated only, money owner-gated draft-only, educational only, authorized only, HA switches nothing, crisis resources). Depthtop room preserved, toggles/chat/MIC300 kept. Deflate package.",
+ "signature": "5v9CXdL0gJ2VCoW3G+xBANYUV7xl2C9IdGEZ2yZkd/MwLWgJHTJ4JTzDZ6IJvzox5QRhrsO6jETaxqcxf850Cg=="
 }
