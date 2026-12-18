@@ -1,7 +1,7 @@
 {
- "version": "5.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-5.2.0.zip",
- "sha256": "e0a91205ae3b876b046ea7f789639526ec14d800409ca6aa5f8bf661ab0fe521",
- "notes": "List 28 mastery X + patterns/money/mind/senses deeper still: kata history trend speak+trend history speak, business speak history trend+trend speak history (private), paper history speak trend+speak history trend (simulated only), brainstorm history trend speak+trend history speak (private), speech trend history speak+speak trend history, security history speak trend+trend history speak, HA speak history trend+history trend speak (switches nothing), activism history speak trend+trend history speak (private), plan speak history trend+trend speak history (private), knowledge history trend speak+speak history trend (educational only), GitHub history trend speak+speak history trend+trend history speak (authorized only), draft-only Dev-gated money history trend speak+speak history trend+trend history speak (no spend/publish/order/submit), mental-health history trend speak+speak history trend (private, educational, not diagnosis/therapy, crisis resources), senses history trend speak+trend history speak (Dev toggles/privacy). Dev edition.",
- "signature": "7imvvFmyGWoqls43uUKTj9GjG2RGDR4YRkPcnZSSaPQaK2Kh0sDHbuv/PraYdJf3PzVw/7MPkBTJgjjoMsodCw=="
+ "version": "5.4.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-5.4.0.zip",
+ "sha256": "23bfc0db60d05d5c792ed115636d05dcf1130a09f22b50469ad24bbfc89500e1",
+ "notes": "Lean recompile v5.4.0 (List 29 included, all features kept): lazy-loaded bodies (32 registered, load on first use), minified sources, LZMA package, dead weight pruned. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
+ "signature": "K7Th+lWBM8tlMjrSU8vh3Fr2p2O09XvE8AJsyfl14VyF9ddE4eAfGzSMxwNxZlnTrAvC+ldGXYJwVLYr868FCA=="
 }
