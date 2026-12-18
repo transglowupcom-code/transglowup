@@ -1,7 +1,7 @@
 {
- "version": "3.1.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.1.0.zip",
- "sha256": "d658edecf196bbec4aa6ed26b91525f6851401f790968cf6548aac680ed94cf8",
- "notes": "List 9: sign quiz voice mode + word quiz (Aria prompts, spoken score), printable pen-pal letter + stamp sheet, pair screenshot region crop describe + coordinate grounding check (Dev confirm unchanged), watch weekly summary + quiet-hours nudge batching into morning. Dev edition.",
- "signature": "ZXKjL6lSm6ox4ylimCKuB+VMue/zgWMIWyzlc3B1K4gB0F1m+prZWLpZKDIS/Om5ePqNoBYHrvcH8+O6UuNgCw=="
+ "version": "3.2.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.2.0.zip",
+ "sha256": "98b6d7c88d9de5b95843b925a717faafb6ca679ed1c1fbfcdf2d4f1fa04e39a1",
+ "notes": "List 10: timed sign quiz (letter/word/drill, personal bests, missed-letter drill), pen-pal envelope + address labels + archive search, pair grounding history + auto-crop before confirm (Dev confirm unchanged), watch wake speak + weekly trend chart. Dev edition.",
+ "signature": "rX+jFn2wYIRiD3/u//EnR23pP42NbGsg+10nH5jeSyxsdfO9tC85JLO2YZAnmheAD2BTa0aLMw9KOW1bcmSlDQ=="
 }
