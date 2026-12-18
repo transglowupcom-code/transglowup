@@ -1,7 +1,7 @@
 {
- "version": "4.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.2.0.zip",
- "sha256": "e0a8d4a046cf5d3d08996d925bfe38d71c74af2a01d2ebb9f93598771c17c90e",
- "notes": "List 19 focus + knowledge deeper: kata streak calendar + hint-use tracking, forecast-vs-actual + reminder sent-log (Dev marks), paper drift alerts simulated only, decision review dates + outcome log, filler-word trend, migration badge + scam streak, HA favorites quick-speak + schedule conflict check (speak only), quiz mastery by topic + receipts packet cover, slack report + grant budget-vs-actual + draft-queue aging, knowledge quiz per domain + learned review deck (educational general info, not advice/diagnosis, no drug synthesis). Dev edition.",
- "signature": "/94xy9RBc5GGv4mIUNkH7QnYHMQ5h6108IAx+PR4o92T4I7HIv4jJOxXRd+xFhp+4DID8eVHCa6pn4GW9PQUCQ=="
+ "version": "4.3.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.3.0.zip",
+ "sha256": "d9c0f7b89f61e845732f6bc62e17ad07883a14c5895d76fd2569c6a0c6d8486b",
+ "notes": "List 20 focus + knowledge mastery II: kata heatmap SVG + hint-free badge, forecast accuracy trend + reminder timing (private), paper drift history + rebalance preview simulated only, decision review-due speak + outcome patterns, filler goal + top-filler drill, badge card + scam mastery by type, HA conflict suggestion speak-only + favorites order, mastery certificate + combined packet print, slack speak + grant variance alerts + stale draft nudge (private), mixed knowledge quiz + spaced repetition (educational general info, not advice/diagnosis, no drug synthesis). Dev edition.",
+ "signature": "Lq6rK+d0oDyc4XfJ3c5Mtz46mO3TDxcDGLXc0DzycRvtfJndjD6SJ9kxMOZtWvg6thuQzdLwrDugX7/bwM3FAg=="
 }
