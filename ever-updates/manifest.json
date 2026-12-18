@@ -1,7 +1,7 @@
 {
- "version": "5.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-5.4.0.zip",
- "sha256": "23bfc0db60d05d5c792ed115636d05dcf1130a09f22b50469ad24bbfc89500e1",
- "notes": "Lean recompile v5.4.0 (List 29 included, all features kept): lazy-loaded bodies (32 registered, load on first use), minified sources, LZMA package, dead weight pruned. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
- "signature": "K7Th+lWBM8tlMjrSU8vh3Fr2p2O09XvE8AJsyfl14VyF9ddE4eAfGzSMxwNxZlnTrAvC+ldGXYJwVLYr868FCA=="
+ "version": "5.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-5.5.0.zip",
+ "sha256": "65584da3a3172c2f048ec0836451c4be43dbb4df18f2b79685dd4ade3dcd56ad",
+ "notes": "List 30 lean v5.5.0: compact generic Body55 (4.2KB) speak trend history + history speak trend across 14 domains, JS/startup audit measured, lazy bodies (33 registered), LZMA. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
+ "signature": "oYyTtobUH6vf6C9uqWj0x4wWzsxqCDZg51lnINWzGjPmuI+kXiYDIPOcodQYUEVI6rYQ3EPDs4kQvoxEz/xmCA=="
 }
