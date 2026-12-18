@@ -1,7 +1,7 @@
 {
- "version": "3.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.2.0.zip",
- "sha256": "98b6d7c88d9de5b95843b925a717faafb6ca679ed1c1fbfcdf2d4f1fa04e39a1",
- "notes": "List 10: timed sign quiz (letter/word/drill, personal bests, missed-letter drill), pen-pal envelope + address labels + archive search, pair grounding history + auto-crop before confirm (Dev confirm unchanged), watch wake speak + weekly trend chart. Dev edition.",
- "signature": "rX+jFn2wYIRiD3/u//EnR23pP42NbGsg+10nH5jeSyxsdfO9tC85JLO2YZAnmheAD2BTa0aLMw9KOW1bcmSlDQ=="
+ "version": "3.3.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.3.0.zip",
+ "sha256": "e1679c0b729f939001e3a2ed6ef04a0e1ab35c7f8a85bcb87640156ce3bfcc1a",
+ "notes": "List 11: sign championship ladder 3-4-5 + missed heatmap, pen-pal packet + roster labels, grounding replay + spoken auto-crop verdict (Dev confirm unchanged), watch trend by kind + wake trend line. Dev edition.",
+ "signature": "fFbkmux6hx2+h4VE/f/vOIgVpfvey0IPGnOYLDR9u9B/YRcguST4BqRMX8vB3uR0e/9rr6Q6cwm3WNgaFmfgDA=="
 }
