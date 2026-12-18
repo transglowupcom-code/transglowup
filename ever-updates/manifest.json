@@ -1,7 +1,7 @@
 {
- "version": "2.5.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.5.0.zip",
- "sha256": "bda20bbde199a4c4a67a9fd00d799e57fd2ba6331d5951d7d7ede3eba2587e01",
- "notes": "Dream journal: nightly consolidation -> morning Aria dream recap + dream art (Pollinations abstract prompt if available, local SVG fallback), data/dreams.json, Hive card + toggle. Scout round 2: calendar_ics/email_triage/image_info local skills seeded, no credentials, licenses evaluated. Bigger brain recommender (RAM/GPU detect, qwen3:14b Apache vs phi4 MIT/mistral-small Apache) dry-run only, no download without Dev. Presence polish: barge-in, latency badge, reconnect backoff. Dev edition.",
- "signature": "gycN0ohNatLuJ2dINuKL5tH62ZxR9sGaXuv0ZH9U1hFsNPxLRE6COJvKYB8rZR/0pGQJ+KJwsXrpuZimU367AA=="
+ "version": "2.6.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.6.0.zip",
+ "sha256": "0698365ecaef1a8a49b15b9a59b1e77f88a2be5bd4cc2bdcd16cd5857fb2df54",
+ "notes": "List 4: room weather (Open-Meteo free Burnet default, rain/snow/cloud/sun overlay + private mood tint), voice-to-workflow (spoken routine preview/save/replay allowlisted steps), local RAG library (TF-IDF over her own files/memory, cited extractive answers, secrets excluded, nothing leaves PC). Dev edition.",
+ "signature": "Lv1zuCluCGy8o/SfOFb5O8xdtrrEfYp4diLD1qkoQhG5Fuc+imrUhyNGyrjn2XT4eKKe7K5jhF+G1Acj646CDg=="
 }
