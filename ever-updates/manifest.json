@@ -1,7 +1,7 @@
 {
- "version": "3.0.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.0.0.zip",
- "sha256": "ecd3696065c1e8b175a81d7a14d91639301008dddc2fb7fb81ee8f60d0274f57",
- "notes": "List 8: sign recognition round 2 (orientation G/Q/P/K/H, two-hand, quiz scoring), pen-pal stamps/threads/roster, model pair proposals with diff preview (Dev confirm unchanged), watch history + morning summary. Dev edition.",
- "signature": "C7U6BYoMr+eIcBpD1oJdItC0R337iFnGBsO7Rz1Qqe2IKIjiXRu6wf+XEuvAk2yUjOW99dFzaOnIb2sVJBXiAQ=="
+ "version": "3.1.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-3.1.0.zip",
+ "sha256": "d658edecf196bbec4aa6ed26b91525f6851401f790968cf6548aac680ed94cf8",
+ "notes": "List 9: sign quiz voice mode + word quiz (Aria prompts, spoken score), printable pen-pal letter + stamp sheet, pair screenshot region crop describe + coordinate grounding check (Dev confirm unchanged), watch weekly summary + quiet-hours nudge batching into morning. Dev edition.",
+ "signature": "ZXKjL6lSm6ox4ylimCKuB+VMue/zgWMIWyzlc3B1K4gB0F1m+prZWLpZKDIS/Om5ePqNoBYHrvcH8+O6UuNgCw=="
 }
