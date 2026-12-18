@@ -1,7 +1,7 @@
 {
- "version": "8.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.4.0.zip",
- "sha256": "85ae81b153f0110f42286ff02429716aedd28691804c56cc6ca62915719d9bdf",
- "notes": "Ever stays visible: avatar watchdog forces display/visibility/opacity/z-index, detects offscreen/too-small avatar, clears bad saved position and resets her to center; wander/drop positions clamped every frame. Normal chat, MIC300 selection, audible unless muted, seated avatar kept. Deflate package.",
- "signature": "ysVsU64a217yV9h7ibwxX74SVuXX8UlyFoKd4nJw0m0ciGpnXLYRuYgZh0I2B37+4zgiWPaaXZJIeRKHqHcgBA=="
+ "version": "8.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.5.0.zip",
+ "sha256": "9ac863096ecb39837f2ebac6398dfe626416694b567736d81a6b67c0fbedb794",
+ "notes": "All toggles fixed: mic/voice/eyes/ears/always/monitor/hands/wake/sleep one handler, optimistic labels, rollback on error, user-off sticks, MIC300 selection restart, drag never swallows control clicks. Depthtop room kept. Deflate package.",
+ "signature": "UBn7vRU9KME6SRNVWHgUnCeRakvTb7jSz/QGmXOteZijbwFBJLdVEC4TbH6Y+23K6O5OU6Lo0c1SbiURba6hCA=="
 }
