@@ -1,7 +1,7 @@
 {
- "version": "8.3.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.3.0.zip",
- "sha256": "793060bbb2b5072a9f0cbff69e07f90d5cfdcb6232ac3616c22f1e680799be9d",
- "notes": "Normal chat box: conversation history + text input + Send, microphone toggle, microphone selection dropdown (MIC300 default/preferred, choice remembered), Ever replies audibly by default unless muted (mute remembered). Avatar seated fix kept. Deflate package.",
- "signature": "m4rSC1xAtTGUQX+/+g+B6uVJ7/2S6v3ekqHEPGPSujPsUb5syxHbsf50BmZSXPAY2hgUkVpW140Mld173LwFBg=="
+ "version": "8.4.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.4.0.zip",
+ "sha256": "85ae81b153f0110f42286ff02429716aedd28691804c56cc6ca62915719d9bdf",
+ "notes": "Ever stays visible: avatar watchdog forces display/visibility/opacity/z-index, detects offscreen/too-small avatar, clears bad saved position and resets her to center; wander/drop positions clamped every frame. Normal chat, MIC300 selection, audible unless muted, seated avatar kept. Deflate package.",
+ "signature": "ysVsU64a217yV9h7ibwxX74SVuXX8UlyFoKd4nJw0m0ciGpnXLYRuYgZh0I2B37+4zgiWPaaXZJIeRKHqHcgBA=="
 }
