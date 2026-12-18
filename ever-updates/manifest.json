@@ -1,7 +1,7 @@
 {
- "version": "7.3.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.3.0.zip",
- "sha256": "d399f0b31b910959d3672fb0726629474b46d0b42dd6599eaab374053feff66b",
- "notes": "List 48 lean v7.3.0 (Dev proceed standing): compact generic Body73 (4.2KB) history trend speak + trend speak history across 14 domains, lean audit measured, lazy bodies (51 registered), LZMA, every body file verified in zip, root fallback kept. Paper simulated only; money draft-only Dev-gated; knowledge/mental-health educational only, crisis resources. Dev edition.",
- "signature": "JVYLlG8HV+kiBJ9a+SjLAWVNINjJFYMunLzNLDQk1o71+bn8Go2RuF3XSIv5+wLJU8JBEL7kw1qASJfCGFq0Cg=="
+ "version": "7.4.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.4.0.zip",
+ "sha256": "625ef7d567651e458440ce03da16dcea5794c659b1bdce01d279ad62de991f6b",
+ "notes": "Talk/listen fix + Dev avatar silent (Dev Dec 18): single speech recognizer (master no longer starts a second one or holds the mic with an audio stream), final-result dedupe, restart backoff, visible mic/voice errors, sequential Aria speech queue with dedupe, server no longer double-queues replies. Dev avatar silent: no dev bubble, no companion speech, clicking Dev does nothing. Lean LZMA. Dev edition.",
+ "signature": "1+cqvceDFSagMLDCv9LgCsh9iA521jumas7fPxe9zu6AhoA7nxYMdNJ6rVlU0oGtr9rKS//7mZ4wDJJDcwm9DQ=="
 }
