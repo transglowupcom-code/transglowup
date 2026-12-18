@@ -1,7 +1,7 @@
 {
- "version": "2.2.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.2.0.zip",
- "sha256": "5b8bd50d6e474eadcbbab7dafc3e5ef337619781e9805e94b1244069313e2057",
- "notes": "Hive button back: big golden beehive icon top-right opens hive popup; fixed room script breakage that hid it. Plus all v2.1 body.",
- "signature": "z/Ax3B+T8tCeXE+PGYsQoXiz6LEew16pVA/fa4xmog0lbnYYc+I3+xkI2S/ErFI8qP/l7pVX3MzCh8aScSHFAw=="
+ "version": "2.3.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.3.0.zip",
+ "sha256": "4a2210b8ceb86c1681a06b9fbd1a10f94b554611962f5b0bc255994bfc73e04a",
+ "notes": "24/7 camera+mic monitor after Wake: motion+60s look, greet/talk to Dev and guests, respond when spoken to, situational awareness (who/time/recent/screen/memory) with 30m proactive cooldown. Sleep/stop wins, frames/audio never stored, no biometrics.",
+ "signature": "908VFgM78pOLrQ1c1AmwQmkBFCyM6hNIGmrHivXmWfGsx3Ht8NbrBYOE31HHYCRRKPBjv9OS6dCe3iTnuZCnAg=="
 }
