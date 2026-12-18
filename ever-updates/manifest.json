@@ -1,7 +1,7 @@
 {
- "version": "8.7.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.7.0.zip",
- "sha256": "8ec0390287c1a55770acf204c8d86507678194c9851a02d74c593156e8c563e8",
- "notes": "List 50 drill streaks + level-up speak: per-domain streak/best streak/reps, level-up spoken when level rises, across 14 focus domains (paper simulated only, money owner-gated draft-only, educational only, authorized only, HA switches nothing, crisis resources). Depthtop room preserved, toggles/chat/MIC300 kept. Deflate package.",
- "signature": "Y5SA5E1w2L+VAESiSEV68/rDCEgUIWRyXu40aFa519a6ogz60YzoRHk/4uXm1o2MSr9Bq4R+i+gFUF7ukIclBw=="
+ "version": "8.8.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.8.0.zip",
+ "sha256": "edefd758c4abe7c354c52b0c9e4661833bcd19890be15ac6583cfa7d8b01265d",
+ "notes": "List 51 streak milestones + weakest-domain drill speak: per-domain streak/rep milestones reached/next/hit, weakest-domain drill spoken, across 14 focus domains (paper simulated only, money owner-gated draft-only, educational only, authorized only, HA switches nothing, crisis resources). Depthtop room preserved, toggles/chat/MIC300 kept. Deflate package.",
+ "signature": "MDZ9c6vB+dsBHQ/dlrcH0ynUWDdH4Alnu/9V6CdpNjNMJ5O2ptScMcmtW3sQ4kx8zx8g1Ktj9dw9Kp27GaM8DQ=="
 }
