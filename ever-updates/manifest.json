@@ -1,7 +1,7 @@
 {
- "version": "8.1.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.1.0.zip",
- "sha256": "a69c3fcd0e47a6108b36f2814df11256787946fe3a4b48cf92cf5444818f77eb",
- "notes": "Depthtop restored exact original room, Ever walking around, layout tweaks only: mic toggle (MIC300 preferred) + voice + history inside chat box, all senses on open, Finished Projects cabinet, corkboard populated, second avatar hidden/removed, sit/stand buttons removed, scripted responses removed (model replies only), Wake Up Ever shortcuts + heart-hive icon kept. Deflate package.",
- "signature": "cDJ/93N411B3PfVLfYwLfUwXETQIWtnIvlNa8HXDvNO4IVW0IvoWDD8axxARMiXdWrfyfOrDnuyhOS8+KQW4Cw=="
+ "version": "8.2.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-8.2.0.zip",
+ "sha256": "6f15ebb9f1f22f84c286e13df97b235d67ae7c5689291a1e865e0f7cebe3f27c",
+ "notes": "Ever avatar fixed: ever-seated.webp restored to package (missing in v8.1, sitting Ever was invisible), visible-avatar CSS guard, seated image fallback to ever.webp, apple-touch/icon assets included. Depthtop room, MIC300 mic toggle, senses on open, cabinet, corkboard kept. Deflate package.",
+ "signature": "ZZnxUXh8JcI0qU71whqtR23EZqd/+xd9Q5rvrNVm8hRa2KJ9cnwEJx397+iewSOQV7idwepOeGrkW8gGVnCNAA=="
 }
