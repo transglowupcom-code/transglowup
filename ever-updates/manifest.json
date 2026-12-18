@@ -1,7 +1,7 @@
 {
- "version": "4.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.4.0.zip",
- "sha256": "3f2aa527e0967eae06297788b1ea2652b85b9d3d4082239a4a40d0066414916c",
- "notes": "List 21 focus + knowledge mastery III: kata heatmap month labels + hint-free badge card, forecast accuracy by horizon + reminder stage drafts (private), paper drift trend chart + preview delta simulated only, pattern speak + review calendar, filler goal streak + drill log, scam drill picker + combined badge/mastery card, HA schedule edit on Dev confirm (switches nothing) + favorites speak, certificate streak + receipts by campaign, grant variance trend + stale speak digest (private), SR due speak + mixed mastery by domain (educational general info, not advice/diagnosis, no drug synthesis). Dev edition.",
- "signature": "Do77/k8mxWzoK9AKUdbCR2yfozCOTAdCoJaz7SKzanogLCWmetHa1tH1L2sYFLpTzoTquCAMb6Df6i3d/Hf2Cw=="
+ "version": "4.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-4.5.0.zip",
+ "sha256": "874a5147ee5a8929cfa718a58165f8fbdf4e69837fc10473d078aa0ef63ece4f",
+ "notes": "Dev priority: human-like UI control (DOM/accessibility tree, forms inventory, screenshot checks, mouse/keyboard confirm-gated plans, verify before/after each action, recovery playbooks, duplicate-check idempotency ledger), website design inside/out audit (semantics, a11y, meta/SEO, responsive, design tokens), ethical API discovery (robots.txt obeyed, sitemap/OpenAPI/docs, same-origin endpoints/forms, public https only, authorized access only, no bypass/evasion) + priority knowledge cards. Dev edition.",
+ "signature": "ZicwiRa+otBobs0DnBL+B+LA6IjrLTEA2ivY8UGsi4joPjwEBw3WzmROGd94241JkvZJgAg8N1/mxVIDNTSnDQ=="
 }
