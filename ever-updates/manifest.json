@@ -1,7 +1,7 @@
 {
- "version": "2.4.1",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.4.1.zip",
- "sha256": "4c279a6cc956f55d1686fb00e60fef12b8bb6d12402870277af1c4712ba22ee7",
- "notes": "Voice fix: AriaNeural neural ONLY, browser speechSynthesis fallback killed (wrong-voice bug), stale edge-tts self-heal upgrade+subprocess retry, autoplay queue-to-tap, lip-sync suspended-context guard. Hive buttons clickable: popup z-index above Hive button, decorative overlays click-through, card buttons pointer-events auto. Dev edition.",
- "signature": "5uvPyFK17Z7VHeHNGBcZ6IZf6jJF+dlYG2e7nUkRy+5YYOg4FZsOq52sebOmDk6mlr9gG6tBizECxCs9Ksk3Ag=="
+ "version": "2.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-2.5.0.zip",
+ "sha256": "bda20bbde199a4c4a67a9fd00d799e57fd2ba6331d5951d7d7ede3eba2587e01",
+ "notes": "Dream journal: nightly consolidation -> morning Aria dream recap + dream art (Pollinations abstract prompt if available, local SVG fallback), data/dreams.json, Hive card + toggle. Scout round 2: calendar_ics/email_triage/image_info local skills seeded, no credentials, licenses evaluated. Bigger brain recommender (RAM/GPU detect, qwen3:14b Apache vs phi4 MIT/mistral-small Apache) dry-run only, no download without Dev. Presence polish: barge-in, latency badge, reconnect backoff. Dev edition.",
+ "signature": "gycN0ohNatLuJ2dINuKL5tH62ZxR9sGaXuv0ZH9U1hFsNPxLRE6COJvKYB8rZR/0pGQJ+KJwsXrpuZimU367AA=="
 }
