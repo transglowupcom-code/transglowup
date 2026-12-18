@@ -1,7 +1,7 @@
 {
- "version": "7.5.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.5.0.zip",
- "sha256": "9a2493aa507502ff08d48969a95d696fe295735ad5f6037aea31f0445365dbc7",
- "notes": "Chat box unified (Dev Dec 18): mic + voice controls + chat history inside the chat box, no floating overlays; room Mic/Voice buttons rewired to the one recognizer + Aria voice; drag system no longer swallows chat clicks; corkboard fixed (hive now serves /ever-status.json, board populated + un-minimized, was blank); Dev avatar REMOVED totally, only Ever avatar in all future updates. Lean LZMA. Dev edition.",
- "signature": "IS6n7+9u1AFtP6X43nz42rBFGeLaaTheS1EgkO9aD1LBK/k8LhnfK6Zeuj5rRqEsAEPdSBt75cDEsCS/VhBcBg=="
+ "version": "7.6.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.6.0.zip",
+ "sha256": "3df09cd8fa9128c043574ab89346f6ee0c78aaa402d28704447133df60a871f7",
+ "notes": "Finished Projects filing cabinet (Dev Dec 18): labeled cabinet in room, 30 completed projects filed by category, clickable drawers/items with details, /api/finished-projects endpoint, corkboard points to cabinet for finished work. Dev avatar still removed, only Ever. Lean LZMA. Dev edition.",
+ "signature": "nqQWntNzKuDH+4zLrfGGkUj44VR7EWA5mhUfBGW035GS1IFI6v0tVAIaXxDmbV14eeUz0m3sViNlUyzv0jJ8AA=="
 }
