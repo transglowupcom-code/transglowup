@@ -1,7 +1,7 @@
 {
- "version": "7.4.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.4.0.zip",
- "sha256": "625ef7d567651e458440ce03da16dcea5794c659b1bdce01d279ad62de991f6b",
- "notes": "Talk/listen fix + Dev avatar silent (Dev Dec 18): single speech recognizer (master no longer starts a second one or holds the mic with an audio stream), final-result dedupe, restart backoff, visible mic/voice errors, sequential Aria speech queue with dedupe, server no longer double-queues replies. Dev avatar silent: no dev bubble, no companion speech, clicking Dev does nothing. Lean LZMA. Dev edition.",
- "signature": "1+cqvceDFSagMLDCv9LgCsh9iA521jumas7fPxe9zu6AhoA7nxYMdNJ6rVlU0oGtr9rKS//7mZ4wDJJDcwm9DQ=="
+ "version": "7.5.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-7.5.0.zip",
+ "sha256": "9a2493aa507502ff08d48969a95d696fe295735ad5f6037aea31f0445365dbc7",
+ "notes": "Chat box unified (Dev Dec 18): mic + voice controls + chat history inside the chat box, no floating overlays; room Mic/Voice buttons rewired to the one recognizer + Aria voice; drag system no longer swallows chat clicks; corkboard fixed (hive now serves /ever-status.json, board populated + un-minimized, was blank); Dev avatar REMOVED totally, only Ever avatar in all future updates. Lean LZMA. Dev edition.",
+ "signature": "IS6n7+9u1AFtP6X43nz42rBFGeLaaTheS1EgkO9aD1LBK/k8LhnfK6Zeuj5rRqEsAEPdSBt75cDEsCS/VhBcBg=="
 }
