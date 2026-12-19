@@ -1,7 +1,7 @@
 {
- "version": "15.8.0",
- "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-15.8.0.zip",
- "sha256": "0cf6a466cc3f30da020b5498aac8e966e76ed920b686178e0b2698847beb976f",
- "notes": "List 121 chart index history trend digest + speak across 14 focus domains (paper simulated only, money owner-gated draft-only, educational only, authorized only, HA switches nothing, crisis resources) + timekeeping focus: persistent alarms/timers, stopwatch+laps, timer presets, alarm sounds + repeat-alert until dismissed/snoozed, spoken unless muted. Depthtop room preserved, toggles/chat/MIC300 kept. Deflate package.",
- "signature": "Xp3OfntUgHWbhs6D5LdhZJJn4TpgfCJAwmCK8RG/5hrb7ZSN0dwK5gNz6BqJmrGs/fbKge10WS5tq3FSIyHaAA=="
+ "version": "15.9.0",
+ "package_url": "https://raw.githubusercontent.com/transglowupcom-code/transglowup/main/ever-updates/ever-update-15.9.0.zip",
+ "sha256": "df687a64fd2cc55d725809446b83610e1132c6750bee188227998aff60bbffc8",
+ "notes": "List 122 index chart trend history digest + speak across 14 focus domains (paper simulated only, money owner-gated draft-only, educational only, authorized only, HA switches nothing, crisis resources) + timekeeping focus: persistent alarms/timers, stopwatch+laps, timer presets, alarm sounds + repeat-alert, world clock/timezones, countdown to a date, interval/repeating timers, spoken unless muted. Depthtop room preserved, toggles/chat/MIC300 kept. Deflate package.",
+ "signature": "jwjEWd8c3lvOwd11+JBrF+h/dOEh6tdN/XW2Qm6oQbK9t0DP7hF2eT5jStnT7tgtt/i3J2agJncrEe/iiRywBA=="
 }
